@@ -25,7 +25,7 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	v1alpha1 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/iam/v1alpha1"
+	v1alpha2 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/iam/v1alpha2"
 	clusterv1beta1 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/v1beta1"
 )
 
@@ -41,18 +41,18 @@ const (
 func SetupGated(mgr ctrl.Manager, o tjcontroller.Options) error {
 	o.Gate.Register(func() {
 		if err := Setup(mgr, o); err != nil {
-			mgr.GetLogger().Error(err, "unable to setup reconciler", "gvk", v1alpha1.CostCenter_GroupVersionKind.String())
+			mgr.GetLogger().Error(err, "unable to setup reconciler", "gvk", v1alpha2.CostCenter_GroupVersionKind.String())
 		}
-	}, v1alpha1.CostCenter_GroupVersionKind)
+	}, v1alpha2.CostCenter_GroupVersionKind)
 	return nil
 }
 
 // Setup adds a controller that reconciles CostCenter managed resources.
 func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
-	name := managed.ControllerName(v1alpha1.CostCenter_GroupKind)
+	name := managed.ControllerName(v1alpha2.CostCenter_GroupKind)
 
 	r := managed.NewReconciler(mgr,
-		resource.ManagedKind(v1alpha1.CostCenter_GroupVersionKind),
+		resource.ManagedKind(v1alpha2.CostCenter_GroupVersionKind),
 		managed.WithExternalConnecter(&connector{
 			kube:         mgr.GetClient(),
 			newServiceFn: newService,
@@ -65,7 +65,7 @@ func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		Named(name).
 		WithOptions(o.ForControllerRuntime()).
-		For(&v1alpha1.CostCenter{}).
+		For(&v1alpha2.CostCenter{}).
 		Complete(ratelimiter.NewReconciler(name, r, o.GlobalRateLimiter))
 }
 
@@ -75,7 +75,7 @@ type connector struct {
 }
 
 func (c *connector) Connect(ctx context.Context, mg resource.Managed) (managed.ExternalClient, error) {
-	cr, ok := mg.(*v1alpha1.CostCenter)
+	cr, ok := mg.(*v1alpha2.CostCenter)
 	if !ok {
 		return nil, errors.New(errNotCostCenter)
 	}
@@ -110,7 +110,7 @@ type external struct {
 }
 
 func (e *external) Observe(ctx context.Context, mg resource.Managed) (managed.ExternalObservation, error) {
-	cr, ok := mg.(*v1alpha1.CostCenter)
+	cr, ok := mg.(*v1alpha2.CostCenter)
 	if !ok {
 		return managed.ExternalObservation{}, errors.New(errNotCostCenter)
 	}
@@ -154,7 +154,7 @@ func (e *external) Observe(ctx context.Context, mg resource.Managed) (managed.Ex
 }
 
 func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.ExternalCreation, error) {
-	cr, ok := mg.(*v1alpha1.CostCenter)
+	cr, ok := mg.(*v1alpha2.CostCenter)
 	if !ok {
 		return managed.ExternalCreation{}, errors.New(errNotCostCenter)
 	}
@@ -188,7 +188,7 @@ func (e *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 }
 
 func (e *external) Update(ctx context.Context, mg resource.Managed) (managed.ExternalUpdate, error) {
-	cr, ok := mg.(*v1alpha1.CostCenter)
+	cr, ok := mg.(*v1alpha2.CostCenter)
 	if !ok {
 		return managed.ExternalUpdate{}, errors.New(errNotCostCenter)
 	}
@@ -207,7 +207,7 @@ func (e *external) Update(ctx context.Context, mg resource.Managed) (managed.Ext
 }
 
 func (e *external) Delete(ctx context.Context, mg resource.Managed) (managed.ExternalDelete, error) {
-	cr, ok := mg.(*v1alpha1.CostCenter)
+	cr, ok := mg.(*v1alpha2.CostCenter)
 	if !ok {
 		return managed.ExternalDelete{}, errors.New(errNotCostCenter)
 	}

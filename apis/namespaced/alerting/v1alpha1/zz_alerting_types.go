@@ -25,7 +25,7 @@ type AlertingInitParameters struct {
 
 	// (String) Entities which are part of the configured management zones will match this alerting profile. It is recommended to use manual tags instead.
 	// Entities which are part of the configured management zones will match this alerting profile. It is recommended to use manual tags instead.
-	// +crossplane:generate:reference:type=github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha1.ZoneV2
+	// +crossplane:generate:reference:type=github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2.ZoneV2
 	ManagementZone *string `json:"managementZone,omitempty" tf:"management_zone,omitempty"`
 
 	// Reference to a ZoneV2 in management to populate managementZone.
@@ -85,7 +85,7 @@ type AlertingParameters struct {
 
 	// (String) Entities which are part of the configured management zones will match this alerting profile. It is recommended to use manual tags instead.
 	// Entities which are part of the configured management zones will match this alerting profile. It is recommended to use manual tags instead.
-	// +crossplane:generate:reference:type=github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha1.ZoneV2
+	// +crossplane:generate:reference:type=github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2.ZoneV2
 	// +kubebuilder:validation:Optional
 	ManagementZone *string `json:"managementZone,omitempty" tf:"management_zone,omitempty"`
 

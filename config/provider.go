@@ -129,6 +129,11 @@ func DefaultResourceConfigurations() ujconfig.ResourceOption {
 			})
 		}
 
+		// Set Version = "v1alpha2" for IAM resources and Management Zone V2
+		if strings.HasPrefix(r.Name, "dynatrace_iam_") || r.Name == "dynatrace_management_zone_v2" {
+			r.Version = "v1alpha2"
+		}
+
 		// Apply custom kind/reference overrides to ensure compatibility with old manifests and references
 		switch r.Name {
 		case "dynatrace_openpipeline_v2_logs_pipelinegroups":
@@ -159,7 +164,7 @@ func DefaultResourceConfigurations() ujconfig.ResourceOption {
 			}
 		case "dynatrace_alerting":
 			r.References["management_zone"] = ujconfig.Reference{
-				Type: "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha1.ZoneV2",
+				Type: "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2.ZoneV2",
 			}
 		}
 

@@ -12,12 +12,12 @@ import (
 	"net/http"
 	"net/url"
 
-	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/event"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/meta"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/ratelimiter"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/reconciler/managed"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	tjcontroller "github.com/crossplane/upjet/v2/pkg/controller"
 	"github.com/pkg/errors"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -66,7 +66,7 @@ func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
 
 type connector struct {
 	kube         client.Client
-	newServiceFn func(ctx context.Context, envURL, apiToken string) (service, error)
+	newServiceFn func(ctx context.Context, envURL, platformToken, apiToken string) (service, error)
 }
 
 func (c *connector) Connect(ctx context.Context, mg resource.Managed) (managed.ExternalClient, error) {
@@ -89,7 +89,7 @@ func (c *connector) Connect(ctx context.Context, mg resource.Managed) (managed.E
 		return nil, errors.Wrap(err, "cannot unmarshal credentials")
 	}
 
-	svc, err := c.newServiceFn(ctx, creds["dt_env_url"], creds["dt_api_token"])
+	svc, err := c.newServiceFn(ctx, creds["dt_env_url"], creds["platform_token"], creds["dt_api_token"])
 	if err != nil {
 		return nil, errors.Wrap(err, errNewClient)
 	}
@@ -178,16 +178,18 @@ type service interface {
 }
 
 type apiService struct {
-	client   *http.Client
-	envURL   string
-	apiToken string
+	client        *http.Client
+	envURL        string
+	platformToken string
+	apiToken      string
 }
 
-func newService(ctx context.Context, envURL, apiToken string) (service, error) {
+func newService(ctx context.Context, envURL, platformToken, apiToken string) (service, error) {
 	return &apiService{
-		client:   http.DefaultClient,
-		envURL:   envURL,
-		apiToken: apiToken,
+		client:        http.DefaultClient,
+		envURL:        envURL,
+		platformToken: platformToken,
+		apiToken:      apiToken,
 	}, nil
 }
 
@@ -214,7 +216,13 @@ func (s *apiService) Lookup(ctx context.Context, entityType, entityName string) 
 	if err != nil {
 		return "", nil, 0, err
 	}
-	req.Header.Set("Authorization", fmt.Sprintf("Api-Token %s", s.apiToken))
+	if s.platformToken != "" {
+		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.platformToken))
+	} else if s.apiToken != "" {
+		req.Header.Set("Authorization", fmt.Sprintf("Api-Token %s", s.apiToken))
+	} else {
+		return "", nil, 0, errors.New("neither platform_token nor dt_api_token is set in credentials")
+	}
 
 	resp, err := s.client.Do(req)
 	if err != nil {

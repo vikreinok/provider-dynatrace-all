@@ -3,6 +3,7 @@ package clients
 import (
 	"context"
 	"encoding/json"
+	"os"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/pkg/errors"
@@ -51,15 +52,29 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 		}
 
 		// Set credentials in Terraform provider configuration.
-		ps.Configuration = map[string]any{
-			"dt_env_url":        creds["dt_env_url"],
-			"dt_api_token":      creds["dt_api_token"],
-			"iam_account_id":    creds["iam_account_id"],
-			"iam_client_id":     creds["iam_client_id"],
-			"iam_client_secret": creds["iam_client_secret"],
-		}
+		ps.Configuration = buildTerraformConfig(creds)
 		return ps, nil
 	}
+}
+
+func buildTerraformConfig(creds map[string]string) map[string]any {
+	config := map[string]any{
+		"dt_env_url":        creds["dt_env_url"],
+		"dt_api_token":      creds["dt_api_token"],
+		"iam_account_id":    creds["iam_account_id"],
+		"iam_client_id":     creds["iam_client_id"],
+		"iam_client_secret": creds["iam_client_secret"],
+	}
+
+	if platformToken, ok := creds["platform_token"]; ok && platformToken != "" {
+		config["platform_token"] = platformToken
+		// Force Terraform provider HybridClient to prefer platform/OAuth token over classic API token for Settings 2.0
+		_ = os.Setenv("DYNATRACE_HTTP_OAUTH_PREFERENCE", "true")
+	} else if creds["iam_client_id"] != "" || creds["dt_client_id"] != "" {
+		_ = os.Setenv("DYNATRACE_HTTP_OAUTH_PREFERENCE", "true")
+	}
+
+	return config
 }
 
 func toSharedPCSpec(pc *clusterv1beta1.ProviderConfig) (*namespacedv1beta1.ProviderConfigSpec, error) {

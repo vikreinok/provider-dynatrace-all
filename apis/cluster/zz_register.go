@@ -73,6 +73,7 @@ import (
 	v1alpha1http "github.com/vikreinok/provider-dynatrace-all/apis/cluster/http/v1alpha1"
 	v1alpha1hub "github.com/vikreinok/provider-dynatrace-all/apis/cluster/hub/v1alpha1"
 	v1alpha1iam "github.com/vikreinok/provider-dynatrace-all/apis/cluster/iam/v1alpha1"
+	v1alpha2 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/iam/v1alpha2"
 	v1alpha1ibm "github.com/vikreinok/provider-dynatrace-all/apis/cluster/ibm/v1alpha1"
 	v1alpha1ims "github.com/vikreinok/provider-dynatrace-all/apis/cluster/ims/v1alpha1"
 	v1alpha1infraops "github.com/vikreinok/provider-dynatrace-all/apis/cluster/infraops/v1alpha1"
@@ -90,6 +91,7 @@ import (
 	v1alpha1maintenance "github.com/vikreinok/provider-dynatrace-all/apis/cluster/maintenance/v1alpha1"
 	v1alpha1managed "github.com/vikreinok/provider-dynatrace-all/apis/cluster/managed/v1alpha1"
 	v1alpha1management "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha1"
+	v1alpha2management "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2"
 	v1alpha1metric "github.com/vikreinok/provider-dynatrace-all/apis/cluster/metric/v1alpha1"
 	v1alpha1mgmz "github.com/vikreinok/provider-dynatrace-all/apis/cluster/mgmz/v1alpha1"
 	v1alpha1mobile "github.com/vikreinok/provider-dynatrace-all/apis/cluster/mobile/v1alpha1"
@@ -217,6 +219,7 @@ func init() {
 		v1alpha1http.SchemeBuilder.AddToScheme,
 		v1alpha1hub.SchemeBuilder.AddToScheme,
 		v1alpha1iam.SchemeBuilder.AddToScheme,
+		v1alpha2.SchemeBuilder.AddToScheme,
 		v1alpha1ibm.SchemeBuilder.AddToScheme,
 		v1alpha1ims.SchemeBuilder.AddToScheme,
 		v1alpha1infraops.SchemeBuilder.AddToScheme,
@@ -234,6 +237,7 @@ func init() {
 		v1alpha1maintenance.SchemeBuilder.AddToScheme,
 		v1alpha1managed.SchemeBuilder.AddToScheme,
 		v1alpha1management.SchemeBuilder.AddToScheme,
+		v1alpha2management.SchemeBuilder.AddToScheme,
 		v1alpha1metric.SchemeBuilder.AddToScheme,
 		v1alpha1mgmz.SchemeBuilder.AddToScheme,
 		v1alpha1mobile.SchemeBuilder.AddToScheme,

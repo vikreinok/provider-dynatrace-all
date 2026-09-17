@@ -10,7 +10,7 @@ import (
 	"context"
 	reference "github.com/crossplane/crossplane-runtime/v2/pkg/reference"
 	errors "github.com/pkg/errors"
-	v1alpha1 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha1"
+	v1alpha2 "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2"
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -28,8 +28,8 @@ func (mg *Alerting) ResolveReferences(ctx context.Context, c client.Reader) erro
 		Reference:    mg.Spec.ForProvider.ManagementZoneRef,
 		Selector:     mg.Spec.ForProvider.ManagementZoneSelector,
 		To: reference.To{
-			List:    &v1alpha1.ZoneV2List{},
-			Managed: &v1alpha1.ZoneV2{},
+			List:    &v1alpha2.ZoneV2List{},
+			Managed: &v1alpha2.ZoneV2{},
 		},
 	})
 	if err != nil {
@@ -45,8 +45,8 @@ func (mg *Alerting) ResolveReferences(ctx context.Context, c client.Reader) erro
 		Reference:    mg.Spec.InitProvider.ManagementZoneRef,
 		Selector:     mg.Spec.InitProvider.ManagementZoneSelector,
 		To: reference.To{
-			List:    &v1alpha1.ZoneV2List{},
-			Managed: &v1alpha1.ZoneV2{},
+			List:    &v1alpha2.ZoneV2List{},
+			Managed: &v1alpha2.ZoneV2{},
 		},
 	})
 	if err != nil {
