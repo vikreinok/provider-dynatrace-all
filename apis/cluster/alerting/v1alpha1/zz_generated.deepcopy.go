@@ -9,7 +9,6 @@
 package v1alpha1
 
 import (
-	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -59,16 +58,6 @@ func (in *AlertingInitParameters) DeepCopyInto(out *AlertingInitParameters) {
 		in, out := &in.ManagementZone, &out.ManagementZone
 		*out = new(string)
 		**out = **in
-	}
-	if in.ManagementZoneRef != nil {
-		in, out := &in.ManagementZoneRef, &out.ManagementZoneRef
-		*out = new(v2.Reference)
-		(*in).DeepCopyInto(*out)
-	}
-	if in.ManagementZoneSelector != nil {
-		in, out := &in.ManagementZoneSelector, &out.ManagementZoneSelector
-		*out = new(v2.Selector)
-		(*in).DeepCopyInto(*out)
 	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
@@ -194,16 +183,6 @@ func (in *AlertingParameters) DeepCopyInto(out *AlertingParameters) {
 		in, out := &in.ManagementZone, &out.ManagementZone
 		*out = new(string)
 		**out = **in
-	}
-	if in.ManagementZoneRef != nil {
-		in, out := &in.ManagementZoneRef, &out.ManagementZoneRef
-		*out = new(v2.Reference)
-		(*in).DeepCopyInto(*out)
-	}
-	if in.ManagementZoneSelector != nil {
-		in, out := &in.ManagementZoneSelector, &out.ManagementZoneSelector
-		*out = new(v2.Selector)
-		(*in).DeepCopyInto(*out)
 	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name

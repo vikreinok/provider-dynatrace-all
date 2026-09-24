@@ -159,14 +159,8 @@ import (
 	extensionconfig "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/hub/extensionconfig"
 	permissions "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/hub/permissions"
 	subscriptions "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/hub/subscriptions"
-	group "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/group"
 	permission "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/permission"
-	policy "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/policy"
 	policybindings "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/policybindings"
-	policybindingsv2 "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/policybindingsv2"
-	policyboundary "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/policyboundary"
-	serviceuser "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/serviceuser"
-	user "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/user"
 	mqfilters "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ibm/mqfilters"
 	bridges "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ims/bridges"
 	appfeatureflagsinfraops "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/infraops/appfeatureflags"
@@ -216,7 +210,6 @@ import (
 	remoteaccess "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/managed/remoteaccess"
 	smtp "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/managed/smtp"
 	zone "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/management/zone"
-	zonev2 "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/management/zonev2"
 	eventsmetric "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/metric/events"
 	metadata "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/metric/metadata"
 	query "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/metric/query"
@@ -332,7 +325,7 @@ import (
 	bucket "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/platform/bucket"
 	slo "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/platform/slo"
 	bindings "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/policy/bindings"
-	policypolicy "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/policy/policy"
+	policy "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/policy/policy"
 	fields "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/problem/fields"
 	recordpropagationrules "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/problem/recordpropagationrules"
 	availability "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/process/availability"
@@ -403,10 +396,10 @@ import (
 	analyticsusability "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/usability/analytics"
 	actionmetrics "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/actionmetrics"
 	experiencescore "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/experiencescore"
-	groupuser "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/group"
+	group "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/group"
 	sessionmetrics "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/sessionmetrics"
 	settingsuser "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/settings"
-	useruser "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/user"
+	user "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/user/user"
 	opsnotification "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/victor/opsnotification"
 	anomaliesvmware "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/vmware/anomalies"
 	vmware "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/vmware/vmware"
@@ -596,14 +589,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		extensionconfig.Setup,
 		permissions.Setup,
 		subscriptions.Setup,
-		group.Setup,
 		permission.Setup,
-		policy.Setup,
 		policybindings.Setup,
-		policybindingsv2.Setup,
-		policyboundary.Setup,
-		serviceuser.Setup,
-		user.Setup,
 		mqfilters.Setup,
 		bridges.Setup,
 		appfeatureflagsinfraops.Setup,
@@ -653,7 +640,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		remoteaccess.Setup,
 		smtp.Setup,
 		zone.Setup,
-		zonev2.Setup,
 		eventsmetric.Setup,
 		metadata.Setup,
 		query.Setup,
@@ -769,7 +755,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		bucket.Setup,
 		slo.Setup,
 		bindings.Setup,
-		policypolicy.Setup,
+		policy.Setup,
 		fields.Setup,
 		recordpropagationrules.Setup,
 		availability.Setup,
@@ -840,10 +826,10 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		analyticsusability.Setup,
 		actionmetrics.Setup,
 		experiencescore.Setup,
-		groupuser.Setup,
+		group.Setup,
 		sessionmetrics.Setup,
 		settingsuser.Setup,
-		useruser.Setup,
+		user.Setup,
 		opsnotification.Setup,
 		anomaliesvmware.Setup,
 		vmware.Setup,
@@ -1039,14 +1025,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		extensionconfig.SetupGated,
 		permissions.SetupGated,
 		subscriptions.SetupGated,
-		group.SetupGated,
 		permission.SetupGated,
-		policy.SetupGated,
 		policybindings.SetupGated,
-		policybindingsv2.SetupGated,
-		policyboundary.SetupGated,
-		serviceuser.SetupGated,
-		user.SetupGated,
 		mqfilters.SetupGated,
 		bridges.SetupGated,
 		appfeatureflagsinfraops.SetupGated,
@@ -1096,7 +1076,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		remoteaccess.SetupGated,
 		smtp.SetupGated,
 		zone.SetupGated,
-		zonev2.SetupGated,
 		eventsmetric.SetupGated,
 		metadata.SetupGated,
 		query.SetupGated,
@@ -1212,7 +1191,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		bucket.SetupGated,
 		slo.SetupGated,
 		bindings.SetupGated,
-		policypolicy.SetupGated,
+		policy.SetupGated,
 		fields.SetupGated,
 		recordpropagationrules.SetupGated,
 		availability.SetupGated,
@@ -1283,10 +1262,10 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		analyticsusability.SetupGated,
 		actionmetrics.SetupGated,
 		experiencescore.SetupGated,
-		groupuser.SetupGated,
+		group.SetupGated,
 		sessionmetrics.SetupGated,
 		settingsuser.SetupGated,
-		useruser.SetupGated,
+		user.SetupGated,
 		opsnotification.SetupGated,
 		anomaliesvmware.SetupGated,
 		vmware.SetupGated,
@@ -1481,14 +1460,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		extensionconfig.SetupWebhookWithManager,
 		permissions.SetupWebhookWithManager,
 		subscriptions.SetupWebhookWithManager,
-		group.SetupWebhookWithManager,
 		permission.SetupWebhookWithManager,
-		policy.SetupWebhookWithManager,
 		policybindings.SetupWebhookWithManager,
-		policybindingsv2.SetupWebhookWithManager,
-		policyboundary.SetupWebhookWithManager,
-		serviceuser.SetupWebhookWithManager,
-		user.SetupWebhookWithManager,
 		mqfilters.SetupWebhookWithManager,
 		bridges.SetupWebhookWithManager,
 		appfeatureflagsinfraops.SetupWebhookWithManager,
@@ -1538,7 +1511,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		remoteaccess.SetupWebhookWithManager,
 		smtp.SetupWebhookWithManager,
 		zone.SetupWebhookWithManager,
-		zonev2.SetupWebhookWithManager,
 		eventsmetric.SetupWebhookWithManager,
 		metadata.SetupWebhookWithManager,
 		query.SetupWebhookWithManager,
@@ -1654,7 +1626,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		bucket.SetupWebhookWithManager,
 		slo.SetupWebhookWithManager,
 		bindings.SetupWebhookWithManager,
-		policypolicy.SetupWebhookWithManager,
+		policy.SetupWebhookWithManager,
 		fields.SetupWebhookWithManager,
 		recordpropagationrules.SetupWebhookWithManager,
 		availability.SetupWebhookWithManager,
@@ -1725,10 +1697,10 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		analyticsusability.SetupWebhookWithManager,
 		actionmetrics.SetupWebhookWithManager,
 		experiencescore.SetupWebhookWithManager,
-		groupuser.SetupWebhookWithManager,
+		group.SetupWebhookWithManager,
 		sessionmetrics.SetupWebhookWithManager,
 		settingsuser.SetupWebhookWithManager,
-		useruser.SetupWebhookWithManager,
+		user.SetupWebhookWithManager,
 		opsnotification.SetupWebhookWithManager,
 		anomaliesvmware.SetupWebhookWithManager,
 		vmware.SetupWebhookWithManager,

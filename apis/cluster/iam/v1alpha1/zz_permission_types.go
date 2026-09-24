@@ -13,7 +13,7 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
-type PermissionInitParameters_2 struct {
+type PermissionInitParameters struct {
 
 	// (String) The UUID of the account this permission is valid for
 	// The UUID of the account this permission is valid for
@@ -36,7 +36,7 @@ type PermissionInitParameters_2 struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
-type PermissionObservation_2 struct {
+type PermissionObservation struct {
 
 	// (String) The UUID of the account this permission is valid for
 	// The UUID of the account this permission is valid for
@@ -62,7 +62,7 @@ type PermissionObservation_2 struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
-type PermissionParameters_2 struct {
+type PermissionParameters struct {
 
 	// (String) The UUID of the account this permission is valid for
 	// The UUID of the account this permission is valid for
@@ -93,7 +93,7 @@ type PermissionParameters_2 struct {
 // PermissionSpec defines the desired state of Permission
 type PermissionSpec struct {
 	v2.ClusterManagedResourceSpec `json:",inline"`
-	ForProvider                   PermissionParameters_2 `json:"forProvider"`
+	ForProvider                   PermissionParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -104,13 +104,13 @@ type PermissionSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider PermissionInitParameters_2 `json:"initProvider,omitempty"`
+	InitProvider PermissionInitParameters `json:"initProvider,omitempty"`
 }
 
 // PermissionStatus defines the observed state of Permission.
 type PermissionStatus struct {
 	v2.ManagedResourceStatus `json:",inline"`
-	AtProvider               PermissionObservation_2 `json:"atProvider,omitempty"`
+	AtProvider               PermissionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

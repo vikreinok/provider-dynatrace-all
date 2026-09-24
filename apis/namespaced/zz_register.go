@@ -73,7 +73,6 @@ import (
 	v1alpha1http "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/http/v1alpha1"
 	v1alpha1hub "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/hub/v1alpha1"
 	v1alpha1iam "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/iam/v1alpha1"
-	v1alpha2 "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/iam/v1alpha2"
 	v1alpha1ibm "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/ibm/v1alpha1"
 	v1alpha1ims "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/ims/v1alpha1"
 	v1alpha1infraops "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/infraops/v1alpha1"
@@ -91,7 +90,6 @@ import (
 	v1alpha1maintenance "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/maintenance/v1alpha1"
 	v1alpha1managed "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/managed/v1alpha1"
 	v1alpha1management "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/management/v1alpha1"
-	v1alpha2management "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/management/v1alpha2"
 	v1alpha1metric "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/metric/v1alpha1"
 	v1alpha1mgmz "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/mgmz/v1alpha1"
 	v1alpha1mobile "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/mobile/v1alpha1"
@@ -219,7 +217,6 @@ func init() {
 		v1alpha1http.SchemeBuilder.AddToScheme,
 		v1alpha1hub.SchemeBuilder.AddToScheme,
 		v1alpha1iam.SchemeBuilder.AddToScheme,
-		v1alpha2.SchemeBuilder.AddToScheme,
 		v1alpha1ibm.SchemeBuilder.AddToScheme,
 		v1alpha1ims.SchemeBuilder.AddToScheme,
 		v1alpha1infraops.SchemeBuilder.AddToScheme,
@@ -237,7 +234,6 @@ func init() {
 		v1alpha1maintenance.SchemeBuilder.AddToScheme,
 		v1alpha1managed.SchemeBuilder.AddToScheme,
 		v1alpha1management.SchemeBuilder.AddToScheme,
-		v1alpha2management.SchemeBuilder.AddToScheme,
 		v1alpha1metric.SchemeBuilder.AddToScheme,
 		v1alpha1mgmz.SchemeBuilder.AddToScheme,
 		v1alpha1mobile.SchemeBuilder.AddToScheme,

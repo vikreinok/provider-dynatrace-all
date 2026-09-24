@@ -9,9 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/crossplane/crossplane-runtime/v2/pkg/reconciler/managed"
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
-	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
 const (
@@ -77,6 +75,15 @@ func GetProvider() *ujconfig.Provider {
 	pc := ujconfig.NewProvider([]byte(providerSchema), resourcePrefix, modulePath, []byte(providerMetadata),
 		ujconfig.WithRootGroup("dynatrace.crossplane.io"),
 		ujconfig.WithIncludeList([]string{"dynatrace_.*"}),
+		ujconfig.WithSkipList([]string{
+			"^dynatrace_iam_group$",
+			"^dynatrace_iam_policy$",
+			"^dynatrace_iam_policy_boundary$",
+			"^dynatrace_iam_policy_bindings_v2$",
+			"^dynatrace_iam_user$",
+			"^dynatrace_iam_service_user$",
+			"^dynatrace_management_zone_v2$",
+		}),
 		ujconfig.WithFeaturesPackage("internal/features"),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
@@ -92,6 +99,15 @@ func GetProviderNamespaced() *ujconfig.Provider {
 	pc := ujconfig.NewProvider([]byte(providerSchema), resourcePrefix, modulePath, []byte(providerMetadata),
 		ujconfig.WithRootGroup("dynatrace.m.crossplane.io"),
 		ujconfig.WithIncludeList([]string{"dynatrace_.*"}),
+		ujconfig.WithSkipList([]string{
+			"^dynatrace_iam_group$",
+			"^dynatrace_iam_policy$",
+			"^dynatrace_iam_policy_boundary$",
+			"^dynatrace_iam_policy_bindings_v2$",
+			"^dynatrace_iam_user$",
+			"^dynatrace_iam_service_user$",
+			"^dynatrace_management_zone_v2$",
+		}),
 		ujconfig.WithFeaturesPackage("internal/features"),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
@@ -121,19 +137,6 @@ func DefaultResourceConfigurations() ujconfig.ResourceOption {
 			}
 		}
 
-		// Register custom lookup initializer for dynatrace_iam_group and dynatrace_iam_policy_boundary
-		switch r.Name {
-		case "dynatrace_iam_group", "dynatrace_iam_policy_boundary":
-			r.InitializerFns = append(r.InitializerFns, func(client client.Client) managed.Initializer {
-				return NewDynatraceImportInitializer(client, r.Name)
-			})
-		}
-
-		// Set Version = "v1alpha2" for IAM resources and Management Zone V2
-		if strings.HasPrefix(r.Name, "dynatrace_iam_") || r.Name == "dynatrace_management_zone_v2" {
-			r.Version = "v1alpha2"
-		}
-
 		// Apply custom kind/reference overrides to ensure compatibility with old manifests and references
 		switch r.Name {
 		case "dynatrace_openpipeline_v2_logs_pipelinegroups":
@@ -151,20 +154,6 @@ func DefaultResourceConfigurations() ujconfig.ResourceOption {
 		case "dynatrace_openpipeline_v2_spans_routing":
 			r.References["routing_entries.routing_entry.pipeline_id"] = ujconfig.Reference{
 				Type: "V2SpansPipelines",
-			}
-		case "dynatrace_iam_policy_bindings_v2":
-			r.References["group"] = ujconfig.Reference{
-				Type: "Group",
-			}
-			r.References["policy.id"] = ujconfig.Reference{
-				Type: "Policy",
-			}
-			r.References["policy.boundaries"] = ujconfig.Reference{
-				Type: "PolicyBoundary",
-			}
-		case "dynatrace_alerting":
-			r.References["management_zone"] = ujconfig.Reference{
-				Type: "github.com/vikreinok/provider-dynatrace-all/apis/cluster/management/v1alpha2.ZoneV2",
 			}
 		}
 
