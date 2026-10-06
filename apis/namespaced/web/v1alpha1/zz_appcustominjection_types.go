@@ -23,20 +23,32 @@ type AppCustomInjectionInitParameters struct {
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	HTMLPattern *string `json:"htmlPattern,omitempty" tf:"html_pattern,omitempty"`
 
 	// (String) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-	// Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+	// (String) Example:
+	// **Example**:
+	//
+	// **For the URL:**
+	// `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+	//
+	// A rule can be specified on the URL pattern:
+	// `/lorem/ipsum.jsp`
+	//
+	// Using the operator:
+	// `URL ends with`
+	//
+	// **Result:**
+	// If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-	// Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+	// (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+	// Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
 	Rule *string `json:"rule,omitempty" tf:"rule,omitempty"`
 
 	// (String) URL pattern
@@ -54,8 +66,8 @@ type AppCustomInjectionObservation struct {
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	HTMLPattern *string `json:"htmlPattern,omitempty" tf:"html_pattern,omitempty"`
 
 	// (String) The ID of this resource.
@@ -65,12 +77,24 @@ type AppCustomInjectionObservation struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-	// Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+	// (String) Example:
+	// **Example**:
+	//
+	// **For the URL:**
+	// `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+	//
+	// A rule can be specified on the URL pattern:
+	// `/lorem/ipsum.jsp`
+	//
+	// Using the operator:
+	// `URL ends with`
+	//
+	// **Result:**
+	// If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-	// Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+	// (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+	// Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
 	Rule *string `json:"rule,omitempty" tf:"rule,omitempty"`
 
 	// (String) URL pattern
@@ -90,8 +114,8 @@ type AppCustomInjectionParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	HTMLPattern *string `json:"htmlPattern,omitempty" tf:"html_pattern,omitempty"`
 
@@ -100,13 +124,25 @@ type AppCustomInjectionParameters struct {
 	// +kubebuilder:validation:Optional
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-	// Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+	// (String) Example:
+	// **Example**:
+	//
+	// **For the URL:**
+	// `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+	//
+	// A rule can be specified on the URL pattern:
+	// `/lorem/ipsum.jsp`
+	//
+	// Using the operator:
+	// `URL ends with`
+	//
+	// **Result:**
+	// If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
 	// +kubebuilder:validation:Optional
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-	// Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+	// (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+	// Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
 	// +kubebuilder:validation:Optional
 	Rule *string `json:"rule,omitempty" tf:"rule,omitempty"`
 

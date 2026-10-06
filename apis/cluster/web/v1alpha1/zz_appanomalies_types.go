@@ -144,8 +144,8 @@ type ErrorRateFixedInitParameters struct {
 	// To avoid over-alerting for low traffic applications
 	ErrorRateReqPerMin *float64 `json:"errorRateReqPerMin,omitempty" tf:"error_rate_req_per_min,omitempty"`
 
-	// (String) Possible Values: Low, Medium, High
-	// Possible Values: `Low`, `Medium`, `High`
+	// (String) Sensitivity. Possible values: high, low, medium
+	// Sensitivity. Possible values: `high`, `low`, `medium`
 	ErrorRateSensitivity *string `json:"errorRateSensitivity,omitempty" tf:"error_rate_sensitivity,omitempty"`
 
 	// minute-period
@@ -163,8 +163,8 @@ type ErrorRateFixedObservation struct {
 	// To avoid over-alerting for low traffic applications
 	ErrorRateReqPerMin *float64 `json:"errorRateReqPerMin,omitempty" tf:"error_rate_req_per_min,omitempty"`
 
-	// (String) Possible Values: Low, Medium, High
-	// Possible Values: `Low`, `Medium`, `High`
+	// (String) Sensitivity. Possible values: high, low, medium
+	// Sensitivity. Possible values: `high`, `low`, `medium`
 	ErrorRateSensitivity *string `json:"errorRateSensitivity,omitempty" tf:"error_rate_sensitivity,omitempty"`
 
 	// minute-period
@@ -183,8 +183,8 @@ type ErrorRateFixedParameters struct {
 	// +kubebuilder:validation:Optional
 	ErrorRateReqPerMin *float64 `json:"errorRateReqPerMin" tf:"error_rate_req_per_min,omitempty"`
 
-	// (String) Possible Values: Low, Medium, High
-	// Possible Values: `Low`, `Medium`, `High`
+	// (String) Sensitivity. Possible values: high, low, medium
+	// Sensitivity. Possible values: `high`, `low`, `medium`
 	// +kubebuilder:validation:Optional
 	ErrorRateSensitivity *string `json:"errorRateSensitivity" tf:"error_rate_sensitivity,omitempty"`
 
@@ -209,12 +209,12 @@ type ErrorRateInitParameters struct {
 	// Alert if the percentage of failing user actions increases by **both** the absolute and relative thresholds:
 	ErrorRateAuto []ErrorRateAutoInitParameters `json:"errorRateAuto,omitempty" tf:"error_rate_auto,omitempty"`
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+	// Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
 	ErrorRateDetectionMode *string `json:"errorRateDetectionMode,omitempty" tf:"error_rate_detection_mode,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ErrorRateFixed []ErrorRateFixedInitParameters `json:"errorRateFixed,omitempty" tf:"error_rate_fixed,omitempty"`
 }
 
@@ -228,12 +228,12 @@ type ErrorRateObservation struct {
 	// Alert if the percentage of failing user actions increases by **both** the absolute and relative thresholds:
 	ErrorRateAuto []ErrorRateAutoObservation `json:"errorRateAuto,omitempty" tf:"error_rate_auto,omitempty"`
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+	// Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
 	ErrorRateDetectionMode *string `json:"errorRateDetectionMode,omitempty" tf:"error_rate_detection_mode,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ErrorRateFixed []ErrorRateFixedObservation `json:"errorRateFixed,omitempty" tf:"error_rate_fixed,omitempty"`
 }
 
@@ -249,13 +249,13 @@ type ErrorRateParameters struct {
 	// +kubebuilder:validation:Optional
 	ErrorRateAuto []ErrorRateAutoParameters `json:"errorRateAuto,omitempty" tf:"error_rate_auto,omitempty"`
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+	// Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
 	// +kubebuilder:validation:Optional
 	ErrorRateDetectionMode *string `json:"errorRateDetectionMode,omitempty" tf:"error_rate_detection_mode,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ErrorRateFixed []ErrorRateFixedParameters `json:"errorRateFixed,omitempty" tf:"error_rate_fixed,omitempty"`
 }
@@ -427,8 +427,8 @@ type ResponseTimeFixedInitParameters struct {
 	// Alert if the key performance metric of the slowest 10% of requests degrades beyond this threshold:
 	ResponseTimeSlowest []ResponseTimeFixedResponseTimeSlowestInitParameters `json:"responseTimeSlowest,omitempty" tf:"response_time_slowest,omitempty"`
 
-	// (String) Possible Values: Medium, High, Low
-	// Possible Values: `Medium`, `High`, `Low`
+	// (String) Possible values: high, low, medium
+	// Possible values: `high`, `low`, `medium`
 	Sensitivity *string `json:"sensitivity,omitempty" tf:"sensitivity,omitempty"`
 }
 
@@ -446,8 +446,8 @@ type ResponseTimeFixedObservation struct {
 	// Alert if the key performance metric of the slowest 10% of requests degrades beyond this threshold:
 	ResponseTimeSlowest []ResponseTimeFixedResponseTimeSlowestObservation `json:"responseTimeSlowest,omitempty" tf:"response_time_slowest,omitempty"`
 
-	// (String) Possible Values: Medium, High, Low
-	// Possible Values: `Medium`, `High`, `Low`
+	// (String) Possible values: high, low, medium
+	// Possible values: `high`, `low`, `medium`
 	Sensitivity *string `json:"sensitivity,omitempty" tf:"sensitivity,omitempty"`
 }
 
@@ -503,8 +503,8 @@ type ResponseTimeFixedParameters struct {
 	// +kubebuilder:validation:Optional
 	ResponseTimeSlowest []ResponseTimeFixedResponseTimeSlowestParameters `json:"responseTimeSlowest" tf:"response_time_slowest,omitempty"`
 
-	// (String) Possible Values: Medium, High, Low
-	// Possible Values: `Medium`, `High`, `Low`
+	// (String) Possible values: high, low, medium
+	// Possible values: `high`, `low`, `medium`
 	// +kubebuilder:validation:Optional
 	Sensitivity *string `json:"sensitivity" tf:"sensitivity,omitempty"`
 }
@@ -555,46 +555,46 @@ type ResponseTimeFixedResponseTimeSlowestParameters struct {
 
 type ResponseTimeInitParameters struct {
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+	// Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
 	DetectionMode *string `json:"detectionMode,omitempty" tf:"detection_mode,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ResponseTimeAuto []ResponseTimeAutoInitParameters `json:"responseTimeAuto,omitempty" tf:"response_time_auto,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ResponseTimeFixed []ResponseTimeFixedInitParameters `json:"responseTimeFixed,omitempty" tf:"response_time_fixed,omitempty"`
 }
 
 type ResponseTimeObservation struct {
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+	// Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
 	DetectionMode *string `json:"detectionMode,omitempty" tf:"detection_mode,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ResponseTimeAuto []ResponseTimeAutoObservation `json:"responseTimeAuto,omitempty" tf:"response_time_auto,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ResponseTimeFixed []ResponseTimeFixedObservation `json:"responseTimeFixed,omitempty" tf:"response_time_fixed,omitempty"`
 }
 
 type ResponseTimeParameters struct {
 
-	// (String) Possible Values: Auto, Fixed
-	// Possible Values: `Auto`, `Fixed`
+	// (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+	// Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
 	// +kubebuilder:validation:Optional
 	DetectionMode *string `json:"detectionMode,omitempty" tf:"detection_mode,omitempty"`
 
@@ -603,13 +603,13 @@ type ResponseTimeParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ResponseTimeAuto []ResponseTimeAutoParameters `json:"responseTimeAuto,omitempty" tf:"response_time_auto,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ResponseTimeFixed []ResponseTimeFixedParameters `json:"responseTimeFixed,omitempty" tf:"response_time_fixed,omitempty"`
 }

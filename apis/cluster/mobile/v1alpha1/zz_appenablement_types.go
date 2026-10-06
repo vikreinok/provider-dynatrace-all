@@ -157,9 +157,17 @@ type SessionReplayInitParameters struct {
 	// Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
 	FullSessionReplay *bool `json:"fullSessionReplay,omitempty" tf:"full_session_replay,omitempty"`
 
+	// (Boolean) Enable New Session Replay Experience
+	// Enable New Session Replay Experience
+	FullSessionReplayOnGrail *bool `json:"fullSessionReplayOnGrail,omitempty" tf:"full_session_replay_on_grail,omitempty"`
+
 	// (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
 	// Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
 	OnCrash *bool `json:"onCrash,omitempty" tf:"on_crash,omitempty"`
+
+	// (Boolean) Enable New Session Replay on Crashes Experience
+	// Enable New Session Replay on Crashes Experience
+	OnCrashOnGrail *bool `json:"onCrashOnGrail,omitempty" tf:"on_crash_on_grail,omitempty"`
 }
 
 type SessionReplayObservation struct {
@@ -172,9 +180,17 @@ type SessionReplayObservation struct {
 	// Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
 	FullSessionReplay *bool `json:"fullSessionReplay,omitempty" tf:"full_session_replay,omitempty"`
 
+	// (Boolean) Enable New Session Replay Experience
+	// Enable New Session Replay Experience
+	FullSessionReplayOnGrail *bool `json:"fullSessionReplayOnGrail,omitempty" tf:"full_session_replay_on_grail,omitempty"`
+
 	// (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
 	// Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
 	OnCrash *bool `json:"onCrash,omitempty" tf:"on_crash,omitempty"`
+
+	// (Boolean) Enable New Session Replay on Crashes Experience
+	// Enable New Session Replay on Crashes Experience
+	OnCrashOnGrail *bool `json:"onCrashOnGrail,omitempty" tf:"on_crash_on_grail,omitempty"`
 }
 
 type SessionReplayParameters struct {
@@ -189,10 +205,20 @@ type SessionReplayParameters struct {
 	// +kubebuilder:validation:Optional
 	FullSessionReplay *bool `json:"fullSessionReplay,omitempty" tf:"full_session_replay,omitempty"`
 
+	// (Boolean) Enable New Session Replay Experience
+	// Enable New Session Replay Experience
+	// +kubebuilder:validation:Optional
+	FullSessionReplayOnGrail *bool `json:"fullSessionReplayOnGrail,omitempty" tf:"full_session_replay_on_grail,omitempty"`
+
 	// (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
 	// Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
 	// +kubebuilder:validation:Optional
 	OnCrash *bool `json:"onCrash" tf:"on_crash,omitempty"`
+
+	// (Boolean) Enable New Session Replay on Crashes Experience
+	// Enable New Session Replay on Crashes Experience
+	// +kubebuilder:validation:Optional
+	OnCrashOnGrail *bool `json:"onCrashOnGrail,omitempty" tf:"on_crash_on_grail,omitempty"`
 }
 
 // AppEnablementSpec defines the desired state of AppEnablement

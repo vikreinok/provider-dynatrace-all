@@ -61,8 +61,8 @@ spec:
                 properties:
                   containerRestarts:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -97,8 +97,8 @@ spec:
                     type: array
                   deploymentStuck:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -128,8 +128,8 @@ spec:
                     type: array
                   highCpuThrottling:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -164,8 +164,8 @@ spec:
                     type: array
                   highCpuUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -200,8 +200,8 @@ spec:
                     type: array
                   highMemoryUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -236,10 +236,28 @@ spec:
                     type: array
                   jobFailureEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -249,8 +267,8 @@ spec:
                     type: array
                   notAllPodsReady:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -280,10 +298,28 @@ spec:
                     type: array
                   oomKills:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -293,8 +329,8 @@ spec:
                     type: array
                   pendingPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -329,10 +365,28 @@ spec:
                     type: array
                   podBackoffEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -342,10 +396,28 @@ spec:
                     type: array
                   podEvictionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -355,10 +427,28 @@ spec:
                     type: array
                   podPreemptionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -368,8 +458,8 @@ spec:
                     type: array
                   podStuckInTerminating:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -404,8 +494,8 @@ spec:
                     type: string
                   workloadWithoutReadyPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -449,8 +539,8 @@ spec:
                 properties:
                   containerRestarts:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -485,8 +575,8 @@ spec:
                     type: array
                   deploymentStuck:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -516,8 +606,8 @@ spec:
                     type: array
                   highCpuThrottling:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -552,8 +642,8 @@ spec:
                     type: array
                   highCpuUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -588,8 +678,8 @@ spec:
                     type: array
                   highMemoryUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -624,10 +714,28 @@ spec:
                     type: array
                   jobFailureEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -637,8 +745,8 @@ spec:
                     type: array
                   notAllPodsReady:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -668,10 +776,28 @@ spec:
                     type: array
                   oomKills:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -681,8 +807,8 @@ spec:
                     type: array
                   pendingPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -717,10 +843,28 @@ spec:
                     type: array
                   podBackoffEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -730,10 +874,28 @@ spec:
                     type: array
                   podEvictionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -743,10 +905,28 @@ spec:
                     type: array
                   podPreemptionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -756,8 +936,8 @@ spec:
                     type: array
                   podStuckInTerminating:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -792,8 +972,8 @@ spec:
                     type: string
                   workloadWithoutReadyPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -944,8 +1124,8 @@ spec:
                 properties:
                   containerRestarts:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -980,8 +1160,8 @@ spec:
                     type: array
                   deploymentStuck:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1011,8 +1191,8 @@ spec:
                     type: array
                   highCpuThrottling:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1047,8 +1227,8 @@ spec:
                     type: array
                   highCpuUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1083,8 +1263,8 @@ spec:
                     type: array
                   highMemoryUsage:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1122,10 +1302,28 @@ spec:
                     type: string
                   jobFailureEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -1135,8 +1333,8 @@ spec:
                     type: array
                   notAllPodsReady:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1166,10 +1364,28 @@ spec:
                     type: array
                   oomKills:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -1179,8 +1395,8 @@ spec:
                     type: array
                   pendingPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1215,10 +1431,28 @@ spec:
                     type: array
                   podBackoffEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -1228,10 +1462,28 @@ spec:
                     type: array
                   podEvictionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -1241,10 +1493,28 @@ spec:
                     type: array
                   podPreemptionEvents:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
+                        configuration:
+                          description: |-
+                            (Block List, Max: 1) Alert if (see below for nested schema)
+                            Alert if
+                          items:
+                            properties:
+                              observationPeriodInMinutes:
+                                description: |-
+                                  (Number) within the last
+                                  within the last
+                                type: number
+                              samplePeriodInMinutes:
+                                description: |-
+                                  (Number) per minute, for any
+                                  events occurred within any
+                                type: number
+                            type: object
+                          type: array
                         enabled:
                           description: |-
                             (Boolean) This setting is enabled (true) or disabled (false)
@@ -1254,8 +1524,8 @@ spec:
                     type: array
                   podStuckInTerminating:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:
@@ -1290,8 +1560,8 @@ spec:
                     type: string
                   workloadWithoutReadyPods:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         configuration:

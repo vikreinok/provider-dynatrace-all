@@ -20,3 +20,6 @@ func (tr *Zone) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Zones) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ZoneV2) Hub() {}

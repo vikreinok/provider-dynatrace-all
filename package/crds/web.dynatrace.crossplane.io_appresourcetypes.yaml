@@ -81,7 +81,8 @@ spec:
                       during update the order will remain untouched
                     type: string
                   primaryResourceType:
-                    description: 'Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
+                    description: 'The primary type of the resource. Possible values:
+                      `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
                     type: string
                   regularExpression:
                     description: The regular expression to detect the resource.
@@ -111,7 +112,8 @@ spec:
                       during update the order will remain untouched
                     type: string
                   primaryResourceType:
-                    description: 'Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
+                    description: 'The primary type of the resource. Possible values:
+                      `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
                     type: string
                   regularExpression:
                     description: The regular expression to detect the resource.
@@ -230,7 +232,8 @@ spec:
                       during update the order will remain untouched
                     type: string
                   primaryResourceType:
-                    description: 'Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
+                    description: 'The primary type of the resource. Possible values:
+                      `CSS`, `IMAGE`, `OTHER`, `SCRIPT`'
                     type: string
                   regularExpression:
                     description: The regular expression to detect the resource.

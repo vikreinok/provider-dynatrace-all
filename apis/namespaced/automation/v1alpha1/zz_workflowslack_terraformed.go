@@ -21,7 +21,7 @@ func (mg *WorkflowSlack) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this WorkflowSlack
 func (tr *WorkflowSlack) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"token": "tokenSecretRef"}
+	return map[string]string{"signing_secret": "signingSecretSecretRef", "token": "tokenSecretRef"}
 }
 
 // GetObservation of this WorkflowSlack

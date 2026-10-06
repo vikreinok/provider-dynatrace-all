@@ -14,53 +14,67 @@ import (
 )
 
 type V2EventsSecurityPipelinegroupsCompositionInitParameters struct {
+
+	// (Block List, Min: 1) (see below for nested schema)
 	PipelineGroupComposition []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionInitParameters `json:"pipelineGroupComposition,omitempty" tf:"pipeline_group_composition,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionObservation struct {
+
+	// (Block List, Min: 1) (see below for nested schema)
 	PipelineGroupComposition []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionObservation `json:"pipelineGroupComposition,omitempty" tf:"pipeline_group_composition,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionParameters struct {
 
+	// (Block List, Min: 1) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	PipelineGroupComposition []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionParameters `json:"pipelineGroupComposition" tf:"pipeline_group_composition,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionInitParameters struct {
 
+	// (Boolean) Placeholder for the wrapped pipeline
 	// Placeholder for the wrapped pipeline
 	IsPipelinePlaceholder *bool `json:"isPipelinePlaceholder,omitempty" tf:"is_pipeline_placeholder,omitempty"`
 
+	// (String) Pipeline ID
 	// Pipeline ID
 	PipelineID *string `json:"pipelineId,omitempty" tf:"pipeline_id,omitempty"`
 
+	// (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
 	// stage configuration for this pipelines
 	Stages []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesInitParameters `json:"stages,omitempty" tf:"stages,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionObservation struct {
 
+	// (Boolean) Placeholder for the wrapped pipeline
 	// Placeholder for the wrapped pipeline
 	IsPipelinePlaceholder *bool `json:"isPipelinePlaceholder,omitempty" tf:"is_pipeline_placeholder,omitempty"`
 
+	// (String) Pipeline ID
 	// Pipeline ID
 	PipelineID *string `json:"pipelineId,omitempty" tf:"pipeline_id,omitempty"`
 
+	// (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
 	// stage configuration for this pipelines
 	Stages []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesObservation `json:"stages,omitempty" tf:"stages,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionParameters struct {
 
+	// (Boolean) Placeholder for the wrapped pipeline
 	// Placeholder for the wrapped pipeline
 	// +kubebuilder:validation:Optional
 	IsPipelinePlaceholder *bool `json:"isPipelinePlaceholder" tf:"is_pipeline_placeholder,omitempty"`
 
+	// (String) Pipeline ID
 	// Pipeline ID
 	// +kubebuilder:validation:Optional
 	PipelineID *string `json:"pipelineId,omitempty" tf:"pipeline_id,omitempty"`
 
+	// (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
 	// stage configuration for this pipelines
 	// +kubebuilder:validation:Optional
 	Stages []V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesParameters `json:"stages,omitempty" tf:"stages,omitempty"`
@@ -68,44 +82,53 @@ type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionParameters
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesInitParameters struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesObservation struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesParameters struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -113,60 +136,73 @@ type V2EventsSecurityPipelinegroupsCompositionPipelineGroupCompositionStagesPara
 
 type V2EventsSecurityPipelinegroupsInitParameters struct {
 
+	// (Block List, Max: 1) Composition (see below for nested schema)
 	// Composition
 	Composition []V2EventsSecurityPipelinegroupsCompositionInitParameters `json:"composition,omitempty" tf:"composition,omitempty"`
 
+	// (String) Display name
 	// Display name
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
+	// (Set of String) Pipelines wrapped by this group
 	// Pipelines wrapped by this group
 	// +listType=set
 	MemberPipelines []*string `json:"memberPipelines,omitempty" tf:"member_pipelines,omitempty"`
 
+	// (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
 	// stage configuration of the member pipelines
 	MemberStages []V2EventsSecurityPipelinegroupsMemberStagesInitParameters `json:"memberStages,omitempty" tf:"member_stages,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsMemberStagesInitParameters struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsMemberStagesObservation struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsMemberStagesParameters struct {
 
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
 	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
+	// (String) Stage configuration type. Possible values: exclude, include, includeAll
 	// Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -174,37 +210,46 @@ type V2EventsSecurityPipelinegroupsMemberStagesParameters struct {
 
 type V2EventsSecurityPipelinegroupsObservation struct {
 
+	// (Block List, Max: 1) Composition (see below for nested schema)
 	// Composition
 	Composition []V2EventsSecurityPipelinegroupsCompositionObservation `json:"composition,omitempty" tf:"composition,omitempty"`
 
+	// (String) Display name
 	// Display name
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
+	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (Set of String) Pipelines wrapped by this group
 	// Pipelines wrapped by this group
 	// +listType=set
 	MemberPipelines []*string `json:"memberPipelines,omitempty" tf:"member_pipelines,omitempty"`
 
+	// (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
 	// stage configuration of the member pipelines
 	MemberStages []V2EventsSecurityPipelinegroupsMemberStagesObservation `json:"memberStages,omitempty" tf:"member_stages,omitempty"`
 }
 
 type V2EventsSecurityPipelinegroupsParameters struct {
 
+	// (Block List, Max: 1) Composition (see below for nested schema)
 	// Composition
 	// +kubebuilder:validation:Optional
 	Composition []V2EventsSecurityPipelinegroupsCompositionParameters `json:"composition,omitempty" tf:"composition,omitempty"`
 
+	// (String) Display name
 	// Display name
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
+	// (Set of String) Pipelines wrapped by this group
 	// Pipelines wrapped by this group
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	MemberPipelines []*string `json:"memberPipelines,omitempty" tf:"member_pipelines,omitempty"`
 
+	// (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
 	// stage configuration of the member pipelines
 	// +kubebuilder:validation:Optional
 	MemberStages []V2EventsSecurityPipelinegroupsMemberStagesParameters `json:"memberStages,omitempty" tf:"member_stages,omitempty"`
@@ -237,7 +282,7 @@ type V2EventsSecurityPipelinegroupsStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// V2EventsSecurityPipelinegroups is the Schema for the V2EventsSecurityPipelinegroupss API. <no value>
+// V2EventsSecurityPipelinegroups is the Schema for the V2EventsSecurityPipelinegroupss API. The resource
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

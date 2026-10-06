@@ -79,8 +79,8 @@ spec:
                     type: array
                   kpm:
                     description: |-
-                      (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-                      Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+                      (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+                      Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
                     type: string
                   scope:
                     description: |-
@@ -139,8 +139,8 @@ spec:
                     type: array
                   kpm:
                     description: |-
-                      (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-                      Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+                      (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+                      Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
                     type: string
                   scope:
                     description: |-
@@ -266,8 +266,8 @@ spec:
                     type: string
                   kpm:
                     description: |-
-                      (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-                      Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+                      (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+                      Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
                     type: string
                   scope:
                     description: |-

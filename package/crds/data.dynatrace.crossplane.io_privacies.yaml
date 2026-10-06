@@ -104,14 +104,14 @@ spec:
                         doNotTrack:
                           description: |-
                             (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-                            Possible Values: `Anonymous`, `Disable_rum`
+                            Possible values: `anonymous`, `disable-rum`
                           type: string
                       type: object
                     type: array
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         ipAddressMasking:
@@ -128,8 +128,8 @@ spec:
                           type: boolean
                         personalDataUriMaskingEnabled:
                           description: |-
-                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
                           type: boolean
                         userActionMaskingEnabled:
                           description: |-
@@ -212,14 +212,14 @@ spec:
                         doNotTrack:
                           description: |-
                             (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-                            Possible Values: `Anonymous`, `Disable_rum`
+                            Possible values: `anonymous`, `disable-rum`
                           type: string
                       type: object
                     type: array
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         ipAddressMasking:
@@ -236,8 +236,8 @@ spec:
                           type: boolean
                         personalDataUriMaskingEnabled:
                           description: |-
-                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
                           type: boolean
                         userActionMaskingEnabled:
                           description: |-
@@ -415,7 +415,7 @@ spec:
                         doNotTrack:
                           description: |-
                             (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-                            Possible Values: `Anonymous`, `Disable_rum`
+                            Possible values: `anonymous`, `disable-rum`
                           type: string
                       type: object
                     type: array
@@ -424,8 +424,8 @@ spec:
                     type: string
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         ipAddressMasking:
@@ -442,8 +442,8 @@ spec:
                           type: boolean
                         personalDataUriMaskingEnabled:
                           description: |-
-                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+                            Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
                           type: boolean
                         userActionMaskingEnabled:
                           description: |-

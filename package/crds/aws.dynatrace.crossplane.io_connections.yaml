@@ -80,13 +80,13 @@ spec:
                   roleBasedAuth:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Role Based Authentication
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array
@@ -96,13 +96,13 @@ spec:
                   webIdentity:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Web Identity
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
                           items:
                             type: string
                           type: array
@@ -131,13 +131,13 @@ spec:
                   roleBasedAuth:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Role Based Authentication
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array
@@ -147,13 +147,13 @@ spec:
                   webIdentity:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Web Identity
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
                           items:
                             type: string
                           type: array
@@ -268,13 +268,13 @@ spec:
                   roleBasedAuth:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Role Based Authentication
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array
@@ -284,13 +284,13 @@ spec:
                   webIdentity:
                     description: |-
                       (Block List, Max: 1) No documentation available (see below for nested schema)
-                      Configuration required for authenticating via AWS Web Identity
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+                            (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+                            Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
                           items:
                             type: string
                           type: array

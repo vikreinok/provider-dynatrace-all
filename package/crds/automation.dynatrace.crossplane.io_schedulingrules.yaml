@@ -74,7 +74,9 @@ spec:
               forProvider:
                 properties:
                   businessCalendar:
-                    description: (String)
+                    description: |-
+                      (String) The ID of the business calendar associated with the scheduling rule
+                      The ID of the business calendar associated with the scheduling rule
                     type: string
                   description:
                     description: |-
@@ -236,7 +238,9 @@ spec:
                   autoscaler.
                 properties:
                   businessCalendar:
-                    description: (String)
+                    description: |-
+                      (String) The ID of the business calendar associated with the scheduling rule
+                      The ID of the business calendar associated with the scheduling rule
                     type: string
                   description:
                     description: |-
@@ -481,7 +485,9 @@ spec:
               atProvider:
                 properties:
                   businessCalendar:
-                    description: (String)
+                    description: |-
+                      (String) The ID of the business calendar associated with the scheduling rule
+                      The ID of the business calendar associated with the scheduling rule
                     type: string
                   description:
                     description: |-

@@ -75,8 +75,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) Optional explanation of this guardian's purpose and scope.
+                      Optional explanation of this guardian's purpose and scope.
                     type: string
                   eventKind:
                     description: |-
@@ -85,13 +85,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) Unique display name for this guardian.
+                      Unique display name for this guardian.
                     type: string
                   objectives:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-                      Objectives
+                      (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+                      The validation criteria evaluated each time this guardian is executed.
                     items:
                       properties:
                         objective:
@@ -101,46 +101,46 @@ spec:
                             properties:
                               autoAdaptiveThresholdEnabled:
                                 description: |-
-                                  (Boolean) Enable auto adaptive threshold
-                                  Enable auto adaptive threshold
+                                  (Boolean) Dynamically computes thresholds from 30 days of history.
+                                  Dynamically computes thresholds from 30 days of history.
                                 type: boolean
                               comparisonOperator:
                                 description: |-
-                                  (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-                                  Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+                                  (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+                                  Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
                                 type: string
                               description:
                                 description: |-
-                                  (String) Description
-                                  no documentation available
+                                  (String) Optional explanation of this guardian's purpose and scope.
+                                  Optional short explanation of what this objective measures.
                                 type: string
                               displayUnit:
                                 description: |-
-                                  (Block List, Max: 1) Display Unit (see below for nested schema)
-                                  Display Unit
+                                  (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+                                  Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
                                 items:
                                   properties:
                                     base:
                                       description: |-
-                                        (String) Base Unit
-                                        Base Unit
+                                        (String) Unit the DQL query returns its result in. Source unit for conversion.
+                                        Unit the DQL query returns its result in. Source unit for conversion.
                                       type: string
                                     decimals:
                                       description: |-
-                                        (Number) Decimals
-                                        Decimals
+                                        4) used when formatting the displayed value.
+                                        Number of decimal places (0-4) used when formatting the displayed value.
                                       type: number
                                     display:
                                       description: |-
-                                        (String) display as unit
-                                        display as unit
+                                        is.
+                                        Unit to display the value in after conversion. Use Default to show the base unit as-is.
                                       type: string
                                   type: object
                                 type: array
                               dqlQuery:
                                 description: |-
-                                  (String) DQL query
-                                  DQL query
+                                  (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+                                  DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
                                 type: string
                               links:
                                 description: |-
@@ -169,13 +169,13 @@ spec:
                                 type: array
                               name:
                                 description: |-
-                                  (String) Name
-                                  Objective name
+                                  (String) Unique display name for this guardian.
+                                  Unique name within this guardian. Included in every emitted validation event as the objective identifier.
                                 type: string
                               objectiveType:
                                 description: |-
-                                  (String) Objective type. Possible values: DQL, REFERENCE_SLO
-                                  Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+                                  (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+                                  How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
                                 type: string
                               referenceSlo:
                                 description: |-
@@ -184,8 +184,8 @@ spec:
                                 type: string
                               segments:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+                                  Optional Grail segments to scope the DQL query to specific data.
                                 items:
                                   properties:
                                     segment:
@@ -196,12 +196,12 @@ spec:
                                           id:
                                             description: |-
                                               (String) The ID of this resource.
-                                              Segment ID
+                                              Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
                                             type: string
                                           variables:
                                             description: |-
                                               (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-                                              Segment Variables
+                                              Variables to parameterize the segment filter.
                                             items:
                                               properties:
                                                 variable:
@@ -211,13 +211,13 @@ spec:
                                                     properties:
                                                       name:
                                                         description: |-
-                                                          (String) Name
-                                                          Variable Name
+                                                          (String) Unique display name for this guardian.
+                                                          Name of the variable within the segment definition.
                                                         type: string
                                                       values:
                                                         description: |-
-                                                          (List of String) Variable Values
-                                                          Variable Values
+                                                          value filter expansion.
+                                                          One or more values for the variable, enabling multi-value filter expansion.
                                                         items:
                                                           type: string
                                                         type: array
@@ -231,13 +231,13 @@ spec:
                                 type: array
                               target:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+                                  Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
                                 type: number
                               warning:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+                                  Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
                                 type: number
                             type: object
                           type: array
@@ -264,13 +264,13 @@ spec:
                             properties:
                               definition:
                                 description: |-
-                                  (String) Value
-                                  Value
+                                  (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+                                  Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
                                 type: string
                               name:
                                 description: |-
-                                  (String) Name
-                                  no documentation available
+                                  (String) Unique display name for this guardian.
+                                  Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
                                 type: string
                             type: object
                           type: array
@@ -292,8 +292,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) Optional explanation of this guardian's purpose and scope.
+                      Optional explanation of this guardian's purpose and scope.
                     type: string
                   eventKind:
                     description: |-
@@ -302,13 +302,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) Unique display name for this guardian.
+                      Unique display name for this guardian.
                     type: string
                   objectives:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-                      Objectives
+                      (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+                      The validation criteria evaluated each time this guardian is executed.
                     items:
                       properties:
                         objective:
@@ -318,46 +318,46 @@ spec:
                             properties:
                               autoAdaptiveThresholdEnabled:
                                 description: |-
-                                  (Boolean) Enable auto adaptive threshold
-                                  Enable auto adaptive threshold
+                                  (Boolean) Dynamically computes thresholds from 30 days of history.
+                                  Dynamically computes thresholds from 30 days of history.
                                 type: boolean
                               comparisonOperator:
                                 description: |-
-                                  (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-                                  Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+                                  (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+                                  Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
                                 type: string
                               description:
                                 description: |-
-                                  (String) Description
-                                  no documentation available
+                                  (String) Optional explanation of this guardian's purpose and scope.
+                                  Optional short explanation of what this objective measures.
                                 type: string
                               displayUnit:
                                 description: |-
-                                  (Block List, Max: 1) Display Unit (see below for nested schema)
-                                  Display Unit
+                                  (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+                                  Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
                                 items:
                                   properties:
                                     base:
                                       description: |-
-                                        (String) Base Unit
-                                        Base Unit
+                                        (String) Unit the DQL query returns its result in. Source unit for conversion.
+                                        Unit the DQL query returns its result in. Source unit for conversion.
                                       type: string
                                     decimals:
                                       description: |-
-                                        (Number) Decimals
-                                        Decimals
+                                        4) used when formatting the displayed value.
+                                        Number of decimal places (0-4) used when formatting the displayed value.
                                       type: number
                                     display:
                                       description: |-
-                                        (String) display as unit
-                                        display as unit
+                                        is.
+                                        Unit to display the value in after conversion. Use Default to show the base unit as-is.
                                       type: string
                                   type: object
                                 type: array
                               dqlQuery:
                                 description: |-
-                                  (String) DQL query
-                                  DQL query
+                                  (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+                                  DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
                                 type: string
                               links:
                                 description: |-
@@ -386,13 +386,13 @@ spec:
                                 type: array
                               name:
                                 description: |-
-                                  (String) Name
-                                  Objective name
+                                  (String) Unique display name for this guardian.
+                                  Unique name within this guardian. Included in every emitted validation event as the objective identifier.
                                 type: string
                               objectiveType:
                                 description: |-
-                                  (String) Objective type. Possible values: DQL, REFERENCE_SLO
-                                  Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+                                  (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+                                  How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
                                 type: string
                               referenceSlo:
                                 description: |-
@@ -401,8 +401,8 @@ spec:
                                 type: string
                               segments:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+                                  Optional Grail segments to scope the DQL query to specific data.
                                 items:
                                   properties:
                                     segment:
@@ -413,12 +413,12 @@ spec:
                                           id:
                                             description: |-
                                               (String) The ID of this resource.
-                                              Segment ID
+                                              Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
                                             type: string
                                           variables:
                                             description: |-
                                               (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-                                              Segment Variables
+                                              Variables to parameterize the segment filter.
                                             items:
                                               properties:
                                                 variable:
@@ -428,13 +428,13 @@ spec:
                                                     properties:
                                                       name:
                                                         description: |-
-                                                          (String) Name
-                                                          Variable Name
+                                                          (String) Unique display name for this guardian.
+                                                          Name of the variable within the segment definition.
                                                         type: string
                                                       values:
                                                         description: |-
-                                                          (List of String) Variable Values
-                                                          Variable Values
+                                                          value filter expansion.
+                                                          One or more values for the variable, enabling multi-value filter expansion.
                                                         items:
                                                           type: string
                                                         type: array
@@ -448,13 +448,13 @@ spec:
                                 type: array
                               target:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+                                  Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
                                 type: number
                               warning:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+                                  Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
                                 type: number
                             type: object
                           type: array
@@ -481,13 +481,13 @@ spec:
                             properties:
                               definition:
                                 description: |-
-                                  (String) Value
-                                  Value
+                                  (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+                                  Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
                                 type: string
                               name:
                                 description: |-
-                                  (String) Name
-                                  no documentation available
+                                  (String) Unique display name for this guardian.
+                                  Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
                                 type: string
                             type: object
                           type: array
@@ -596,8 +596,8 @@ spec:
                 properties:
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) Optional explanation of this guardian's purpose and scope.
+                      Optional explanation of this guardian's purpose and scope.
                     type: string
                   eventKind:
                     description: |-
@@ -609,13 +609,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) Unique display name for this guardian.
+                      Unique display name for this guardian.
                     type: string
                   objectives:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-                      Objectives
+                      (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+                      The validation criteria evaluated each time this guardian is executed.
                     items:
                       properties:
                         objective:
@@ -625,46 +625,46 @@ spec:
                             properties:
                               autoAdaptiveThresholdEnabled:
                                 description: |-
-                                  (Boolean) Enable auto adaptive threshold
-                                  Enable auto adaptive threshold
+                                  (Boolean) Dynamically computes thresholds from 30 days of history.
+                                  Dynamically computes thresholds from 30 days of history.
                                 type: boolean
                               comparisonOperator:
                                 description: |-
-                                  (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-                                  Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+                                  (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+                                  Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
                                 type: string
                               description:
                                 description: |-
-                                  (String) Description
-                                  no documentation available
+                                  (String) Optional explanation of this guardian's purpose and scope.
+                                  Optional short explanation of what this objective measures.
                                 type: string
                               displayUnit:
                                 description: |-
-                                  (Block List, Max: 1) Display Unit (see below for nested schema)
-                                  Display Unit
+                                  (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+                                  Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
                                 items:
                                   properties:
                                     base:
                                       description: |-
-                                        (String) Base Unit
-                                        Base Unit
+                                        (String) Unit the DQL query returns its result in. Source unit for conversion.
+                                        Unit the DQL query returns its result in. Source unit for conversion.
                                       type: string
                                     decimals:
                                       description: |-
-                                        (Number) Decimals
-                                        Decimals
+                                        4) used when formatting the displayed value.
+                                        Number of decimal places (0-4) used when formatting the displayed value.
                                       type: number
                                     display:
                                       description: |-
-                                        (String) display as unit
-                                        display as unit
+                                        is.
+                                        Unit to display the value in after conversion. Use Default to show the base unit as-is.
                                       type: string
                                   type: object
                                 type: array
                               dqlQuery:
                                 description: |-
-                                  (String) DQL query
-                                  DQL query
+                                  (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+                                  DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
                                 type: string
                               links:
                                 description: |-
@@ -693,13 +693,13 @@ spec:
                                 type: array
                               name:
                                 description: |-
-                                  (String) Name
-                                  Objective name
+                                  (String) Unique display name for this guardian.
+                                  Unique name within this guardian. Included in every emitted validation event as the objective identifier.
                                 type: string
                               objectiveType:
                                 description: |-
-                                  (String) Objective type. Possible values: DQL, REFERENCE_SLO
-                                  Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+                                  (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+                                  How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
                                 type: string
                               referenceSlo:
                                 description: |-
@@ -708,8 +708,8 @@ spec:
                                 type: string
                               segments:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+                                  Optional Grail segments to scope the DQL query to specific data.
                                 items:
                                   properties:
                                     segment:
@@ -720,12 +720,12 @@ spec:
                                           id:
                                             description: |-
                                               (String) The ID of this resource.
-                                              Segment ID
+                                              Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
                                             type: string
                                           variables:
                                             description: |-
                                               (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-                                              Segment Variables
+                                              Variables to parameterize the segment filter.
                                             items:
                                               properties:
                                                 variable:
@@ -735,13 +735,13 @@ spec:
                                                     properties:
                                                       name:
                                                         description: |-
-                                                          (String) Name
-                                                          Variable Name
+                                                          (String) Unique display name for this guardian.
+                                                          Name of the variable within the segment definition.
                                                         type: string
                                                       values:
                                                         description: |-
-                                                          (List of String) Variable Values
-                                                          Variable Values
+                                                          value filter expansion.
+                                                          One or more values for the variable, enabling multi-value filter expansion.
                                                         items:
                                                           type: string
                                                         type: array
@@ -755,13 +755,13 @@ spec:
                                 type: array
                               target:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+                                  Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
                                 type: number
                               warning:
                                 description: |-
-                                  (Number) no documentation available
-                                  no documentation available
+                                  (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+                                  Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
                                 type: number
                             type: object
                           type: array
@@ -788,13 +788,13 @@ spec:
                             properties:
                               definition:
                                 description: |-
-                                  (String) Value
-                                  Value
+                                  (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+                                  Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
                                 type: string
                               name:
                                 description: |-
-                                  (String) Name
-                                  no documentation available
+                                  (String) Unique display name for this guardian.
+                                  Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
                                 type: string
                             type: object
                           type: array

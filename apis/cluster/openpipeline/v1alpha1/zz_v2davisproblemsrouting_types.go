@@ -63,8 +63,8 @@ type V2DavisProblemsRoutingRoutingEntriesRoutingEntryInitParameters struct {
 	// Builtin Pipeline ID
 	BuiltinPipelineID *string `json:"builtinPipelineId,omitempty" tf:"builtin_pipeline_id,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
@@ -90,8 +90,8 @@ type V2DavisProblemsRoutingRoutingEntriesRoutingEntryObservation struct {
 	// Builtin Pipeline ID
 	BuiltinPipelineID *string `json:"builtinPipelineId,omitempty" tf:"builtin_pipeline_id,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
@@ -118,8 +118,8 @@ type V2DavisProblemsRoutingRoutingEntriesRoutingEntryParameters struct {
 	// +kubebuilder:validation:Optional
 	BuiltinPipelineID *string `json:"builtinPipelineId,omitempty" tf:"builtin_pipeline_id,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description" tf:"description,omitempty"`
 

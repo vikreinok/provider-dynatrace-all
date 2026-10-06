@@ -15,7 +15,7 @@ import (
 
 type AppBeaconOriginsInitParameters struct {
 
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 
 	// Pattern
@@ -25,7 +25,7 @@ type AppBeaconOriginsInitParameters struct {
 type AppBeaconOriginsObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 
 	// Pattern
@@ -34,7 +34,7 @@ type AppBeaconOriginsObservation struct {
 
 type AppBeaconOriginsParameters struct {
 
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	// +kubebuilder:validation:Optional
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 

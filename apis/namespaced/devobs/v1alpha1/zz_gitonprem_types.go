@@ -15,23 +15,25 @@ import (
 
 type GitOnpremInitParameters struct {
 
-	// (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-	// Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+	// (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+	// The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
 	GitProvider *string `json:"gitProvider,omitempty" tf:"git_provider,omitempty"`
 
 	// (Boolean) If turned on, requests to your Gitlab server will have the credentials option set to include. Otherwise, it will be set to omit.
 	// If turned on, requests to your Gitlab server will have the `credentials` option set to `include`. Otherwise, it will be set to `omit`.
 	IncludeCredentials *bool `json:"includeCredentials,omitempty" tf:"include_credentials,omitempty"`
 
-	// (String) An HTTP/HTTPS URL of your server
-	// An HTTP/HTTPS URL of your server
+	// (String) An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+	// An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type GitOnpremObservation struct {
 
-	// (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-	// Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+	// (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+	// The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
 	GitProvider *string `json:"gitProvider,omitempty" tf:"git_provider,omitempty"`
 
 	// (String) The ID of this resource.
@@ -41,15 +43,17 @@ type GitOnpremObservation struct {
 	// If turned on, requests to your Gitlab server will have the `credentials` option set to `include`. Otherwise, it will be set to `omit`.
 	IncludeCredentials *bool `json:"includeCredentials,omitempty" tf:"include_credentials,omitempty"`
 
-	// (String) An HTTP/HTTPS URL of your server
-	// An HTTP/HTTPS URL of your server
+	// (String) An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+	// An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type GitOnpremParameters struct {
 
-	// (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-	// Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+	// (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+	// The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
 	// +kubebuilder:validation:Optional
 	GitProvider *string `json:"gitProvider,omitempty" tf:"git_provider,omitempty"`
 
@@ -58,8 +62,10 @@ type GitOnpremParameters struct {
 	// +kubebuilder:validation:Optional
 	IncludeCredentials *bool `json:"includeCredentials,omitempty" tf:"include_credentials,omitempty"`
 
-	// (String) An HTTP/HTTPS URL of your server
-	// An HTTP/HTTPS URL of your server
+	// (String) An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+	// An HTTPS URL of your server (HTTP not supported)
+	// Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }

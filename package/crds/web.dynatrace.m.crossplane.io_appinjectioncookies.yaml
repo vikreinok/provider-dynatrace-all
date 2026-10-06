@@ -71,8 +71,8 @@ spec:
                     type: string
                   sameSiteCookieAttribute:
                     description: |-
-                      (String) Possible Values: LAX, NONE, NOTSET, STRICT
-                      Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+                      party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+                      Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
                     type: string
                   useSecureCookieAttribute:
                     description: |-
@@ -105,8 +105,8 @@ spec:
                     type: string
                   sameSiteCookieAttribute:
                     description: |-
-                      (String) Possible Values: LAX, NONE, NOTSET, STRICT
-                      Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+                      party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+                      Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
                     type: string
                   useSecureCookieAttribute:
                     description: |-
@@ -205,8 +205,8 @@ spec:
                     type: string
                   sameSiteCookieAttribute:
                     description: |-
-                      (String) Possible Values: LAX, NONE, NOTSET, STRICT
-                      Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+                      party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+                      Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
                     type: string
                   useSecureCookieAttribute:
                     description: |-

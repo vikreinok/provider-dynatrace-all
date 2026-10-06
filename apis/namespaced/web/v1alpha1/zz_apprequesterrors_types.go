@@ -42,8 +42,8 @@ type AppRequestErrorsInitParameters struct {
 	// (Field has overlap with `dynatrace_application_error_rules`) This setting overrides Apdex settings for individual rules listed below
 	IgnoreRequestErrorsInApdexCalculation *bool `json:"ignoreRequestErrorsInApdexCalculation,omitempty" tf:"ignore_request_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
 
@@ -60,8 +60,8 @@ type AppRequestErrorsObservation struct {
 	// (Field has overlap with `dynatrace_application_error_rules`) This setting overrides Apdex settings for individual rules listed below
 	IgnoreRequestErrorsInApdexCalculation *bool `json:"ignoreRequestErrorsInApdexCalculation,omitempty" tf:"ignore_request_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
 
@@ -77,8 +77,8 @@ type AppRequestErrorsParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreRequestErrorsInApdexCalculation *bool `json:"ignoreRequestErrorsInApdexCalculation,omitempty" tf:"ignore_request_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
@@ -207,35 +207,35 @@ type ErrorRulesErrorRuleParameters struct {
 
 type FilterSettingsInitParameters struct {
 
-	// (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type FilterSettingsObservation struct {
 
-	// (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type FilterSettingsParameters struct {
 
-	// (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	// +kubebuilder:validation:Optional
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }

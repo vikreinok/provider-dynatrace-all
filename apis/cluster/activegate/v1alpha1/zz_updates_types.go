@@ -13,22 +13,67 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
-type UpdatesInitParameters struct {
+type UpdateWindowInitParameters struct {
 
-	// (Boolean) Automatic updates at earliest convenience
-	// Automatic updates at earliest convenience
-	AutoUpdate *bool `json:"autoUpdate,omitempty" tf:"auto_update,omitempty"`
+	// (Block Set, Min: 1) (see below for nested schema)
+	// Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+	UpdateWindow *string `json:"updateWindow,omitempty" tf:"update_window,omitempty"`
+}
+
+type UpdateWindowObservation struct {
+
+	// (Block Set, Min: 1) (see below for nested schema)
+	// Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+	UpdateWindow *string `json:"updateWindow,omitempty" tf:"update_window,omitempty"`
+}
+
+type UpdateWindowParameters struct {
+
+	// (Block Set, Min: 1) (see below for nested schema)
+	// Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+	// +kubebuilder:validation:Optional
+	UpdateWindow *string `json:"updateWindow" tf:"update_window,omitempty"`
+}
+
+type UpdateWindowsInitParameters struct {
+
+	// (Block Set, Min: 1) (see below for nested schema)
+	UpdateWindow []UpdateWindowInitParameters `json:"updateWindow,omitempty" tf:"update_window,omitempty"`
+}
+
+type UpdateWindowsObservation struct {
+
+	// (Block Set, Min: 1) (see below for nested schema)
+	UpdateWindow []UpdateWindowObservation `json:"updateWindow,omitempty" tf:"update_window,omitempty"`
+}
+
+type UpdateWindowsParameters struct {
+
+	// (Block Set, Min: 1) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	UpdateWindow []UpdateWindowParameters `json:"updateWindow" tf:"update_window,omitempty"`
+}
+
+type UpdatesInitParameters struct {
 
 	// (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	// The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
+
+	// (String) Target version
+	// Target version
+	TargetVersion *string `json:"targetVersion,omitempty" tf:"target_version,omitempty"`
+
+	// (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+	// Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+	UpdateMode *string `json:"updateMode,omitempty" tf:"update_mode,omitempty"`
+
+	// (Block List, Max: 1) Update windows (see below for nested schema)
+	// Update windows
+	UpdateWindows []UpdateWindowsInitParameters `json:"updateWindows,omitempty" tf:"update_windows,omitempty"`
 }
 
 type UpdatesObservation struct {
-
-	// (Boolean) Automatic updates at earliest convenience
-	// Automatic updates at earliest convenience
-	AutoUpdate *bool `json:"autoUpdate,omitempty" tf:"auto_update,omitempty"`
 
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -36,19 +81,41 @@ type UpdatesObservation struct {
 	// (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	// The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
+
+	// (String) Target version
+	// Target version
+	TargetVersion *string `json:"targetVersion,omitempty" tf:"target_version,omitempty"`
+
+	// (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+	// Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+	UpdateMode *string `json:"updateMode,omitempty" tf:"update_mode,omitempty"`
+
+	// (Block List, Max: 1) Update windows (see below for nested schema)
+	// Update windows
+	UpdateWindows []UpdateWindowsObservation `json:"updateWindows,omitempty" tf:"update_windows,omitempty"`
 }
 
 type UpdatesParameters struct {
-
-	// (Boolean) Automatic updates at earliest convenience
-	// Automatic updates at earliest convenience
-	// +kubebuilder:validation:Optional
-	AutoUpdate *bool `json:"autoUpdate,omitempty" tf:"auto_update,omitempty"`
 
 	// (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	// The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
+
+	// (String) Target version
+	// Target version
+	// +kubebuilder:validation:Optional
+	TargetVersion *string `json:"targetVersion,omitempty" tf:"target_version,omitempty"`
+
+	// (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+	// Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+	// +kubebuilder:validation:Optional
+	UpdateMode *string `json:"updateMode,omitempty" tf:"update_mode,omitempty"`
+
+	// (Block List, Max: 1) Update windows (see below for nested schema)
+	// Update windows
+	// +kubebuilder:validation:Optional
+	UpdateWindows []UpdateWindowsParameters `json:"updateWindows,omitempty" tf:"update_windows,omitempty"`
 }
 
 // UpdatesSpec defines the desired state of Updates
@@ -87,7 +154,8 @@ type UpdatesStatus struct {
 type Updates struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.autoUpdate) || (has(self.initProvider) && has(self.initProvider.autoUpdate))",message="spec.forProvider.autoUpdate is a required parameter"
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.targetVersion) || (has(self.initProvider) && has(self.initProvider.targetVersion))",message="spec.forProvider.targetVersion is a required parameter"
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.updateMode) || (has(self.initProvider) && has(self.initProvider.updateMode))",message="spec.forProvider.updateMode is a required parameter"
 	Spec   UpdatesSpec   `json:"spec"`
 	Status UpdatesStatus `json:"status,omitempty"`
 }

@@ -18,7 +18,7 @@ type AppJavascriptUpdatesInitParameters struct {
 	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// Possible Values: `CUSTOM`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
+	// Choose version. Possible values: `CUSTOM`, `LATEST_IE11_SUPPORTED`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
 	JavascriptVersion *string `json:"javascriptVersion,omitempty" tf:"javascript_version,omitempty"`
 }
 
@@ -29,7 +29,7 @@ type AppJavascriptUpdatesObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Possible Values: `CUSTOM`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
+	// Choose version. Possible values: `CUSTOM`, `LATEST_IE11_SUPPORTED`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
 	JavascriptVersion *string `json:"javascriptVersion,omitempty" tf:"javascript_version,omitempty"`
 }
 
@@ -39,7 +39,7 @@ type AppJavascriptUpdatesParameters struct {
 	// +kubebuilder:validation:Optional
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// Possible Values: `CUSTOM`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
+	// Choose version. Possible values: `CUSTOM`, `LATEST_IE11_SUPPORTED`, `LATEST_IE7_10_SUPPORTED`, `LATEST_STABLE`, `PREVIOUS_STABLE`
 	// +kubebuilder:validation:Optional
 	JavascriptVersion *string `json:"javascriptVersion,omitempty" tf:"javascript_version,omitempty"`
 }

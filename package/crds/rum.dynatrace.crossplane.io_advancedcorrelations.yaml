@@ -75,8 +75,8 @@ spec:
                 properties:
                   matcher:
                     description: |-
-                      (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-                      Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+                      (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+                      Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
                     type: string
                   pattern:
                     description: |-
@@ -99,8 +99,8 @@ spec:
                 properties:
                   matcher:
                     description: |-
-                      (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-                      Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+                      (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+                      Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
                     type: string
                   pattern:
                     description: |-
@@ -213,8 +213,8 @@ spec:
                     type: string
                   matcher:
                     description: |-
-                      (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-                      Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+                      (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+                      Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
                     type: string
                   pattern:
                     description: |-

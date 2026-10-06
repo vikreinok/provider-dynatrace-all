@@ -34,13 +34,14 @@ type DetectionConditionsLinuxParameters struct {
 
 type DetectionConditionsWindowHostMetadataConditionInitParameters struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -61,13 +62,14 @@ type DetectionConditionsWindowHostMetadataConditionInitParameters struct {
 
 type DetectionConditionsWindowHostMetadataConditionObservation struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -88,14 +90,15 @@ type DetectionConditionsWindowHostMetadataConditionObservation struct {
 
 type DetectionConditionsWindowHostMetadataConditionParameters struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	// +kubebuilder:validation:Optional
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -121,6 +124,7 @@ type DetectionConditionsWindowInitParameters struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -134,16 +138,16 @@ type DetectionConditionsWindowInitParameters struct {
 	// Brackets **(** and **)** that are part of the matched property **must be escaped with a tilde (~)**
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Resource attribute
 	HostMetadataCondition []DetectionConditionsWindowHostMetadataConditionInitParameters `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
 	// (String) This string has to match a required format. See OS services monitoring.
@@ -172,6 +176,7 @@ type DetectionConditionsWindowObservation struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -185,16 +190,16 @@ type DetectionConditionsWindowObservation struct {
 	// Brackets **(** and **)** that are part of the matched property **must be escaped with a tilde (~)**
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Resource attribute
 	HostMetadataCondition []DetectionConditionsWindowHostMetadataConditionObservation `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
 	// (String) This string has to match a required format. See OS services monitoring.
@@ -223,6 +228,7 @@ type DetectionConditionsWindowParameters struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -237,18 +243,18 @@ type DetectionConditionsWindowParameters struct {
 	// +kubebuilder:validation:Optional
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Resource attribute
 	// +kubebuilder:validation:Optional
 	HostMetadataCondition []DetectionConditionsWindowHostMetadataConditionParameters `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `DisplayName`, `Manufacturer`, `Path`, `ServiceName`, `StartupType`
 	// +kubebuilder:validation:Optional
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	// +kubebuilder:validation:Optional
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
@@ -295,13 +301,14 @@ type DetectionConditionsWindowsParameters struct {
 
 type HostMetadataConditionInitParameters struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -322,13 +329,14 @@ type HostMetadataConditionInitParameters struct {
 
 type HostMetadataConditionObservation struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -349,14 +357,15 @@ type HostMetadataConditionObservation struct {
 
 type HostMetadataConditionParameters struct {
 
-	// (Boolean) When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
-	// When enabled, the condition requires a metadata key to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// (Boolean) When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
+	// When enabled, the condition requires a resource attribute to exist and match the constraints; when disabled, the key is optional but must still match the constrains if it is present.
 	// +kubebuilder:validation:Optional
 	KeyMustExist *bool `json:"keyMustExist,omitempty" tf:"key_must_exist,omitempty"`
 
 	// (String) This string has to match a required format.
 	// This string has to match a required format.
 	//
+	// - `$match(ver*_1.2.?)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(production)` – Matches if `production` appears anywhere in the host metadata value.
 	// - `$eq(production)` – Matches if `production` matches the host metadata value exactly.
 	// - `$prefix(production)` – Matches if `production` matches the prefix of the host metadata value.
@@ -383,8 +392,8 @@ type ItemInitParameters struct {
 	// Type 'dt.' for key hints.
 	MetadataKey *string `json:"metadataKey,omitempty" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	MetadataValue *string `json:"metadataValue,omitempty" tf:"metadata_value,omitempty"`
 }
 
@@ -394,8 +403,8 @@ type ItemObservation struct {
 	// Type 'dt.' for key hints.
 	MetadataKey *string `json:"metadataKey,omitempty" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	MetadataValue *string `json:"metadataValue,omitempty" tf:"metadata_value,omitempty"`
 }
 
@@ -406,8 +415,8 @@ type ItemParameters struct {
 	// +kubebuilder:validation:Optional
 	MetadataKey *string `json:"metadataKey" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	MetadataValue *string `json:"metadataValue" tf:"metadata_value,omitempty"`
 }
@@ -417,6 +426,7 @@ type LinuxDetectionConditionInitParameters struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -430,16 +440,22 @@ type LinuxDetectionConditionInitParameters struct {
 	// Brackets **(** and **)** that are part of the matched property **must be escaped with a tilde (~)**
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Host resource attributes are dimensions enriching the host including custom metadata which are user-defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	//
+	// By defining custom metadata, you can enrich the monitoring data with context specific to your organization's needs, such as environment names, team ownership, application versions, or any other relevant details.
+	//
+	// See [Define tags and metadata for hosts](https://dt-url.net/w3hv0kbw).
+	//
+	// Note: Starting from version 1.325 host resource attributes are supported in addition to host custom metadata.
 	HostMetadataCondition []HostMetadataConditionInitParameters `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `ServiceName`, `StartupType`
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
 	// (String) This string has to match a required format. See OS services monitoring.
@@ -457,6 +473,9 @@ type LinuxDetectionConditionInitParameters struct {
 	// - `enabled-runtime`
 	// - `static`
 	// - `disabled`
+	// - `indirect`
+	// - `linked`
+	// - `linked-runtime`
 	StartupCondition *string `json:"startupCondition,omitempty" tf:"startup_condition,omitempty"`
 }
 
@@ -465,6 +484,7 @@ type LinuxDetectionConditionObservation struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -478,16 +498,22 @@ type LinuxDetectionConditionObservation struct {
 	// Brackets **(** and **)** that are part of the matched property **must be escaped with a tilde (~)**
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Host resource attributes are dimensions enriching the host including custom metadata which are user-defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	//
+	// By defining custom metadata, you can enrich the monitoring data with context specific to your organization's needs, such as environment names, team ownership, application versions, or any other relevant details.
+	//
+	// See [Define tags and metadata for hosts](https://dt-url.net/w3hv0kbw).
+	//
+	// Note: Starting from version 1.325 host resource attributes are supported in addition to host custom metadata.
 	HostMetadataCondition []HostMetadataConditionObservation `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `ServiceName`, `StartupType`
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
 	// (String) This string has to match a required format. See OS services monitoring.
@@ -505,6 +531,9 @@ type LinuxDetectionConditionObservation struct {
 	// - `enabled-runtime`
 	// - `static`
 	// - `disabled`
+	// - `indirect`
+	// - `linked`
+	// - `linked-runtime`
 	StartupCondition *string `json:"startupCondition,omitempty" tf:"startup_condition,omitempty"`
 }
 
@@ -513,6 +542,7 @@ type LinuxDetectionConditionParameters struct {
 	// (String) This string has to match a required format. See OS services monitoring.
 	// This string has to match a required format. See [OS services monitoring](https://dt-url.net/vl03xzk).
 	//
+	// - `$match(ip?tables*)` – Matches string with wildcards: `*` any number (including zero) of characters and `?` exactly one character.
 	// - `$contains(ssh)` – Matches if `ssh` appears anywhere in the service's property value.
 	// - `$eq(sshd)` – Matches if `sshd` matches the service's property value exactly.
 	// - `$prefix(ss)` – Matches if `ss` matches the prefix of the service's property value.
@@ -527,18 +557,24 @@ type LinuxDetectionConditionParameters struct {
 	// +kubebuilder:validation:Optional
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (Block List, Max: 1) Custom metadata (see below for nested schema)
-	// Custom metadata
+	// defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	// Host resource attributes are dimensions enriching the host including custom metadata which are user-defined key-value pairs that you can assign to hosts monitored by Dynatrace.
+	//
+	// By defining custom metadata, you can enrich the monitoring data with context specific to your organization's needs, such as environment names, team ownership, application versions, or any other relevant details.
+	//
+	// See [Define tags and metadata for hosts](https://dt-url.net/w3hv0kbw).
+	//
+	// Note: Starting from version 1.325 host resource attributes are supported in addition to host custom metadata.
 	// +kubebuilder:validation:Optional
 	HostMetadataCondition []HostMetadataConditionParameters `json:"hostMetadataCondition,omitempty" tf:"host_metadata_condition,omitempty"`
 
-	// (String) Possible Values: ServiceName, StartupType
-	// Possible Values: `ServiceName`, `StartupType`
+	// (String) Service property. Possible values: ServiceName, StartupType
+	// Service property. Possible values: `ServiceName`, `StartupType`
 	// +kubebuilder:validation:Optional
 	Property *string `json:"property,omitempty" tf:"property,omitempty"`
 
-	// (String) Possible Values: RuleTypeHost, RuleTypeOsService
-	// Possible Values: `RuleTypeHost`, `RuleTypeOsService`
+	// (String) Rule scope. Possible values: RuleTypeHost, RuleTypeOsService
+	// Rule scope. Possible values: `RuleTypeHost`, `RuleTypeOsService`
 	// +kubebuilder:validation:Optional
 	RuleType *string `json:"ruleType,omitempty" tf:"rule_type,omitempty"`
 
@@ -557,6 +593,9 @@ type LinuxDetectionConditionParameters struct {
 	// - `enabled-runtime`
 	// - `static`
 	// - `disabled`
+	// - `indirect`
+	// - `linked`
+	// - `linked-runtime`
 	// +kubebuilder:validation:Optional
 	StartupCondition *string `json:"startupCondition,omitempty" tf:"startup_condition,omitempty"`
 }
@@ -612,6 +651,8 @@ type ServicesInitParameters struct {
 
 	// (Boolean) Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to documentation for consumption examples. Each monitored service consumes one custom metric.
 	// Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to [documentation](https://dt-url.net/vl03xzk) for consumption examples. Each monitored service consumes one custom metric.
+	//
+	// **The feature can't be configured on hosts in Discovery mode**
 	Monitoring *bool `json:"monitoring,omitempty" tf:"monitoring,omitempty"`
 
 	// (String) Rule name
@@ -665,8 +706,8 @@ type ServicesInitParameters struct {
 	// - `paused`
 	StatusConditionWindows *string `json:"statusConditionWindows,omitempty" tf:"status_condition_windows,omitempty"`
 
-	// (String) Possible Values: LINUX, WINDOWS
-	// Possible Values: `LINUX`, `WINDOWS`
+	// (String) System. Possible values: LINUX, WINDOWS
+	// System. Possible values: `LINUX`, `WINDOWS`
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 }
 
@@ -705,6 +746,8 @@ type ServicesObservation struct {
 
 	// (Boolean) Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to documentation for consumption examples. Each monitored service consumes one custom metric.
 	// Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to [documentation](https://dt-url.net/vl03xzk) for consumption examples. Each monitored service consumes one custom metric.
+	//
+	// **The feature can't be configured on hosts in Discovery mode**
 	Monitoring *bool `json:"monitoring,omitempty" tf:"monitoring,omitempty"`
 
 	// (String) Rule name
@@ -758,8 +801,8 @@ type ServicesObservation struct {
 	// - `paused`
 	StatusConditionWindows *string `json:"statusConditionWindows,omitempty" tf:"status_condition_windows,omitempty"`
 
-	// (String) Possible Values: LINUX, WINDOWS
-	// Possible Values: `LINUX`, `WINDOWS`
+	// (String) System. Possible values: LINUX, WINDOWS
+	// System. Possible values: `LINUX`, `WINDOWS`
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 }
 
@@ -802,6 +845,8 @@ type ServicesParameters struct {
 
 	// (Boolean) Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to documentation for consumption examples. Each monitored service consumes one custom metric.
 	// Toggle the switch in order to enable or disable availability metric monitoring for this policy. Availability metrics produce custom metrics. Refer to [documentation](https://dt-url.net/vl03xzk) for consumption examples. Each monitored service consumes one custom metric.
+	//
+	// **The feature can't be configured on hosts in Discovery mode**
 	// +kubebuilder:validation:Optional
 	Monitoring *bool `json:"monitoring,omitempty" tf:"monitoring,omitempty"`
 
@@ -861,8 +906,8 @@ type ServicesParameters struct {
 	// +kubebuilder:validation:Optional
 	StatusConditionWindows *string `json:"statusConditionWindows,omitempty" tf:"status_condition_windows,omitempty"`
 
-	// (String) Possible Values: LINUX, WINDOWS
-	// Possible Values: `LINUX`, `WINDOWS`
+	// (String) System. Possible values: LINUX, WINDOWS
+	// System. Possible values: `LINUX`, `WINDOWS`
 	// +kubebuilder:validation:Optional
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 }

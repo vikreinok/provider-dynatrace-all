@@ -23,8 +23,8 @@ type AppInjectionCookieInitParameters struct {
 	// Specify an alternative domain for cookies set by Dynatrace. Keep in mind that your browser may not allow placement of cookies on certain domains (for example, top-level domains). Before typing a domain name here, confirm that the domain will accept cookies from your browser. For details, see the list of [forbidden top-level domains](https://dt-url.net/9n6b0pfz).
 	CookiePlacementDomain *string `json:"cookiePlacementDomain,omitempty" tf:"cookie_placement_domain,omitempty"`
 
-	// (String) Possible Values: LAX, NONE, NOTSET, STRICT
-	// Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+	// party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+	// Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
 	SameSiteCookieAttribute *string `json:"sameSiteCookieAttribute,omitempty" tf:"same_site_cookie_attribute,omitempty"`
 
 	// compliance security scanners. Be aware that with this setting enabled Dynatrace correlation of user actions with server-side web requests is only possible over SSL connections.
@@ -45,8 +45,8 @@ type AppInjectionCookieObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Possible Values: LAX, NONE, NOTSET, STRICT
-	// Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+	// party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+	// Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
 	SameSiteCookieAttribute *string `json:"sameSiteCookieAttribute,omitempty" tf:"same_site_cookie_attribute,omitempty"`
 
 	// compliance security scanners. Be aware that with this setting enabled Dynatrace correlation of user actions with server-side web requests is only possible over SSL connections.
@@ -66,8 +66,8 @@ type AppInjectionCookieParameters struct {
 	// +kubebuilder:validation:Optional
 	CookiePlacementDomain *string `json:"cookiePlacementDomain,omitempty" tf:"cookie_placement_domain,omitempty"`
 
-	// (String) Possible Values: LAX, NONE, NOTSET, STRICT
-	// Possible Values: `LAX`, `NONE`, `NOTSET`, `STRICT`
+	// party or same-site context. Learn more about SameSite cookies and available values. Possible values: LAX, NONE, NOTSET, STRICT
+	// Define if your cookie should be restricted to a first-party or same-site context. Learn more about [SameSite cookies and available values](https://dt-url.net/yds1p8u). Possible values: `LAX`, `NONE`, `NOTSET`, `STRICT`
 	// +kubebuilder:validation:Optional
 	SameSiteCookieAttribute *string `json:"sameSiteCookieAttribute,omitempty" tf:"same_site_cookie_attribute,omitempty"`
 

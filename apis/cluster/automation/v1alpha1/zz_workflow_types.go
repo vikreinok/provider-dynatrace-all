@@ -145,8 +145,8 @@ type ConditionsParameters struct {
 
 type ConfigEventInitParameters struct {
 
-	// (String) Possible values: events or bizevents. Default: events
-	// Possible values: `events` or `bizevents`. Default: `events`
+	// (String) Possible values: events, bizevents, dt.system.events, and security.events. Default: events
+	// Possible values: `events`, `bizevents`, `dt.system.events`, and `security.events`. Default: `events`
 	EventType *string `json:"eventType,omitempty" tf:"event_type,omitempty"`
 
 	// (String) A query based on DQL for events that trigger executions
@@ -156,8 +156,8 @@ type ConfigEventInitParameters struct {
 
 type ConfigEventObservation struct {
 
-	// (String) Possible values: events or bizevents. Default: events
-	// Possible values: `events` or `bizevents`. Default: `events`
+	// (String) Possible values: events, bizevents, dt.system.events, and security.events. Default: events
+	// Possible values: `events`, `bizevents`, `dt.system.events`, and `security.events`. Default: `events`
 	EventType *string `json:"eventType,omitempty" tf:"event_type,omitempty"`
 
 	// (String) A query based on DQL for events that trigger executions
@@ -167,8 +167,8 @@ type ConfigEventObservation struct {
 
 type ConfigEventParameters struct {
 
-	// (String) Possible values: events or bizevents. Default: events
-	// Possible values: `events` or `bizevents`. Default: `events`
+	// (String) Possible values: events, bizevents, dt.system.events, and security.events. Default: events
+	// Possible values: `events`, `bizevents`, `dt.system.events`, and `security.events`. Default: `events`
 	// +kubebuilder:validation:Optional
 	EventType *string `json:"eventType,omitempty" tf:"event_type,omitempty"`
 
@@ -267,13 +267,21 @@ type DavisEventInitParameters struct {
 	// Specifies whether all or just any of the configured entity tags need to match. Possible values: `all` and `any`. Omit this attribute if all entities should match
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
+	// (String) Specifies when to trigger based on maintenance window status. Possible values: always, inside, outside. Default: always
+	// Specifies when to trigger based on maintenance window status. Possible values: `always`, `inside`, `outside`. Default: `always`
+	MaintenanceWindowTriggerBehavior *string `json:"maintenanceWindowTriggerBehavior,omitempty" tf:"maintenance_window_trigger_behavior,omitempty"`
+
 	// (Block List, Max: 1) The Davis Events to match on (see below for nested schema)
 	// The Davis Events to match on
 	Names []NamesInitParameters `json:"names,omitempty" tf:"names,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Event state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
 
 	// (Set of String, Deprecated) The types of davis events to trigger an execution. Possible values are CUSTOM_ANNOTATION, APPLICATION_UNEXPECTED_HIGH_LOAD, APPLICATION_UNEXPECTED_LOW_LOAD, APPLICATION_OVERLOAD_PREVENTION, APPLICATION_SLOWDOWN, AVAILABILITY_EVENT, LOG_AVAILABILITY, EC2_HIGH_CPU, RDS_BACKUP_COMPLETED, RDS_BACKUP_STARTED, SYNTHETIC_GLOBAL_OUTAGE, SYNTHETIC_LOCAL_OUTAGE, SYNTHETIC_TEST_LOCATION_SLOWDOWN, CUSTOM_CONFIGURATION, PROCESS_NA_HIGH_CONN_FAIL_RATE, OSI_HIGH_CPU, CUSTOM_ALERT, CUSTOM_APP_CRASH_RATE_INCREASED, CUSTOM_APPLICATION_ERROR_RATE_INCREASED, CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD, CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD, CUSTOM_APPLICATION_OVERLOAD_PREVENTION, CUSTOM_APPLICATION_SLOWDOWN, PGI_CUSTOM_AVAILABILITY, PGI_CUSTOM_ERROR, CUSTOM_INFO, PGI_CUSTOM_PERFORMANCE, CUSTOM_DEPLOYMENT, DEPLOYMENT_CHANGED_CHANGE, DEPLOYMENT_CHANGED_NEW, DEPLOYMENT_CHANGED_REMOVED, EBS_VOLUME_HIGH_LATENCY, ERROR_EVENT, LOG_ERROR, ESXI_HOST_CONNECTION_FAILED, ESXI_HOST_CONNECTION_LOST, ESXI_GUEST_CPU_LIMIT_REACHED, ESXI_GUEST_ACTIVE_SWAP_WAIT, ESXI_HOST_CPU_SATURATION, ESXI_HOST_MEMORY_SATURATION, ESXI_HOST_MAINTENANCE, ESXI_HOST_NETWORK_PROBLEMS, ESXI_HOST_NO_CONNECTION, ESXI_HOST_SHUTDOWN, ESXI_HOST_DISK_SLOW, ESXI_HOST_UP, ESXI_HOST_TIMEOUT, ESXI_VM_IMPACT_HOST_CPU_SATURATION, ESXI_VM_IMPACT_HOST_MEMORY_SATURATION, DATABASE_CONNECTION_FAILURE, RDS_AZ_FAILOVER_COMPLETED, RDS_AZ_FAILOVER_STARTED, SERVICE_ERROR_RATE_INCREASED, RDS_HIGH_LATENCY, OSI_NIC_UTILIZATION_HIGH, OSI_NIC_ERRORS_HIGH, PGI_HAPROXY_QUEUED_REQUESTS_HIGH, PGI_RMQ_HIGH_FILE_DESC_USAGE, PGI_RMQ_HIGH_MEM_USAGE, PGI_RMQ_HIGH_PROCESS_USAGE, PGI_RMQ_HIGH_SOCKETS_USAGE, OSI_NIC_DROPPED_PACKETS_HIGH, PGI_MYSQL_SLOW_QUERIES_RATE_HIGH, PGI_KEYSTONE_SLOW, PGI_HAPROXY_SESSION_USAGE_HIGH, HOST_LOG_AVAILABILITY, HOST_LOG_ERROR, OSI_GRACEFULLY_SHUTDOWN, HOST_LOG_MATCHED, OSI_UNEXPECTEDLY_UNAVAILABLE, HOST_LOG_PERFORMANCE, HOST_OF_SERVICE_UNAVAILABLE, HTTP_CHECK_GLOBAL_OUTAGE, HTTP_CHECK_LOCAL_OUTAGE, HTTP_CHECK_TEST_LOCATION_SLOWDOWN, ESXI_HOST_DISK_QUEUE_SLOW, LOG_MATCHED, APPLICATION_ERROR_RATE_INCREASED, APPLICATION_JS_FRAMEWORK_DETECTED, AWS_LAMBDA_HIGH_ERROR_RATE, ELB_HIGH_BACKEND_ERROR_RATE, ELB_HIGH_FRONTEND_ERROR_RATE, ELB_HIGH_UNHEALTHY_HOST_RATE, PROCESS_HIGH_GC_ACTIVITY, ESXI_HOST_DATASTORE_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE, OSI_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE, OSI_DISK_LOW_INODES, PGI_RMQ_LOW_DISK_SPACE, RDS_LOW_STORAGE_SPACE, MARKED_FOR_TERMINATION, PROCESS_MEMORY_RESOURCE_EXHAUSTED, OSI_HIGH_MEMORY, MOBILE_APP_CRASH_RATE_INCREASED, MOBILE_APPLICATION_ERROR_RATE_INCREASED, MOBILE_APPLICATION_OVERLOAD_PREVENTION, MOBILE_APPLICATION_SLOWDOWN, MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD, MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD, MONITORING_UNAVAILABLE, PROCESS_NA_HIGH_LOSS_RATE, PGI_KEYSTONE_UNHEALTHY, ESXI_HOST_OVERLOADED_STORAGE, PERFORMANCE_EVENT, LOG_PERFORMANCE, PGI_LOG_AVAILABILITY, PGI_CRASHED_INFO, PROCESS_CRASHED, PGI_LOG_ERROR, PG_LOW_INSTANCE_COUNT, PGI_LOG_MATCHED, PGI_MEMDUMP, PGI_LOG_PERFORMANCE, PROCESS_RESTART, PGI_UNAVAILABLE, RDS_HIGH_CPU, RDS_LOW_MEMORY, RDS_OF_SERVICE_UNAVAILABLE, RESOURCE_CONTENTION_EVENT, SERVICE_SLOWDOWN, RDS_RESTART, RDS_RESTART_SEQUENCE, PGI_OF_SERVICE_UNAVAILABLE, OSI_SLOW_DISK, SYNTHETIC_NODE_OUTAGE, SYNTHETIC_PRIVATE_LOCATION_OUTAGE, EXTERNAL_SYNTHETIC_TEST_OUTAGE, EXTERNAL_SYNTHETIC_TEST_SLOWDOWN, PROCESS_THREADS_RESOURCE_EXHAUSTED, SERVICE_UNEXPECTED_HIGH_LOAD, SERVICE_UNEXPECTED_LOW_LOAD, ESXI_VM_DISCONNECTED, OPENSTACK_VM_LAUNCH_FAILED, ESXI_HOST_VM_MOTION_LEFT, ESXI_HOST_VM_MOTION_ARRIVED, ESXI_VM_MOTION, OPENSTACK_VM_MOTION, ESXI_VM_POWER_OFF, ESXI_VM_SHUTDOWN, OPENSTACK_HOST_VM_SHUTDOWN, ESXI_VM_START, ESXI_HOST_VM_STARTED, OPENSTACK_HOST_VM_STARTED
 	// The types of davis events to trigger an execution. Possible values are `CUSTOM_ANNOTATION`, `APPLICATION_UNEXPECTED_HIGH_LOAD`, `APPLICATION_UNEXPECTED_LOW_LOAD`, `APPLICATION_OVERLOAD_PREVENTION`, `APPLICATION_SLOWDOWN`, `AVAILABILITY_EVENT`, `LOG_AVAILABILITY`, `EC2_HIGH_CPU`, `RDS_BACKUP_COMPLETED`, `RDS_BACKUP_STARTED`, `SYNTHETIC_GLOBAL_OUTAGE`, `SYNTHETIC_LOCAL_OUTAGE`, `SYNTHETIC_TEST_LOCATION_SLOWDOWN`, `CUSTOM_CONFIGURATION`, `PROCESS_NA_HIGH_CONN_FAIL_RATE`, `OSI_HIGH_CPU`, `CUSTOM_ALERT`, `CUSTOM_APP_CRASH_RATE_INCREASED`, `CUSTOM_APPLICATION_ERROR_RATE_INCREASED`, `CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD`, `CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD`, `CUSTOM_APPLICATION_OVERLOAD_PREVENTION`, `CUSTOM_APPLICATION_SLOWDOWN`, `PGI_CUSTOM_AVAILABILITY`, `PGI_CUSTOM_ERROR`, `CUSTOM_INFO`, `PGI_CUSTOM_PERFORMANCE`, `CUSTOM_DEPLOYMENT`, `DEPLOYMENT_CHANGED_CHANGE`, `DEPLOYMENT_CHANGED_NEW`, `DEPLOYMENT_CHANGED_REMOVED`, `EBS_VOLUME_HIGH_LATENCY`, `ERROR_EVENT`, `LOG_ERROR`, `ESXI_HOST_CONNECTION_FAILED`, `ESXI_HOST_CONNECTION_LOST`, `ESXI_GUEST_CPU_LIMIT_REACHED`, `ESXI_GUEST_ACTIVE_SWAP_WAIT`, `ESXI_HOST_CPU_SATURATION`, `ESXI_HOST_MEMORY_SATURATION`, `ESXI_HOST_MAINTENANCE`, `ESXI_HOST_NETWORK_PROBLEMS`, `ESXI_HOST_NO_CONNECTION`, `ESXI_HOST_SHUTDOWN`, `ESXI_HOST_DISK_SLOW`, `ESXI_HOST_UP`, `ESXI_HOST_TIMEOUT`, `ESXI_VM_IMPACT_HOST_CPU_SATURATION`, `ESXI_VM_IMPACT_HOST_MEMORY_SATURATION`, `DATABASE_CONNECTION_FAILURE`, `RDS_AZ_FAILOVER_COMPLETED`, `RDS_AZ_FAILOVER_STARTED`, `SERVICE_ERROR_RATE_INCREASED`, `RDS_HIGH_LATENCY`, `OSI_NIC_UTILIZATION_HIGH`, `OSI_NIC_ERRORS_HIGH`, `PGI_HAPROXY_QUEUED_REQUESTS_HIGH`, `PGI_RMQ_HIGH_FILE_DESC_USAGE`, `PGI_RMQ_HIGH_MEM_USAGE`, `PGI_RMQ_HIGH_PROCESS_USAGE`, `PGI_RMQ_HIGH_SOCKETS_USAGE`, `OSI_NIC_DROPPED_PACKETS_HIGH`, `PGI_MYSQL_SLOW_QUERIES_RATE_HIGH`, `PGI_KEYSTONE_SLOW`, `PGI_HAPROXY_SESSION_USAGE_HIGH`, `HOST_LOG_AVAILABILITY`, `HOST_LOG_ERROR`, `OSI_GRACEFULLY_SHUTDOWN`, `HOST_LOG_MATCHED`, `OSI_UNEXPECTEDLY_UNAVAILABLE`, `HOST_LOG_PERFORMANCE`, `HOST_OF_SERVICE_UNAVAILABLE`, `HTTP_CHECK_GLOBAL_OUTAGE`, `HTTP_CHECK_LOCAL_OUTAGE`, `HTTP_CHECK_TEST_LOCATION_SLOWDOWN`, `ESXI_HOST_DISK_QUEUE_SLOW`, `LOG_MATCHED`, `APPLICATION_ERROR_RATE_INCREASED`, `APPLICATION_JS_FRAMEWORK_DETECTED`, `AWS_LAMBDA_HIGH_ERROR_RATE`, `ELB_HIGH_BACKEND_ERROR_RATE`, `ELB_HIGH_FRONTEND_ERROR_RATE`, `ELB_HIGH_UNHEALTHY_HOST_RATE`, `PROCESS_HIGH_GC_ACTIVITY`, `ESXI_HOST_DATASTORE_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE`, `OSI_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE`, `OSI_DISK_LOW_INODES`, `PGI_RMQ_LOW_DISK_SPACE`, `RDS_LOW_STORAGE_SPACE`, `MARKED_FOR_TERMINATION`, `PROCESS_MEMORY_RESOURCE_EXHAUSTED`, `OSI_HIGH_MEMORY`, `MOBILE_APP_CRASH_RATE_INCREASED`, `MOBILE_APPLICATION_ERROR_RATE_INCREASED`, `MOBILE_APPLICATION_OVERLOAD_PREVENTION`, `MOBILE_APPLICATION_SLOWDOWN`, `MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD`, `MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD`, `MONITORING_UNAVAILABLE`, `PROCESS_NA_HIGH_LOSS_RATE`, `PGI_KEYSTONE_UNHEALTHY`, `ESXI_HOST_OVERLOADED_STORAGE`, `PERFORMANCE_EVENT`, `LOG_PERFORMANCE`, `PGI_LOG_AVAILABILITY`, `PGI_CRASHED_INFO`, `PROCESS_CRASHED`, `PGI_LOG_ERROR`, `PG_LOW_INSTANCE_COUNT`, `PGI_LOG_MATCHED`, `PGI_MEMDUMP`, `PGI_LOG_PERFORMANCE`, `PROCESS_RESTART`, `PGI_UNAVAILABLE`, `RDS_HIGH_CPU`, `RDS_LOW_MEMORY`, `RDS_OF_SERVICE_UNAVAILABLE`, `RESOURCE_CONTENTION_EVENT`, `SERVICE_SLOWDOWN`, `RDS_RESTART`, `RDS_RESTART_SEQUENCE`, `PGI_OF_SERVICE_UNAVAILABLE`, `OSI_SLOW_DISK`, `SYNTHETIC_NODE_OUTAGE`, `SYNTHETIC_PRIVATE_LOCATION_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_SLOWDOWN`, `PROCESS_THREADS_RESOURCE_EXHAUSTED`, `SERVICE_UNEXPECTED_HIGH_LOAD`, `SERVICE_UNEXPECTED_LOW_LOAD`, `ESXI_VM_DISCONNECTED`, `OPENSTACK_VM_LAUNCH_FAILED`, `ESXI_HOST_VM_MOTION_LEFT`, `ESXI_HOST_VM_MOTION_ARRIVED`, `ESXI_VM_MOTION`, `OPENSTACK_VM_MOTION`, `ESXI_VM_POWER_OFF`, `ESXI_VM_SHUTDOWN`, `OPENSTACK_HOST_VM_SHUTDOWN`, `ESXI_VM_START`, `ESXI_HOST_VM_STARTED`, `OPENSTACK_HOST_VM_STARTED`
@@ -296,13 +304,21 @@ type DavisEventObservation struct {
 	// Specifies whether all or just any of the configured entity tags need to match. Possible values: `all` and `any`. Omit this attribute if all entities should match
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
+	// (String) Specifies when to trigger based on maintenance window status. Possible values: always, inside, outside. Default: always
+	// Specifies when to trigger based on maintenance window status. Possible values: `always`, `inside`, `outside`. Default: `always`
+	MaintenanceWindowTriggerBehavior *string `json:"maintenanceWindowTriggerBehavior,omitempty" tf:"maintenance_window_trigger_behavior,omitempty"`
+
 	// (Block List, Max: 1) The Davis Events to match on (see below for nested schema)
 	// The Davis Events to match on
 	Names []NamesObservation `json:"names,omitempty" tf:"names,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Event state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
 
 	// (Set of String, Deprecated) The types of davis events to trigger an execution. Possible values are CUSTOM_ANNOTATION, APPLICATION_UNEXPECTED_HIGH_LOAD, APPLICATION_UNEXPECTED_LOW_LOAD, APPLICATION_OVERLOAD_PREVENTION, APPLICATION_SLOWDOWN, AVAILABILITY_EVENT, LOG_AVAILABILITY, EC2_HIGH_CPU, RDS_BACKUP_COMPLETED, RDS_BACKUP_STARTED, SYNTHETIC_GLOBAL_OUTAGE, SYNTHETIC_LOCAL_OUTAGE, SYNTHETIC_TEST_LOCATION_SLOWDOWN, CUSTOM_CONFIGURATION, PROCESS_NA_HIGH_CONN_FAIL_RATE, OSI_HIGH_CPU, CUSTOM_ALERT, CUSTOM_APP_CRASH_RATE_INCREASED, CUSTOM_APPLICATION_ERROR_RATE_INCREASED, CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD, CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD, CUSTOM_APPLICATION_OVERLOAD_PREVENTION, CUSTOM_APPLICATION_SLOWDOWN, PGI_CUSTOM_AVAILABILITY, PGI_CUSTOM_ERROR, CUSTOM_INFO, PGI_CUSTOM_PERFORMANCE, CUSTOM_DEPLOYMENT, DEPLOYMENT_CHANGED_CHANGE, DEPLOYMENT_CHANGED_NEW, DEPLOYMENT_CHANGED_REMOVED, EBS_VOLUME_HIGH_LATENCY, ERROR_EVENT, LOG_ERROR, ESXI_HOST_CONNECTION_FAILED, ESXI_HOST_CONNECTION_LOST, ESXI_GUEST_CPU_LIMIT_REACHED, ESXI_GUEST_ACTIVE_SWAP_WAIT, ESXI_HOST_CPU_SATURATION, ESXI_HOST_MEMORY_SATURATION, ESXI_HOST_MAINTENANCE, ESXI_HOST_NETWORK_PROBLEMS, ESXI_HOST_NO_CONNECTION, ESXI_HOST_SHUTDOWN, ESXI_HOST_DISK_SLOW, ESXI_HOST_UP, ESXI_HOST_TIMEOUT, ESXI_VM_IMPACT_HOST_CPU_SATURATION, ESXI_VM_IMPACT_HOST_MEMORY_SATURATION, DATABASE_CONNECTION_FAILURE, RDS_AZ_FAILOVER_COMPLETED, RDS_AZ_FAILOVER_STARTED, SERVICE_ERROR_RATE_INCREASED, RDS_HIGH_LATENCY, OSI_NIC_UTILIZATION_HIGH, OSI_NIC_ERRORS_HIGH, PGI_HAPROXY_QUEUED_REQUESTS_HIGH, PGI_RMQ_HIGH_FILE_DESC_USAGE, PGI_RMQ_HIGH_MEM_USAGE, PGI_RMQ_HIGH_PROCESS_USAGE, PGI_RMQ_HIGH_SOCKETS_USAGE, OSI_NIC_DROPPED_PACKETS_HIGH, PGI_MYSQL_SLOW_QUERIES_RATE_HIGH, PGI_KEYSTONE_SLOW, PGI_HAPROXY_SESSION_USAGE_HIGH, HOST_LOG_AVAILABILITY, HOST_LOG_ERROR, OSI_GRACEFULLY_SHUTDOWN, HOST_LOG_MATCHED, OSI_UNEXPECTEDLY_UNAVAILABLE, HOST_LOG_PERFORMANCE, HOST_OF_SERVICE_UNAVAILABLE, HTTP_CHECK_GLOBAL_OUTAGE, HTTP_CHECK_LOCAL_OUTAGE, HTTP_CHECK_TEST_LOCATION_SLOWDOWN, ESXI_HOST_DISK_QUEUE_SLOW, LOG_MATCHED, APPLICATION_ERROR_RATE_INCREASED, APPLICATION_JS_FRAMEWORK_DETECTED, AWS_LAMBDA_HIGH_ERROR_RATE, ELB_HIGH_BACKEND_ERROR_RATE, ELB_HIGH_FRONTEND_ERROR_RATE, ELB_HIGH_UNHEALTHY_HOST_RATE, PROCESS_HIGH_GC_ACTIVITY, ESXI_HOST_DATASTORE_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE, OSI_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE, OSI_DISK_LOW_INODES, PGI_RMQ_LOW_DISK_SPACE, RDS_LOW_STORAGE_SPACE, MARKED_FOR_TERMINATION, PROCESS_MEMORY_RESOURCE_EXHAUSTED, OSI_HIGH_MEMORY, MOBILE_APP_CRASH_RATE_INCREASED, MOBILE_APPLICATION_ERROR_RATE_INCREASED, MOBILE_APPLICATION_OVERLOAD_PREVENTION, MOBILE_APPLICATION_SLOWDOWN, MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD, MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD, MONITORING_UNAVAILABLE, PROCESS_NA_HIGH_LOSS_RATE, PGI_KEYSTONE_UNHEALTHY, ESXI_HOST_OVERLOADED_STORAGE, PERFORMANCE_EVENT, LOG_PERFORMANCE, PGI_LOG_AVAILABILITY, PGI_CRASHED_INFO, PROCESS_CRASHED, PGI_LOG_ERROR, PG_LOW_INSTANCE_COUNT, PGI_LOG_MATCHED, PGI_MEMDUMP, PGI_LOG_PERFORMANCE, PROCESS_RESTART, PGI_UNAVAILABLE, RDS_HIGH_CPU, RDS_LOW_MEMORY, RDS_OF_SERVICE_UNAVAILABLE, RESOURCE_CONTENTION_EVENT, SERVICE_SLOWDOWN, RDS_RESTART, RDS_RESTART_SEQUENCE, PGI_OF_SERVICE_UNAVAILABLE, OSI_SLOW_DISK, SYNTHETIC_NODE_OUTAGE, SYNTHETIC_PRIVATE_LOCATION_OUTAGE, EXTERNAL_SYNTHETIC_TEST_OUTAGE, EXTERNAL_SYNTHETIC_TEST_SLOWDOWN, PROCESS_THREADS_RESOURCE_EXHAUSTED, SERVICE_UNEXPECTED_HIGH_LOAD, SERVICE_UNEXPECTED_LOW_LOAD, ESXI_VM_DISCONNECTED, OPENSTACK_VM_LAUNCH_FAILED, ESXI_HOST_VM_MOTION_LEFT, ESXI_HOST_VM_MOTION_ARRIVED, ESXI_VM_MOTION, OPENSTACK_VM_MOTION, ESXI_VM_POWER_OFF, ESXI_VM_SHUTDOWN, OPENSTACK_HOST_VM_SHUTDOWN, ESXI_VM_START, ESXI_HOST_VM_STARTED, OPENSTACK_HOST_VM_STARTED
 	// The types of davis events to trigger an execution. Possible values are `CUSTOM_ANNOTATION`, `APPLICATION_UNEXPECTED_HIGH_LOAD`, `APPLICATION_UNEXPECTED_LOW_LOAD`, `APPLICATION_OVERLOAD_PREVENTION`, `APPLICATION_SLOWDOWN`, `AVAILABILITY_EVENT`, `LOG_AVAILABILITY`, `EC2_HIGH_CPU`, `RDS_BACKUP_COMPLETED`, `RDS_BACKUP_STARTED`, `SYNTHETIC_GLOBAL_OUTAGE`, `SYNTHETIC_LOCAL_OUTAGE`, `SYNTHETIC_TEST_LOCATION_SLOWDOWN`, `CUSTOM_CONFIGURATION`, `PROCESS_NA_HIGH_CONN_FAIL_RATE`, `OSI_HIGH_CPU`, `CUSTOM_ALERT`, `CUSTOM_APP_CRASH_RATE_INCREASED`, `CUSTOM_APPLICATION_ERROR_RATE_INCREASED`, `CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD`, `CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD`, `CUSTOM_APPLICATION_OVERLOAD_PREVENTION`, `CUSTOM_APPLICATION_SLOWDOWN`, `PGI_CUSTOM_AVAILABILITY`, `PGI_CUSTOM_ERROR`, `CUSTOM_INFO`, `PGI_CUSTOM_PERFORMANCE`, `CUSTOM_DEPLOYMENT`, `DEPLOYMENT_CHANGED_CHANGE`, `DEPLOYMENT_CHANGED_NEW`, `DEPLOYMENT_CHANGED_REMOVED`, `EBS_VOLUME_HIGH_LATENCY`, `ERROR_EVENT`, `LOG_ERROR`, `ESXI_HOST_CONNECTION_FAILED`, `ESXI_HOST_CONNECTION_LOST`, `ESXI_GUEST_CPU_LIMIT_REACHED`, `ESXI_GUEST_ACTIVE_SWAP_WAIT`, `ESXI_HOST_CPU_SATURATION`, `ESXI_HOST_MEMORY_SATURATION`, `ESXI_HOST_MAINTENANCE`, `ESXI_HOST_NETWORK_PROBLEMS`, `ESXI_HOST_NO_CONNECTION`, `ESXI_HOST_SHUTDOWN`, `ESXI_HOST_DISK_SLOW`, `ESXI_HOST_UP`, `ESXI_HOST_TIMEOUT`, `ESXI_VM_IMPACT_HOST_CPU_SATURATION`, `ESXI_VM_IMPACT_HOST_MEMORY_SATURATION`, `DATABASE_CONNECTION_FAILURE`, `RDS_AZ_FAILOVER_COMPLETED`, `RDS_AZ_FAILOVER_STARTED`, `SERVICE_ERROR_RATE_INCREASED`, `RDS_HIGH_LATENCY`, `OSI_NIC_UTILIZATION_HIGH`, `OSI_NIC_ERRORS_HIGH`, `PGI_HAPROXY_QUEUED_REQUESTS_HIGH`, `PGI_RMQ_HIGH_FILE_DESC_USAGE`, `PGI_RMQ_HIGH_MEM_USAGE`, `PGI_RMQ_HIGH_PROCESS_USAGE`, `PGI_RMQ_HIGH_SOCKETS_USAGE`, `OSI_NIC_DROPPED_PACKETS_HIGH`, `PGI_MYSQL_SLOW_QUERIES_RATE_HIGH`, `PGI_KEYSTONE_SLOW`, `PGI_HAPROXY_SESSION_USAGE_HIGH`, `HOST_LOG_AVAILABILITY`, `HOST_LOG_ERROR`, `OSI_GRACEFULLY_SHUTDOWN`, `HOST_LOG_MATCHED`, `OSI_UNEXPECTEDLY_UNAVAILABLE`, `HOST_LOG_PERFORMANCE`, `HOST_OF_SERVICE_UNAVAILABLE`, `HTTP_CHECK_GLOBAL_OUTAGE`, `HTTP_CHECK_LOCAL_OUTAGE`, `HTTP_CHECK_TEST_LOCATION_SLOWDOWN`, `ESXI_HOST_DISK_QUEUE_SLOW`, `LOG_MATCHED`, `APPLICATION_ERROR_RATE_INCREASED`, `APPLICATION_JS_FRAMEWORK_DETECTED`, `AWS_LAMBDA_HIGH_ERROR_RATE`, `ELB_HIGH_BACKEND_ERROR_RATE`, `ELB_HIGH_FRONTEND_ERROR_RATE`, `ELB_HIGH_UNHEALTHY_HOST_RATE`, `PROCESS_HIGH_GC_ACTIVITY`, `ESXI_HOST_DATASTORE_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE`, `OSI_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE`, `OSI_DISK_LOW_INODES`, `PGI_RMQ_LOW_DISK_SPACE`, `RDS_LOW_STORAGE_SPACE`, `MARKED_FOR_TERMINATION`, `PROCESS_MEMORY_RESOURCE_EXHAUSTED`, `OSI_HIGH_MEMORY`, `MOBILE_APP_CRASH_RATE_INCREASED`, `MOBILE_APPLICATION_ERROR_RATE_INCREASED`, `MOBILE_APPLICATION_OVERLOAD_PREVENTION`, `MOBILE_APPLICATION_SLOWDOWN`, `MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD`, `MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD`, `MONITORING_UNAVAILABLE`, `PROCESS_NA_HIGH_LOSS_RATE`, `PGI_KEYSTONE_UNHEALTHY`, `ESXI_HOST_OVERLOADED_STORAGE`, `PERFORMANCE_EVENT`, `LOG_PERFORMANCE`, `PGI_LOG_AVAILABILITY`, `PGI_CRASHED_INFO`, `PROCESS_CRASHED`, `PGI_LOG_ERROR`, `PG_LOW_INSTANCE_COUNT`, `PGI_LOG_MATCHED`, `PGI_MEMDUMP`, `PGI_LOG_PERFORMANCE`, `PROCESS_RESTART`, `PGI_UNAVAILABLE`, `RDS_HIGH_CPU`, `RDS_LOW_MEMORY`, `RDS_OF_SERVICE_UNAVAILABLE`, `RESOURCE_CONTENTION_EVENT`, `SERVICE_SLOWDOWN`, `RDS_RESTART`, `RDS_RESTART_SEQUENCE`, `PGI_OF_SERVICE_UNAVAILABLE`, `OSI_SLOW_DISK`, `SYNTHETIC_NODE_OUTAGE`, `SYNTHETIC_PRIVATE_LOCATION_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_SLOWDOWN`, `PROCESS_THREADS_RESOURCE_EXHAUSTED`, `SERVICE_UNEXPECTED_HIGH_LOAD`, `SERVICE_UNEXPECTED_LOW_LOAD`, `ESXI_VM_DISCONNECTED`, `OPENSTACK_VM_LAUNCH_FAILED`, `ESXI_HOST_VM_MOTION_LEFT`, `ESXI_HOST_VM_MOTION_ARRIVED`, `ESXI_VM_MOTION`, `OPENSTACK_VM_MOTION`, `ESXI_VM_POWER_OFF`, `ESXI_VM_SHUTDOWN`, `OPENSTACK_HOST_VM_SHUTDOWN`, `ESXI_VM_START`, `ESXI_HOST_VM_STARTED`, `OPENSTACK_HOST_VM_STARTED`
@@ -328,15 +344,25 @@ type DavisEventParameters struct {
 	// +kubebuilder:validation:Optional
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
+	// (String) Specifies when to trigger based on maintenance window status. Possible values: always, inside, outside. Default: always
+	// Specifies when to trigger based on maintenance window status. Possible values: `always`, `inside`, `outside`. Default: `always`
+	// +kubebuilder:validation:Optional
+	MaintenanceWindowTriggerBehavior *string `json:"maintenanceWindowTriggerBehavior,omitempty" tf:"maintenance_window_trigger_behavior,omitempty"`
+
 	// (Block List, Max: 1) The Davis Events to match on (see below for nested schema)
 	// The Davis Events to match on
 	// +kubebuilder:validation:Optional
 	Names []NamesParameters `json:"names,omitempty" tf:"names,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	// +kubebuilder:validation:Optional
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Event state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	// +kubebuilder:validation:Optional
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
 
 	// (Set of String, Deprecated) The types of davis events to trigger an execution. Possible values are CUSTOM_ANNOTATION, APPLICATION_UNEXPECTED_HIGH_LOAD, APPLICATION_UNEXPECTED_LOW_LOAD, APPLICATION_OVERLOAD_PREVENTION, APPLICATION_SLOWDOWN, AVAILABILITY_EVENT, LOG_AVAILABILITY, EC2_HIGH_CPU, RDS_BACKUP_COMPLETED, RDS_BACKUP_STARTED, SYNTHETIC_GLOBAL_OUTAGE, SYNTHETIC_LOCAL_OUTAGE, SYNTHETIC_TEST_LOCATION_SLOWDOWN, CUSTOM_CONFIGURATION, PROCESS_NA_HIGH_CONN_FAIL_RATE, OSI_HIGH_CPU, CUSTOM_ALERT, CUSTOM_APP_CRASH_RATE_INCREASED, CUSTOM_APPLICATION_ERROR_RATE_INCREASED, CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD, CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD, CUSTOM_APPLICATION_OVERLOAD_PREVENTION, CUSTOM_APPLICATION_SLOWDOWN, PGI_CUSTOM_AVAILABILITY, PGI_CUSTOM_ERROR, CUSTOM_INFO, PGI_CUSTOM_PERFORMANCE, CUSTOM_DEPLOYMENT, DEPLOYMENT_CHANGED_CHANGE, DEPLOYMENT_CHANGED_NEW, DEPLOYMENT_CHANGED_REMOVED, EBS_VOLUME_HIGH_LATENCY, ERROR_EVENT, LOG_ERROR, ESXI_HOST_CONNECTION_FAILED, ESXI_HOST_CONNECTION_LOST, ESXI_GUEST_CPU_LIMIT_REACHED, ESXI_GUEST_ACTIVE_SWAP_WAIT, ESXI_HOST_CPU_SATURATION, ESXI_HOST_MEMORY_SATURATION, ESXI_HOST_MAINTENANCE, ESXI_HOST_NETWORK_PROBLEMS, ESXI_HOST_NO_CONNECTION, ESXI_HOST_SHUTDOWN, ESXI_HOST_DISK_SLOW, ESXI_HOST_UP, ESXI_HOST_TIMEOUT, ESXI_VM_IMPACT_HOST_CPU_SATURATION, ESXI_VM_IMPACT_HOST_MEMORY_SATURATION, DATABASE_CONNECTION_FAILURE, RDS_AZ_FAILOVER_COMPLETED, RDS_AZ_FAILOVER_STARTED, SERVICE_ERROR_RATE_INCREASED, RDS_HIGH_LATENCY, OSI_NIC_UTILIZATION_HIGH, OSI_NIC_ERRORS_HIGH, PGI_HAPROXY_QUEUED_REQUESTS_HIGH, PGI_RMQ_HIGH_FILE_DESC_USAGE, PGI_RMQ_HIGH_MEM_USAGE, PGI_RMQ_HIGH_PROCESS_USAGE, PGI_RMQ_HIGH_SOCKETS_USAGE, OSI_NIC_DROPPED_PACKETS_HIGH, PGI_MYSQL_SLOW_QUERIES_RATE_HIGH, PGI_KEYSTONE_SLOW, PGI_HAPROXY_SESSION_USAGE_HIGH, HOST_LOG_AVAILABILITY, HOST_LOG_ERROR, OSI_GRACEFULLY_SHUTDOWN, HOST_LOG_MATCHED, OSI_UNEXPECTEDLY_UNAVAILABLE, HOST_LOG_PERFORMANCE, HOST_OF_SERVICE_UNAVAILABLE, HTTP_CHECK_GLOBAL_OUTAGE, HTTP_CHECK_LOCAL_OUTAGE, HTTP_CHECK_TEST_LOCATION_SLOWDOWN, ESXI_HOST_DISK_QUEUE_SLOW, LOG_MATCHED, APPLICATION_ERROR_RATE_INCREASED, APPLICATION_JS_FRAMEWORK_DETECTED, AWS_LAMBDA_HIGH_ERROR_RATE, ELB_HIGH_BACKEND_ERROR_RATE, ELB_HIGH_FRONTEND_ERROR_RATE, ELB_HIGH_UNHEALTHY_HOST_RATE, PROCESS_HIGH_GC_ACTIVITY, ESXI_HOST_DATASTORE_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE, OSI_LOW_DISK_SPACE, OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE, OSI_DISK_LOW_INODES, PGI_RMQ_LOW_DISK_SPACE, RDS_LOW_STORAGE_SPACE, MARKED_FOR_TERMINATION, PROCESS_MEMORY_RESOURCE_EXHAUSTED, OSI_HIGH_MEMORY, MOBILE_APP_CRASH_RATE_INCREASED, MOBILE_APPLICATION_ERROR_RATE_INCREASED, MOBILE_APPLICATION_OVERLOAD_PREVENTION, MOBILE_APPLICATION_SLOWDOWN, MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD, MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD, MONITORING_UNAVAILABLE, PROCESS_NA_HIGH_LOSS_RATE, PGI_KEYSTONE_UNHEALTHY, ESXI_HOST_OVERLOADED_STORAGE, PERFORMANCE_EVENT, LOG_PERFORMANCE, PGI_LOG_AVAILABILITY, PGI_CRASHED_INFO, PROCESS_CRASHED, PGI_LOG_ERROR, PG_LOW_INSTANCE_COUNT, PGI_LOG_MATCHED, PGI_MEMDUMP, PGI_LOG_PERFORMANCE, PROCESS_RESTART, PGI_UNAVAILABLE, RDS_HIGH_CPU, RDS_LOW_MEMORY, RDS_OF_SERVICE_UNAVAILABLE, RESOURCE_CONTENTION_EVENT, SERVICE_SLOWDOWN, RDS_RESTART, RDS_RESTART_SEQUENCE, PGI_OF_SERVICE_UNAVAILABLE, OSI_SLOW_DISK, SYNTHETIC_NODE_OUTAGE, SYNTHETIC_PRIVATE_LOCATION_OUTAGE, EXTERNAL_SYNTHETIC_TEST_OUTAGE, EXTERNAL_SYNTHETIC_TEST_SLOWDOWN, PROCESS_THREADS_RESOURCE_EXHAUSTED, SERVICE_UNEXPECTED_HIGH_LOAD, SERVICE_UNEXPECTED_LOW_LOAD, ESXI_VM_DISCONNECTED, OPENSTACK_VM_LAUNCH_FAILED, ESXI_HOST_VM_MOTION_LEFT, ESXI_HOST_VM_MOTION_ARRIVED, ESXI_VM_MOTION, OPENSTACK_VM_MOTION, ESXI_VM_POWER_OFF, ESXI_VM_SHUTDOWN, OPENSTACK_HOST_VM_SHUTDOWN, ESXI_VM_START, ESXI_HOST_VM_STARTED, OPENSTACK_HOST_VM_STARTED
 	// The types of davis events to trigger an execution. Possible values are `CUSTOM_ANNOTATION`, `APPLICATION_UNEXPECTED_HIGH_LOAD`, `APPLICATION_UNEXPECTED_LOW_LOAD`, `APPLICATION_OVERLOAD_PREVENTION`, `APPLICATION_SLOWDOWN`, `AVAILABILITY_EVENT`, `LOG_AVAILABILITY`, `EC2_HIGH_CPU`, `RDS_BACKUP_COMPLETED`, `RDS_BACKUP_STARTED`, `SYNTHETIC_GLOBAL_OUTAGE`, `SYNTHETIC_LOCAL_OUTAGE`, `SYNTHETIC_TEST_LOCATION_SLOWDOWN`, `CUSTOM_CONFIGURATION`, `PROCESS_NA_HIGH_CONN_FAIL_RATE`, `OSI_HIGH_CPU`, `CUSTOM_ALERT`, `CUSTOM_APP_CRASH_RATE_INCREASED`, `CUSTOM_APPLICATION_ERROR_RATE_INCREASED`, `CUSTOM_APPLICATION_UNEXPECTED_HIGH_LOAD`, `CUSTOM_APPLICATION_UNEXPECTED_LOW_LOAD`, `CUSTOM_APPLICATION_OVERLOAD_PREVENTION`, `CUSTOM_APPLICATION_SLOWDOWN`, `PGI_CUSTOM_AVAILABILITY`, `PGI_CUSTOM_ERROR`, `CUSTOM_INFO`, `PGI_CUSTOM_PERFORMANCE`, `CUSTOM_DEPLOYMENT`, `DEPLOYMENT_CHANGED_CHANGE`, `DEPLOYMENT_CHANGED_NEW`, `DEPLOYMENT_CHANGED_REMOVED`, `EBS_VOLUME_HIGH_LATENCY`, `ERROR_EVENT`, `LOG_ERROR`, `ESXI_HOST_CONNECTION_FAILED`, `ESXI_HOST_CONNECTION_LOST`, `ESXI_GUEST_CPU_LIMIT_REACHED`, `ESXI_GUEST_ACTIVE_SWAP_WAIT`, `ESXI_HOST_CPU_SATURATION`, `ESXI_HOST_MEMORY_SATURATION`, `ESXI_HOST_MAINTENANCE`, `ESXI_HOST_NETWORK_PROBLEMS`, `ESXI_HOST_NO_CONNECTION`, `ESXI_HOST_SHUTDOWN`, `ESXI_HOST_DISK_SLOW`, `ESXI_HOST_UP`, `ESXI_HOST_TIMEOUT`, `ESXI_VM_IMPACT_HOST_CPU_SATURATION`, `ESXI_VM_IMPACT_HOST_MEMORY_SATURATION`, `DATABASE_CONNECTION_FAILURE`, `RDS_AZ_FAILOVER_COMPLETED`, `RDS_AZ_FAILOVER_STARTED`, `SERVICE_ERROR_RATE_INCREASED`, `RDS_HIGH_LATENCY`, `OSI_NIC_UTILIZATION_HIGH`, `OSI_NIC_ERRORS_HIGH`, `PGI_HAPROXY_QUEUED_REQUESTS_HIGH`, `PGI_RMQ_HIGH_FILE_DESC_USAGE`, `PGI_RMQ_HIGH_MEM_USAGE`, `PGI_RMQ_HIGH_PROCESS_USAGE`, `PGI_RMQ_HIGH_SOCKETS_USAGE`, `OSI_NIC_DROPPED_PACKETS_HIGH`, `PGI_MYSQL_SLOW_QUERIES_RATE_HIGH`, `PGI_KEYSTONE_SLOW`, `PGI_HAPROXY_SESSION_USAGE_HIGH`, `HOST_LOG_AVAILABILITY`, `HOST_LOG_ERROR`, `OSI_GRACEFULLY_SHUTDOWN`, `HOST_LOG_MATCHED`, `OSI_UNEXPECTEDLY_UNAVAILABLE`, `HOST_LOG_PERFORMANCE`, `HOST_OF_SERVICE_UNAVAILABLE`, `HTTP_CHECK_GLOBAL_OUTAGE`, `HTTP_CHECK_LOCAL_OUTAGE`, `HTTP_CHECK_TEST_LOCATION_SLOWDOWN`, `ESXI_HOST_DISK_QUEUE_SLOW`, `LOG_MATCHED`, `APPLICATION_ERROR_RATE_INCREASED`, `APPLICATION_JS_FRAMEWORK_DETECTED`, `AWS_LAMBDA_HIGH_ERROR_RATE`, `ELB_HIGH_BACKEND_ERROR_RATE`, `ELB_HIGH_FRONTEND_ERROR_RATE`, `ELB_HIGH_UNHEALTHY_HOST_RATE`, `PROCESS_HIGH_GC_ACTIVITY`, `ESXI_HOST_DATASTORE_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_DATA_SPACE`, `OSI_LOW_DISK_SPACE`, `OSI_DOCKER_DEVICEMAPPER_LOW_METADATA_SPACE`, `OSI_DISK_LOW_INODES`, `PGI_RMQ_LOW_DISK_SPACE`, `RDS_LOW_STORAGE_SPACE`, `MARKED_FOR_TERMINATION`, `PROCESS_MEMORY_RESOURCE_EXHAUSTED`, `OSI_HIGH_MEMORY`, `MOBILE_APP_CRASH_RATE_INCREASED`, `MOBILE_APPLICATION_ERROR_RATE_INCREASED`, `MOBILE_APPLICATION_OVERLOAD_PREVENTION`, `MOBILE_APPLICATION_SLOWDOWN`, `MOBILE_APPLICATION_UNEXPECTED_HIGH_LOAD`, `MOBILE_APPLICATION_UNEXPECTED_LOW_LOAD`, `MONITORING_UNAVAILABLE`, `PROCESS_NA_HIGH_LOSS_RATE`, `PGI_KEYSTONE_UNHEALTHY`, `ESXI_HOST_OVERLOADED_STORAGE`, `PERFORMANCE_EVENT`, `LOG_PERFORMANCE`, `PGI_LOG_AVAILABILITY`, `PGI_CRASHED_INFO`, `PROCESS_CRASHED`, `PGI_LOG_ERROR`, `PG_LOW_INSTANCE_COUNT`, `PGI_LOG_MATCHED`, `PGI_MEMDUMP`, `PGI_LOG_PERFORMANCE`, `PROCESS_RESTART`, `PGI_UNAVAILABLE`, `RDS_HIGH_CPU`, `RDS_LOW_MEMORY`, `RDS_OF_SERVICE_UNAVAILABLE`, `RESOURCE_CONTENTION_EVENT`, `SERVICE_SLOWDOWN`, `RDS_RESTART`, `RDS_RESTART_SEQUENCE`, `PGI_OF_SERVICE_UNAVAILABLE`, `OSI_SLOW_DISK`, `SYNTHETIC_NODE_OUTAGE`, `SYNTHETIC_PRIVATE_LOCATION_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_OUTAGE`, `EXTERNAL_SYNTHETIC_TEST_SLOWDOWN`, `PROCESS_THREADS_RESOURCE_EXHAUSTED`, `SERVICE_UNEXPECTED_HIGH_LOAD`, `SERVICE_UNEXPECTED_LOW_LOAD`, `ESXI_VM_DISCONNECTED`, `OPENSTACK_VM_LAUNCH_FAILED`, `ESXI_HOST_VM_MOTION_LEFT`, `ESXI_HOST_VM_MOTION_ARRIVED`, `ESXI_VM_MOTION`, `OPENSTACK_VM_MOTION`, `ESXI_VM_POWER_OFF`, `ESXI_VM_SHUTDOWN`, `OPENSTACK_HOST_VM_SHUTDOWN`, `ESXI_VM_START`, `ESXI_HOST_VM_STARTED`, `OPENSTACK_HOST_VM_STARTED`
@@ -367,9 +393,26 @@ type DavisProblemInitParameters struct {
 	// Specifies whether all or just any of the configured entity tags need to match. Possible values: `all` and `any`. Omit this attribute if all entities should match
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// (Number) Minimum problem duration in minutes before the trigger fires. Possible values: 5, 10, 15, 30, 60, 120, 240, 1440, 10080
+	// Minimum problem duration in minutes before the trigger fires. Possible values: `5`, `10`, `15`, `30`, `60`, `120`, `240`, `1440`, `10080`
+	ProblemOpenDuration *float64 `json:"problemOpenDuration,omitempty" tf:"problem_open_duration,omitempty"`
+
+	// (Number) Triggers only for problems whose severity is this value or more severe. Possible values: 1 (critical) to 5 (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	// Triggers only for problems whose severity is this value or more severe. Possible values: `1` (critical) to `5` (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	SeverityThreshold *float64 `json:"severityThreshold,omitempty" tf:"severity_threshold,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Problem state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
+
+	// triggering. Possible values: dt.davis.affected_users_count, dt.davis.impact_level, event.category, event.severity, root_cause_entity_id, smartscape.affected_entities
+	// Problem event fields tracked for value changes. Changes to any selected field cause re-triggering. Possible values: `dt.davis.affected_users_count`, `dt.davis.impact_level`, `event.category`, `event.severity`, `root_cause_entity_id`, `smartscape.affected_entities`
+	// +listType=set
+	TriggerOnUpdateFields []*string `json:"triggerOnUpdateFields,omitempty" tf:"trigger_on_update_fields,omitempty"`
 }
 
 type DavisProblemObservation struct {
@@ -394,9 +437,26 @@ type DavisProblemObservation struct {
 	// Specifies whether all or just any of the configured entity tags need to match. Possible values: `all` and `any`. Omit this attribute if all entities should match
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// (Number) Minimum problem duration in minutes before the trigger fires. Possible values: 5, 10, 15, 30, 60, 120, 240, 1440, 10080
+	// Minimum problem duration in minutes before the trigger fires. Possible values: `5`, `10`, `15`, `30`, `60`, `120`, `240`, `1440`, `10080`
+	ProblemOpenDuration *float64 `json:"problemOpenDuration,omitempty" tf:"problem_open_duration,omitempty"`
+
+	// (Number) Triggers only for problems whose severity is this value or more severe. Possible values: 1 (critical) to 5 (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	// Triggers only for problems whose severity is this value or more severe. Possible values: `1` (critical) to `5` (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	SeverityThreshold *float64 `json:"severityThreshold,omitempty" tf:"severity_threshold,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Problem state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
+
+	// triggering. Possible values: dt.davis.affected_users_count, dt.davis.impact_level, event.category, event.severity, root_cause_entity_id, smartscape.affected_entities
+	// Problem event fields tracked for value changes. Changes to any selected field cause re-triggering. Possible values: `dt.davis.affected_users_count`, `dt.davis.impact_level`, `event.category`, `event.severity`, `root_cause_entity_id`, `smartscape.affected_entities`
+	// +listType=set
+	TriggerOnUpdateFields []*string `json:"triggerOnUpdateFields,omitempty" tf:"trigger_on_update_fields,omitempty"`
 }
 
 type DavisProblemParameters struct {
@@ -426,10 +486,31 @@ type DavisProblemParameters struct {
 	// +kubebuilder:validation:Optional
 	EntityTagsMatch *string `json:"entityTagsMatch,omitempty" tf:"entity_tags_match,omitempty"`
 
-	// (Boolean) If set to true closing a problem also is considered an event that triggers the execution
-	// If set to `true` closing a problem also is considered an event that triggers the execution
+	// (Boolean, Deprecated) If set to true closing a problem also is considered an event that triggers the execution.
+	// If set to `true` closing a problem also is considered an event that triggers the execution.
 	// +kubebuilder:validation:Optional
 	OnProblemClose *bool `json:"onProblemClose,omitempty" tf:"on_problem_close,omitempty"`
+
+	// (Number) Minimum problem duration in minutes before the trigger fires. Possible values: 5, 10, 15, 30, 60, 120, 240, 1440, 10080
+	// Minimum problem duration in minutes before the trigger fires. Possible values: `5`, `10`, `15`, `30`, `60`, `120`, `240`, `1440`, `10080`
+	// +kubebuilder:validation:Optional
+	ProblemOpenDuration *float64 `json:"problemOpenDuration,omitempty" tf:"problem_open_duration,omitempty"`
+
+	// (Number) Triggers only for problems whose severity is this value or more severe. Possible values: 1 (critical) to 5 (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	// Triggers only for problems whose severity is this value or more severe. Possible values: `1` (critical) to `5` (informational). Lower numbers are more severe, so 3 matches severities 1, 2, and 3
+	// +kubebuilder:validation:Optional
+	SeverityThreshold *float64 `json:"severityThreshold,omitempty" tf:"severity_threshold,omitempty"`
+
+	// and-close (both phases), or close (closure only). When unset, falls back to on_problem_close
+	// Problem state to trigger on. Possible values: `open` (active only), `open-and-close` (both phases), or `close` (closure only). When unset, falls back to `on_problem_close`
+	// +kubebuilder:validation:Optional
+	TriggerOn *string `json:"triggerOn,omitempty" tf:"trigger_on,omitempty"`
+
+	// triggering. Possible values: dt.davis.affected_users_count, dt.davis.impact_level, event.category, event.severity, root_cause_entity_id, smartscape.affected_entities
+	// Problem event fields tracked for value changes. Changes to any selected field cause re-triggering. Possible values: `dt.davis.affected_users_count`, `dt.davis.impact_level`, `event.category`, `event.severity`, `root_cause_entity_id`, `smartscape.affected_entities`
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	TriggerOnUpdateFields []*string `json:"triggerOnUpdateFields,omitempty" tf:"trigger_on_update_fields,omitempty"`
 }
 
 type EventInitParameters struct {
@@ -776,74 +857,87 @@ type ScheduleParameters struct {
 
 type ScheduleTriggerInitParameters struct {
 
-	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron and time. Required with interval_minutes and between_start
-	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_start`
+	// 12-25T14:30:00). Conflicts with cron, time, interval_minutes, between_start and between_end
+	// Triggers the schedule once at a fixed date and time in ISO 8601 format without timezone (e.g. `2025-12-25T14:30:00`). Conflicts with `cron`, `time`, `interval_minutes`, `between_start` and `between_end`
+	At *string `json:"at,omitempty" tf:"at,omitempty"`
+
+	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron, time and at. Required with interval_minutes and between_start
+	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_start`
 	BetweenEnd *string `json:"betweenEnd,omitempty" tf:"between_end,omitempty"`
 
-	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron and time. Required with interval_minutes and between_end
-	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_end`
+	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron, time and at. Required with interval_minutes and between_end
+	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_end`
 	BetweenStart *string `json:"betweenStart,omitempty" tf:"between_start,omitempty"`
 
-	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start and between_end
-	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start, between_end and at
+	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start`, `between_end` and `at`
 	Cron *string `json:"cron,omitempty" tf:"cron,omitempty"`
 
-	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron and time
-	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron` and `time`
+	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron, time and at
+	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron`, `time` and `at`
 	IntervalMinutes *float64 `json:"intervalMinutes,omitempty" tf:"interval_minutes,omitempty"`
 
-	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start and between_end
-	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start, between_end and at
+	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start`, `between_end` and `at`
 	Time *string `json:"time,omitempty" tf:"time,omitempty"`
 }
 
 type ScheduleTriggerObservation struct {
 
-	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron and time. Required with interval_minutes and between_start
-	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_start`
+	// 12-25T14:30:00). Conflicts with cron, time, interval_minutes, between_start and between_end
+	// Triggers the schedule once at a fixed date and time in ISO 8601 format without timezone (e.g. `2025-12-25T14:30:00`). Conflicts with `cron`, `time`, `interval_minutes`, `between_start` and `between_end`
+	At *string `json:"at,omitempty" tf:"at,omitempty"`
+
+	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron, time and at. Required with interval_minutes and between_start
+	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_start`
 	BetweenEnd *string `json:"betweenEnd,omitempty" tf:"between_end,omitempty"`
 
-	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron and time. Required with interval_minutes and between_end
-	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_end`
+	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron, time and at. Required with interval_minutes and between_end
+	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_end`
 	BetweenStart *string `json:"betweenStart,omitempty" tf:"between_start,omitempty"`
 
-	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start and between_end
-	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start, between_end and at
+	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start`, `between_end` and `at`
 	Cron *string `json:"cron,omitempty" tf:"cron,omitempty"`
 
-	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron and time
-	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron` and `time`
+	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron, time and at
+	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron`, `time` and `at`
 	IntervalMinutes *float64 `json:"intervalMinutes,omitempty" tf:"interval_minutes,omitempty"`
 
-	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start and between_end
-	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start, between_end and at
+	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start`, `between_end` and `at`
 	Time *string `json:"time,omitempty" tf:"time,omitempty"`
 }
 
 type ScheduleTriggerParameters struct {
 
-	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron and time. Required with interval_minutes and between_start
-	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_start`
+	// 12-25T14:30:00). Conflicts with cron, time, interval_minutes, between_start and between_end
+	// Triggers the schedule once at a fixed date and time in ISO 8601 format without timezone (e.g. `2025-12-25T14:30:00`). Conflicts with `cron`, `time`, `interval_minutes`, `between_start` and `between_end`
+	// +kubebuilder:validation:Optional
+	At *string `json:"at,omitempty" tf:"at,omitempty"`
+
+	// specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with cron, time and at. Required with interval_minutes and between_start
+	// Triggers the schedule every n minutes within a given time frame - specifying the end time on any valid day in 24h format (e.g. 14:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_start`
 	// +kubebuilder:validation:Optional
 	BetweenEnd *string `json:"betweenEnd,omitempty" tf:"between_end,omitempty"`
 
-	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron and time. Required with interval_minutes and between_end
-	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron` and `time`. Required with `interval_minutes` and `between_end`
+	// specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with cron, time and at. Required with interval_minutes and between_end
+	// Triggers the schedule every n minutes within a given time frame - specifying the start time on any valid day in 24h format (e.g. 13:22). Conflicts with `cron`, `time` and `at`. Required with `interval_minutes` and `between_end`
 	// +kubebuilder:validation:Optional
 	BetweenStart *string `json:"betweenStart,omitempty" tf:"between_start,omitempty"`
 
-	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start and between_end
-	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Configures using cron syntax. Conflicts with time, interval_minutes, between_start, between_end and at
+	// Configures using cron syntax. Conflicts with `time`, `interval_minutes`, `between_start`, `between_end` and `at`
 	// +kubebuilder:validation:Optional
 	Cron *string `json:"cron,omitempty" tf:"cron,omitempty"`
 
-	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron and time
-	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron` and `time`
+	// (Number) Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with between_start and between_end. Conflicts with cron, time and at
+	// Triggers the schedule every n minutes within a given time frame. Minimum: 1, Maximum: 720. Required with `between_start` and `between_end`. Conflicts with `cron`, `time` and `at`
 	// +kubebuilder:validation:Optional
 	IntervalMinutes *float64 `json:"intervalMinutes,omitempty" tf:"interval_minutes,omitempty"`
 
-	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start and between_end
-	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start` and `between_end`
+	// (String) Specifies a fixed time the schedule will trigger at in 24h format (e.g. 14:23). Conflicts with cron, interval_minutes, between_start, between_end and at
+	// Specifies a fixed time the schedule will trigger at in 24h format (e.g. `14:23`). Conflicts with `cron`, `interval_minutes`, `between_start`, `between_end` and `at`
 	// +kubebuilder:validation:Optional
 	Time *string `json:"time,omitempty" tf:"time,omitempty"`
 }
@@ -865,6 +959,10 @@ type TaskInitParameters struct {
 	// (Block List, Max: 1) Conditions that have to be met in order to execute that task (see below for nested schema)
 	// Conditions that have to be met in order to execute that task
 	Conditions []ConditionsInitParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
+
+	// it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	// A stored sample result for this task as JSON. Not used during execution - it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	CustomSampleResult *string `json:"customSampleResult,omitempty" tf:"custom_sample_result,omitempty"`
 
 	// (String) An optional description for the workflow
 	// A description for this task
@@ -916,6 +1014,10 @@ type TaskObservation struct {
 	// (Block List, Max: 1) Conditions that have to be met in order to execute that task (see below for nested schema)
 	// Conditions that have to be met in order to execute that task
 	Conditions []ConditionsObservation `json:"conditions,omitempty" tf:"conditions,omitempty"`
+
+	// it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	// A stored sample result for this task as JSON. Not used during execution - it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	CustomSampleResult *string `json:"customSampleResult,omitempty" tf:"custom_sample_result,omitempty"`
 
 	// (String) An optional description for the workflow
 	// A description for this task
@@ -972,6 +1074,11 @@ type TaskParameters struct {
 	// +kubebuilder:validation:Optional
 	Conditions []ConditionsParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
+	// it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	// A stored sample result for this task as JSON. Not used during execution - it powers expression auto-complete and result preview in the Dynatrace UI. Accepts any JSON value
+	// +kubebuilder:validation:Optional
+	CustomSampleResult *string `json:"customSampleResult,omitempty" tf:"custom_sample_result,omitempty"`
+
 	// (String) An optional description for the workflow
 	// A description for this task
 	// +kubebuilder:validation:Optional
@@ -1015,24 +1122,64 @@ type TaskParameters struct {
 
 type TasksInitParameters struct {
 
-	// (Block Set) TODO: No documentation available (see below for nested schema)
-	// TODO: No documentation available
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// A task within the workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	Task []TaskInitParameters `json:"task,omitempty" tf:"task,omitempty"`
 }
 
 type TasksObservation struct {
 
-	// (Block Set) TODO: No documentation available (see below for nested schema)
-	// TODO: No documentation available
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// A task within the workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	Task []TaskObservation `json:"task,omitempty" tf:"task,omitempty"`
 }
 
 type TasksParameters struct {
 
-	// (Block Set) TODO: No documentation available (see below for nested schema)
-	// TODO: No documentation available
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// A task within the workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	// +kubebuilder:validation:Optional
 	Task []TaskParameters `json:"task,omitempty" tf:"task,omitempty"`
+}
+
+type ThrottleInitParameters struct {
+
+	// (Boolean) Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to false to reset (clear) an active throttle.
+	// The API rejects true unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	// Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to `false` to reset (clear) an active throttle.
+	// The API rejects `true` unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	IsLimitHit *bool `json:"isLimitHit,omitempty" tf:"is_limit_hit,omitempty"`
+}
+
+type ThrottleObservation struct {
+
+	// (Boolean) Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to false to reset (clear) an active throttle.
+	// The API rejects true unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	// Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to `false` to reset (clear) an active throttle.
+	// The API rejects `true` unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	IsLimitHit *bool `json:"isLimitHit,omitempty" tf:"is_limit_hit,omitempty"`
+}
+
+type ThrottleParameters struct {
+
+	// (Boolean) Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to false to reset (clear) an active throttle.
+	// The API rejects true unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	// Whether the workflow's execution limit is currently hit. This value is computed by the server from the current throttle state.
+	// Set to `false` to reset (clear) an active throttle.
+	// The API rejects `true` unless the workflow is already throttled.
+	// When omitted, the value is read from the API
+	// +kubebuilder:validation:Optional
+	IsLimitHit *bool `json:"isLimitHit,omitempty" tf:"is_limit_hit,omitempty"`
 }
 
 type TriggerInitParameters struct {
@@ -1112,9 +1259,13 @@ type WorkflowInitParameters struct {
 	// The result of the workflow
 	Result *string `json:"result,omitempty" tf:"result,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) The tasks to run for every execution of this workflow (see below for nested schema)
-	// The tasks to run for every execution of this workflow
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// The tasks to run for every execution of this workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	Tasks []TasksInitParameters `json:"tasks,omitempty" tf:"tasks,omitempty"`
+
+	// computed - see is_limit_hit. Set only to reset an active throttle (see below for nested schema)
+	// Execution throttling state for the workflow. Server-computed - see `is_limit_hit`. Set only to reset an active throttle
+	Throttle []ThrottleInitParameters `json:"throttle,omitempty" tf:"throttle,omitempty"`
 
 	// (String) The title / name of the workflow
 	// The title / name of the workflow
@@ -1174,9 +1325,13 @@ type WorkflowObservation struct {
 	// The result of the workflow
 	Result *string `json:"result,omitempty" tf:"result,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) The tasks to run for every execution of this workflow (see below for nested schema)
-	// The tasks to run for every execution of this workflow
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// The tasks to run for every execution of this workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	Tasks []TasksObservation `json:"tasks,omitempty" tf:"tasks,omitempty"`
+
+	// computed - see is_limit_hit. Set only to reset an active throttle (see below for nested schema)
+	// Execution throttling state for the workflow. Server-computed - see `is_limit_hit`. Set only to reset an active throttle
+	Throttle []ThrottleObservation `json:"throttle,omitempty" tf:"throttle,omitempty"`
 
 	// (String) The title / name of the workflow
 	// The title / name of the workflow
@@ -1189,6 +1344,10 @@ type WorkflowObservation struct {
 	// (String) The type of the workflow. Possible values are STANDARD and SIMPLE. Defaults to STANDARD. Workflows of type SIMPLE are allowed to contain only one action
 	// The type of the workflow. Possible values are `STANDARD` and `SIMPLE`. Defaults to `STANDARD`. Workflows of type `SIMPLE` are allowed to contain only one action
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// (String) Timestamp of the earliest schedule that was skipped and not yet acknowledged
+	// Timestamp of the earliest schedule that was skipped and not yet acknowledged
+	UnacknowledgedSkippedScheduleAt *string `json:"unacknowledgedSkippedScheduleAt,omitempty" tf:"unacknowledged_skipped_schedule_at,omitempty"`
 }
 
 type WorkflowParameters struct {
@@ -1243,10 +1402,15 @@ type WorkflowParameters struct {
 	// +kubebuilder:validation:Optional
 	Result *string `json:"result,omitempty" tf:"result,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) The tasks to run for every execution of this workflow (see below for nested schema)
-	// The tasks to run for every execution of this workflow
+	// positions are not assigned incrementally based on declaration order. Set position explicitly on each task if you need a deterministic layout (see below for nested schema)
+	// The tasks to run for every execution of this workflow. Note: the order in which tasks are declared in HCL does not determine their layout - positions are not assigned incrementally based on declaration order. Set `position` explicitly on each task if you need a deterministic layout
 	// +kubebuilder:validation:Optional
 	Tasks []TasksParameters `json:"tasks,omitempty" tf:"tasks,omitempty"`
+
+	// computed - see is_limit_hit. Set only to reset an active throttle (see below for nested schema)
+	// Execution throttling state for the workflow. Server-computed - see `is_limit_hit`. Set only to reset an active throttle
+	// +kubebuilder:validation:Optional
+	Throttle []ThrottleParameters `json:"throttle,omitempty" tf:"throttle,omitempty"`
 
 	// (String) The title / name of the workflow
 	// The title / name of the workflow

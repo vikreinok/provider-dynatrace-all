@@ -104,7 +104,7 @@ type SplittingRuleInitParameters struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Rule name
@@ -121,7 +121,7 @@ type SplittingRuleObservation struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Rule name
@@ -139,7 +139,7 @@ type SplittingRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 

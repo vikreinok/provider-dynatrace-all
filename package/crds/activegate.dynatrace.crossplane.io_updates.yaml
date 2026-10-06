@@ -72,16 +72,41 @@ spec:
                 type: string
               forProvider:
                 properties:
-                  autoUpdate:
-                    description: |-
-                      (Boolean) Automatic updates at earliest convenience
-                      Automatic updates at earliest convenience
-                    type: boolean
                   scope:
                     description: |-
                       (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                       The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                     type: string
+                  targetVersion:
+                    description: |-
+                      (String) Target version
+                      Target version
+                    type: string
+                  updateMode:
+                    description: |-
+                      (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+                      Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+                    type: string
+                  updateWindows:
+                    description: |-
+                      (Block List, Max: 1) Update windows (see below for nested schema)
+                      Update windows
+                    items:
+                      properties:
+                        updateWindow:
+                          description: '(Block Set, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              updateWindow:
+                                description: |-
+                                  (Block Set, Min: 1) (see below for nested schema)
+                                  Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                 type: object
               initProvider:
                 description: |-
@@ -96,16 +121,41 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
-                  autoUpdate:
-                    description: |-
-                      (Boolean) Automatic updates at earliest convenience
-                      Automatic updates at earliest convenience
-                    type: boolean
                   scope:
                     description: |-
                       (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                       The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                     type: string
+                  targetVersion:
+                    description: |-
+                      (String) Target version
+                      Target version
+                    type: string
+                  updateMode:
+                    description: |-
+                      (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+                      Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+                    type: string
+                  updateWindows:
+                    description: |-
+                      (Block List, Max: 1) Update windows (see below for nested schema)
+                      Update windows
+                    items:
+                      properties:
+                        updateWindow:
+                          description: '(Block Set, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              updateWindow:
+                                description: |-
+                                  (Block Set, Min: 1) (see below for nested schema)
+                                  Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                 type: object
               managementPolicies:
                 default:
@@ -194,20 +244,19 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
-            - message: spec.forProvider.autoUpdate is a required parameter
+            - message: spec.forProvider.targetVersion is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.autoUpdate)
-                || (has(self.initProvider) && has(self.initProvider.autoUpdate))'
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.targetVersion)
+                || (has(self.initProvider) && has(self.initProvider.targetVersion))'
+            - message: spec.forProvider.updateMode is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.updateMode)
+                || (has(self.initProvider) && has(self.initProvider.updateMode))'
           status:
             description: UpdatesStatus defines the observed state of Updates.
             properties:
               atProvider:
                 properties:
-                  autoUpdate:
-                    description: |-
-                      (Boolean) Automatic updates at earliest convenience
-                      Automatic updates at earliest convenience
-                    type: boolean
                   id:
                     description: (String) The ID of this resource.
                     type: string
@@ -216,6 +265,36 @@ spec:
                       (String) The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                       The scope of this setting (ENVIRONMENT_ACTIVE_GATE). Omit this property if you want to cover the whole environment.
                     type: string
+                  targetVersion:
+                    description: |-
+                      (String) Target version
+                      Target version
+                    type: string
+                  updateMode:
+                    description: |-
+                      (String) Update mode. Possible values: AUTOMATIC, AUTOMATIC_DURING_UW, MANUAL
+                      Update mode. Possible values: `AUTOMATIC`, `AUTOMATIC_DURING_UW`, `MANUAL`
+                    type: string
+                  updateWindows:
+                    description: |-
+                      (Block List, Max: 1) Update windows (see below for nested schema)
+                      Update windows
+                    items:
+                      properties:
+                        updateWindow:
+                          description: '(Block Set, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              updateWindow:
+                                description: |-
+                                  (Block Set, Min: 1) (see below for nested schema)
+                                  Select an [update window for ActiveGate updates](/ui/settings/builtin:deployment.management.update-windows)
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                 type: object
               conditions:
                 description: Conditions of the resource.

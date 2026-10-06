@@ -121,13 +121,13 @@ spec:
                           type: array
                         errorRateDetectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+                            Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
                           type: string
                         errorRateFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               errorRateReqPerMin:
@@ -137,8 +137,8 @@ spec:
                                 type: number
                               errorRateSensitivity:
                                 description: |-
-                                  (String) Possible Values: Low, Medium, High
-                                  Possible Values: `Low`, `Medium`, `High`
+                                  (String) Sensitivity. Possible values: high, low, medium
+                                  Sensitivity. Possible values: `high`, `low`, `medium`
                                 type: string
                               maxFailureRateIncrease:
                                 description: |-
@@ -162,8 +162,8 @@ spec:
                       properties:
                         detectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+                            Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
                           type: string
                         enabled:
                           description: |-
@@ -172,8 +172,8 @@ spec:
                           type: boolean
                         responseTimeAuto:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -234,8 +234,8 @@ spec:
                           type: array
                         responseTimeFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -284,8 +284,8 @@ spec:
                                 type: array
                               sensitivity:
                                 description: |-
-                                  (String) Possible Values: Medium, High, Low
-                                  Possible Values: `Medium`, `High`, `Low`
+                                  (String) Possible values: high, low, medium
+                                  Possible values: `high`, `low`, `medium`
                                 type: string
                             type: object
                           type: array
@@ -425,13 +425,13 @@ spec:
                           type: array
                         errorRateDetectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+                            Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
                           type: string
                         errorRateFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               errorRateReqPerMin:
@@ -441,8 +441,8 @@ spec:
                                 type: number
                               errorRateSensitivity:
                                 description: |-
-                                  (String) Possible Values: Low, Medium, High
-                                  Possible Values: `Low`, `Medium`, `High`
+                                  (String) Sensitivity. Possible values: high, low, medium
+                                  Sensitivity. Possible values: `high`, `low`, `medium`
                                 type: string
                               maxFailureRateIncrease:
                                 description: |-
@@ -466,8 +466,8 @@ spec:
                       properties:
                         detectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+                            Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
                           type: string
                         enabled:
                           description: |-
@@ -476,8 +476,8 @@ spec:
                           type: boolean
                         responseTimeAuto:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -538,8 +538,8 @@ spec:
                           type: array
                         responseTimeFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -588,8 +588,8 @@ spec:
                                 type: array
                               sensitivity:
                                 description: |-
-                                  (String) Possible Values: Medium, High, Low
-                                  Possible Values: `Medium`, `High`, `Low`
+                                  (String) Possible values: high, low, medium
+                                  Possible values: `high`, `low`, `medium`
                                 type: string
                             type: object
                           type: array
@@ -824,13 +824,13 @@ spec:
                           type: array
                         errorRateDetectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for increases in JavaScript errors. Possible values: auto, fixed
+                            Detection strategy for increases in JavaScript errors. Possible values: `auto`, `fixed`
                           type: string
                         errorRateFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               errorRateReqPerMin:
@@ -840,8 +840,8 @@ spec:
                                 type: number
                               errorRateSensitivity:
                                 description: |-
-                                  (String) Possible Values: Low, Medium, High
-                                  Possible Values: `Low`, `Medium`, `High`
+                                  (String) Sensitivity. Possible values: high, low, medium
+                                  Sensitivity. Possible values: `high`, `low`, `medium`
                                 type: string
                               maxFailureRateIncrease:
                                 description: |-
@@ -868,8 +868,8 @@ spec:
                       properties:
                         detectionMode:
                           description: |-
-                            (String) Possible Values: Auto, Fixed
-                            Possible Values: `Auto`, `Fixed`
+                            (String) Detection strategy for key performance metric degradations. Possible values: auto, fixed
+                            Detection strategy for key performance metric degradations. Possible values: `auto`, `fixed`
                           type: string
                         enabled:
                           description: |-
@@ -878,8 +878,8 @@ spec:
                           type: boolean
                         responseTimeAuto:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -940,8 +940,8 @@ spec:
                           type: array
                         responseTimeFixed:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
-                            no documentation available
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
+                            No documentation available
                           items:
                             properties:
                               overAlertingProtection:
@@ -990,8 +990,8 @@ spec:
                                 type: array
                               sensitivity:
                                 description: |-
-                                  (String) Possible Values: Medium, High, Low
-                                  Possible Values: `Medium`, `High`, `Low`
+                                  (String) Possible values: high, low, medium
+                                  Possible values: `high`, `low`, `medium`
                                 type: string
                             type: object
                           type: array

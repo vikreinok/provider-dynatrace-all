@@ -148,35 +148,35 @@ type MonthlyRecurrenceParameters struct {
 
 type MonthlyRecurrenceRecurrenceRangeInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type MonthlyRecurrenceRecurrenceRangeObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type MonthlyRecurrenceRecurrenceRangeParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	End *string `json:"end" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Start *string `json:"start" tf:"start,omitempty"`
 }
@@ -191,8 +191,8 @@ type MonthlyRecurrenceUpdateTimeInitParameters struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -206,8 +206,8 @@ type MonthlyRecurrenceUpdateTimeObservation struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -223,8 +223,8 @@ type MonthlyRecurrenceUpdateTimeParameters struct {
 	// +kubebuilder:validation:Optional
 	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	// +kubebuilder:validation:Optional
 	TimeZone *string `json:"timeZone" tf:"time_zone,omitempty"`
 }
@@ -253,170 +253,170 @@ type OnceRecurrenceParameters struct {
 
 type OnceRecurrenceRecurrenceRangeInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type OnceRecurrenceRecurrenceRangeObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type OnceRecurrenceRecurrenceRangeParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	End *string `json:"end" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Start *string `json:"start" tf:"start,omitempty"`
 }
 
 type RecurrenceRangeInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type RecurrenceRangeObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type RecurrenceRangeParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	End *string `json:"end" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Start *string `json:"start" tf:"start,omitempty"`
 }
 
 type SelectedWeekDaysInitParameters struct {
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Friday *bool `json:"friday,omitempty" tf:"friday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Monday *bool `json:"monday,omitempty" tf:"monday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Saturday *bool `json:"saturday,omitempty" tf:"saturday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Sunday *bool `json:"sunday,omitempty" tf:"sunday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Thursday *bool `json:"thursday,omitempty" tf:"thursday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Tuesday *bool `json:"tuesday,omitempty" tf:"tuesday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Wednesday *bool `json:"wednesday,omitempty" tf:"wednesday,omitempty"`
 }
 
 type SelectedWeekDaysObservation struct {
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Friday *bool `json:"friday,omitempty" tf:"friday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Monday *bool `json:"monday,omitempty" tf:"monday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Saturday *bool `json:"saturday,omitempty" tf:"saturday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Sunday *bool `json:"sunday,omitempty" tf:"sunday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Thursday *bool `json:"thursday,omitempty" tf:"thursday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Tuesday *bool `json:"tuesday,omitempty" tf:"tuesday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	Wednesday *bool `json:"wednesday,omitempty" tf:"wednesday,omitempty"`
 }
 
 type SelectedWeekDaysParameters struct {
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Friday *bool `json:"friday" tf:"friday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Monday *bool `json:"monday" tf:"monday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Saturday *bool `json:"saturday" tf:"saturday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Sunday *bool `json:"sunday" tf:"sunday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Thursday *bool `json:"thursday" tf:"thursday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Tuesday *bool `json:"tuesday" tf:"tuesday,omitempty"`
 
-	// (Boolean) no documentation available
-	// no documentation available
+	// (Boolean) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Wednesday *bool `json:"wednesday" tf:"wednesday,omitempty"`
 }
@@ -431,8 +431,8 @@ type UpdateTimeInitParameters struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -446,8 +446,8 @@ type UpdateTimeObservation struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -463,8 +463,8 @@ type UpdateTimeParameters struct {
 	// +kubebuilder:validation:Optional
 	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	// +kubebuilder:validation:Optional
 	TimeZone *string `json:"timeZone" tf:"time_zone,omitempty"`
 }
@@ -544,35 +544,35 @@ type WeeklyRecurrenceParameters struct {
 
 type WeeklyRecurrenceRecurrenceRangeInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type WeeklyRecurrenceRecurrenceRangeObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	End *string `json:"end,omitempty" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
 type WeeklyRecurrenceRecurrenceRangeParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	End *string `json:"end" tf:"end,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Start *string `json:"start" tf:"start,omitempty"`
 }
@@ -587,8 +587,8 @@ type WeeklyRecurrenceUpdateTimeInitParameters struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -602,8 +602,8 @@ type WeeklyRecurrenceUpdateTimeObservation struct {
 	// Start time (24-hour clock)
 	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	TimeZone *string `json:"timeZone,omitempty" tf:"time_zone,omitempty"`
 }
 
@@ -619,47 +619,47 @@ type WeeklyRecurrenceUpdateTimeParameters struct {
 	// +kubebuilder:validation:Optional
 	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
 
-	// (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-	// Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+	// 01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+	// Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
 	// +kubebuilder:validation:Optional
 	TimeZone *string `json:"timeZone" tf:"time_zone,omitempty"`
 }
 
 type WindowsInitParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	DailyRecurrence []DailyRecurrenceInitParameters `json:"dailyRecurrence,omitempty" tf:"daily_recurrence,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	MonthlyRecurrence []MonthlyRecurrenceInitParameters `json:"monthlyRecurrence,omitempty" tf:"monthly_recurrence,omitempty"`
 
 	// (String) Name
 	// Name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	OnceRecurrence []OnceRecurrenceInitParameters `json:"onceRecurrence,omitempty" tf:"once_recurrence,omitempty"`
 
-	// (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-	// Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+	// (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+	// Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
 	Recurrence *string `json:"recurrence,omitempty" tf:"recurrence,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	WeeklyRecurrence []WeeklyRecurrenceInitParameters `json:"weeklyRecurrence,omitempty" tf:"weekly_recurrence,omitempty"`
 }
 
 type WindowsObservation struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	DailyRecurrence []DailyRecurrenceObservation `json:"dailyRecurrence,omitempty" tf:"daily_recurrence,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
@@ -669,31 +669,31 @@ type WindowsObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	MonthlyRecurrence []MonthlyRecurrenceObservation `json:"monthlyRecurrence,omitempty" tf:"monthly_recurrence,omitempty"`
 
 	// (String) Name
 	// Name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	OnceRecurrence []OnceRecurrenceObservation `json:"onceRecurrence,omitempty" tf:"once_recurrence,omitempty"`
 
-	// (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-	// Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+	// (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+	// Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
 	Recurrence *string `json:"recurrence,omitempty" tf:"recurrence,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	WeeklyRecurrence []WeeklyRecurrenceObservation `json:"weeklyRecurrence,omitempty" tf:"weekly_recurrence,omitempty"`
 }
 
 type WindowsParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	DailyRecurrence []DailyRecurrenceParameters `json:"dailyRecurrence,omitempty" tf:"daily_recurrence,omitempty"`
 
@@ -702,8 +702,8 @@ type WindowsParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	MonthlyRecurrence []MonthlyRecurrenceParameters `json:"monthlyRecurrence,omitempty" tf:"monthly_recurrence,omitempty"`
 
@@ -712,18 +712,18 @@ type WindowsParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	OnceRecurrence []OnceRecurrenceParameters `json:"onceRecurrence,omitempty" tf:"once_recurrence,omitempty"`
 
-	// (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-	// Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+	// (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+	// Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
 	// +kubebuilder:validation:Optional
 	Recurrence *string `json:"recurrence,omitempty" tf:"recurrence,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	WeeklyRecurrence []WeeklyRecurrenceParameters `json:"weeklyRecurrence,omitempty" tf:"weekly_recurrence,omitempty"`
 }

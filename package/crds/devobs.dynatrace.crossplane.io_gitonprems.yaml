@@ -74,8 +74,8 @@ spec:
                 properties:
                   gitProvider:
                     description: |-
-                      (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-                      Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+                      (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+                      The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
                     type: string
                   includeCredentials:
                     description: |-
@@ -84,8 +84,10 @@ spec:
                     type: boolean
                   url:
                     description: |-
-                      (String) An HTTP/HTTPS URL of your server
-                      An HTTP/HTTPS URL of your server
+                      (String) An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+                      An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
                     type: string
                 type: object
               initProvider:
@@ -103,8 +105,8 @@ spec:
                 properties:
                   gitProvider:
                     description: |-
-                      (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-                      Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+                      (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+                      The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
                     type: string
                   includeCredentials:
                     description: |-
@@ -113,8 +115,10 @@ spec:
                     type: boolean
                   url:
                     description: |-
-                      (String) An HTTP/HTTPS URL of your server
-                      An HTTP/HTTPS URL of your server
+                      (String) An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+                      An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
                     type: string
                 type: object
               managementPolicies:
@@ -219,8 +223,8 @@ spec:
                 properties:
                   gitProvider:
                     description: |-
-                      (String) Possible Values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
-                      Possible Values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
+                      (String) The git service provider for this server. Possible values: AzureOnPrem, BitbucketOnPrem, GithubOnPrem, GitlabOnPrem
+                      The git service provider for this server. Possible values: `AzureOnPrem`, `BitbucketOnPrem`, `GithubOnPrem`, `GitlabOnPrem`
                     type: string
                   id:
                     description: (String) The ID of this resource.
@@ -232,8 +236,10 @@ spec:
                     type: boolean
                   url:
                     description: |-
-                      (String) An HTTP/HTTPS URL of your server
-                      An HTTP/HTTPS URL of your server
+                      (String) An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
+                      An HTTPS URL of your server (HTTP not supported)
+                      Provide only the base URL of the server, not a path to a specific project or repository (For instance, https://git.example.com)
                     type: string
                 type: object
               conditions:

@@ -116,6 +116,15 @@ func (l *UserSessionsList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2BizeventsDataforwardingList.
+func (l *V2BizeventsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2BizeventsIngestsourcesList.
 func (l *V2BizeventsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -145,6 +154,15 @@ func (l *V2BizeventsPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2BizeventsRoutingList.
 func (l *V2BizeventsRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2DavisEventsDataforwardingList.
+func (l *V2DavisEventsDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -188,6 +206,15 @@ func (l *V2DavisEventsRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2DavisProblemsDataforwardingList.
+func (l *V2DavisProblemsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2DavisProblemsIngestsourcesList.
 func (l *V2DavisProblemsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -217,6 +244,15 @@ func (l *V2DavisProblemsPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2DavisProblemsRoutingList.
 func (l *V2DavisProblemsRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2EventsDataforwardingList.
+func (l *V2EventsDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -260,6 +296,15 @@ func (l *V2EventsRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2EventsSdlcDataforwardingList.
+func (l *V2EventsSdlcDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2EventsSdlcIngestsourcesList.
 func (l *V2EventsSdlcIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -289,6 +334,15 @@ func (l *V2EventsSdlcPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2EventsSdlcRoutingList.
 func (l *V2EventsSdlcRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2EventsSecurityDataforwardingList.
+func (l *V2EventsSecurityDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -332,6 +386,15 @@ func (l *V2EventsSecurityRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2LogsDataforwardingList.
+func (l *V2LogsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2LogsIngestsourcesList.
 func (l *V2LogsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -361,6 +424,15 @@ func (l *V2LogsPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2LogsRoutingList.
 func (l *V2LogsRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2MetricsDataforwardingList.
+func (l *V2MetricsDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -404,6 +476,15 @@ func (l *V2MetricsRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2SecurityEventsDataforwardingList.
+func (l *V2SecurityEventsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2SecurityEventsIngestsourcesList.
 func (l *V2SecurityEventsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -433,6 +514,15 @@ func (l *V2SecurityEventsPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2SecurityEventsRoutingList.
 func (l *V2SecurityEventsRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2SpansDataforwardingList.
+func (l *V2SpansDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -476,6 +566,15 @@ func (l *V2SpansRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2SystemEventsDataforwardingList.
+func (l *V2SystemEventsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2SystemEventsIngestsourcesList.
 func (l *V2SystemEventsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -512,6 +611,15 @@ func (l *V2SystemEventsRoutingList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this V2UserEventsDataforwardingList.
+func (l *V2UserEventsDataforwardingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this V2UserEventsIngestsourcesList.
 func (l *V2UserEventsIngestsourcesList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -541,6 +649,15 @@ func (l *V2UserEventsPipelinesList) GetItems() []resource.Managed {
 
 // GetItems of this V2UserEventsRoutingList.
 func (l *V2UserEventsRoutingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this V2UsersessionsDataforwardingList.
+func (l *V2UsersessionsDataforwardingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

@@ -15,10 +15,10 @@ import (
 
 type AppBeaconEndpointInitParameters struct {
 
-	// The scope of this setting
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
+	// Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// You can specify either path segments or an absolute URL.
@@ -30,12 +30,12 @@ type AppBeaconEndpointInitParameters struct {
 
 type AppBeaconEndpointObservation struct {
 
-	// The scope of this setting
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
+	// Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// You can specify either path segments or an absolute URL.
@@ -47,11 +47,11 @@ type AppBeaconEndpointObservation struct {
 
 type AppBeaconEndpointParameters struct {
 
-	// The scope of this setting
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	// +kubebuilder:validation:Optional
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
+	// Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`, `ONEAGENT`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 

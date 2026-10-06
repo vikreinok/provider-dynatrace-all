@@ -156,6 +156,10 @@ type SessionReplayInitParameters struct {
 	// (Boolean) (Field has overlap with dynatrace_web_application) This setting is enabled (true) or disabled (false)
 	// (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Boolean) Enable New Real User Monitoring Experience
+	// Enable New Session Replay Experience
+	EnabledOnGrail *bool `json:"enabledOnGrail,omitempty" tf:"enabled_on_grail,omitempty"`
 }
 
 type SessionReplayObservation struct {
@@ -167,6 +171,10 @@ type SessionReplayObservation struct {
 	// (Boolean) (Field has overlap with dynatrace_web_application) This setting is enabled (true) or disabled (false)
 	// (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Boolean) Enable New Real User Monitoring Experience
+	// Enable New Session Replay Experience
+	EnabledOnGrail *bool `json:"enabledOnGrail,omitempty" tf:"enabled_on_grail,omitempty"`
 }
 
 type SessionReplayParameters struct {
@@ -180,6 +188,11 @@ type SessionReplayParameters struct {
 	// (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
+
+	// (Boolean) Enable New Real User Monitoring Experience
+	// Enable New Session Replay Experience
+	// +kubebuilder:validation:Optional
+	EnabledOnGrail *bool `json:"enabledOnGrail,omitempty" tf:"enabled_on_grail,omitempty"`
 }
 
 // AppEnablementSpec defines the desired state of AppEnablement

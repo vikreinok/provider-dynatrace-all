@@ -130,8 +130,8 @@ spec:
                     type: boolean
                   exeAnsible:
                     description: |-
-                      Do not monitor processes if EXE name equals 'ansible'
-                      Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+                      Do not monitor processes if Python script equals 'ansible'
+                      Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
                     type: boolean
                   exeAuctioneer:
                     description: |-
@@ -145,13 +145,13 @@ spec:
                     type: boolean
                   exeAws:
                     description: |-
-                      Do not monitor processes if EXE name equals 'aws'
-                      Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+                      Do not monitor processes if Python script equals 'aws'
+                      Rule id: 81 - Do not monitor processes if Python script equals 'aws'
                     type: boolean
                   exeAz:
                     description: |-
-                      Do not monitor processes if EXE name equals 'az'
-                      Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+                      Do not monitor processes if Python script equals 'az'
+                      Rule id: 82 - Do not monitor processes if Python script equals 'az'
                     type: boolean
                   exeBbs:
                     description: |-
@@ -180,8 +180,8 @@ spec:
                     type: boolean
                   exeConda:
                     description: |-
-                      Do not monitor processes if EXE name equals 'conda'
-                      Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+                      Do not monitor processes if Python script equals 'conda'
+                      Rule id: 78 - Do not monitor processes if Python script equals 'conda'
                     type: boolean
                   exeDoppler:
                     description: |-
@@ -210,8 +210,8 @@ spec:
                     type: boolean
                   exeGcloud:
                     description: |-
-                      Do not monitor processes if EXE name equals 'gcloud'
-                      Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+                      Do not monitor processes if Python script equals 'gcloud'
+                      Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
                     type: boolean
                   exeGorouter:
                     description: |-
@@ -225,8 +225,8 @@ spec:
                     type: boolean
                   exeHatch:
                     description: |-
-                      Do not monitor processes if EXE name equals 'hatch'
-                      Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+                      Do not monitor processes if Python script equals 'hatch'
+                      Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
                     type: boolean
                   exeHeartbeat:
                     description: |-
@@ -240,8 +240,8 @@ spec:
                     type: boolean
                   exeJupyter:
                     description: |-
-                      Do not monitor processes if EXE name equals 'jupyter'
-                      Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+                      Do not monitor processes if Python script equals 'jupyter'
+                      Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
                     type: boolean
                   exeLocket:
                     description: |-
@@ -275,8 +275,8 @@ spec:
                     type: boolean
                   exeOpenstack:
                     description: |-
-                      Do not monitor processes if EXE name equals 'openstack'
-                      Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+                      Do not monitor processes if Python script equals 'openstack'
+                      Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
                     type: boolean
                   exeOptcnibinhostlocal:
                     description: |-
@@ -295,8 +295,8 @@ spec:
                     type: boolean
                   exePip:
                     description: |-
-                      Do not monitor processes if EXE name equals 'pip'
-                      Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+                      Do not monitor processes if Python script equals 'pip'
+                      Rule id: 73 - Do not monitor processes if Python script equals 'pip'
                     type: boolean
                   exeRep:
                     description: |-
@@ -375,8 +375,8 @@ spec:
                     type: boolean
                   exeWheel:
                     description: |-
-                      Do not monitor processes if EXE name equals 'wheel'
-                      Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+                      Do not monitor processes if Python script equals 'wheel'
+                      Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
                     type: boolean
                   exeYq:
                     description: |-
@@ -385,8 +385,8 @@ spec:
                     type: boolean
                   exeYum:
                     description: |-
-                      Do not monitor processes if EXE name equals 'yum'
-                      Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+                      Do not monitor processes if Python script equals 'yum'
+                      Rule id: 76 - Do not monitor processes if Python script equals 'yum'
                     type: boolean
                   goStatic:
                     description: |-
@@ -407,6 +407,11 @@ spec:
                     description: |-
                       Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
                       Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
+                    type: boolean
+                  jmcActivegatecommandlinetool:
+                    description: |-
+                      Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+                      Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
                     type: boolean
                   k8sCassandraoperator:
                     description: |-
@@ -477,6 +482,11 @@ spec:
                     description: |-
                       Do not monitor processes if PHP script exists
                       (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
+                    type: boolean
+                  pySupervisord:
+                    description: |-
+                      Do not monitor processes if Python script contains 'supervisord'
+                      Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
                     type: boolean
                 type: object
               initProvider:
@@ -549,8 +559,8 @@ spec:
                     type: boolean
                   exeAnsible:
                     description: |-
-                      Do not monitor processes if EXE name equals 'ansible'
-                      Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+                      Do not monitor processes if Python script equals 'ansible'
+                      Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
                     type: boolean
                   exeAuctioneer:
                     description: |-
@@ -564,13 +574,13 @@ spec:
                     type: boolean
                   exeAws:
                     description: |-
-                      Do not monitor processes if EXE name equals 'aws'
-                      Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+                      Do not monitor processes if Python script equals 'aws'
+                      Rule id: 81 - Do not monitor processes if Python script equals 'aws'
                     type: boolean
                   exeAz:
                     description: |-
-                      Do not monitor processes if EXE name equals 'az'
-                      Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+                      Do not monitor processes if Python script equals 'az'
+                      Rule id: 82 - Do not monitor processes if Python script equals 'az'
                     type: boolean
                   exeBbs:
                     description: |-
@@ -599,8 +609,8 @@ spec:
                     type: boolean
                   exeConda:
                     description: |-
-                      Do not monitor processes if EXE name equals 'conda'
-                      Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+                      Do not monitor processes if Python script equals 'conda'
+                      Rule id: 78 - Do not monitor processes if Python script equals 'conda'
                     type: boolean
                   exeDoppler:
                     description: |-
@@ -629,8 +639,8 @@ spec:
                     type: boolean
                   exeGcloud:
                     description: |-
-                      Do not monitor processes if EXE name equals 'gcloud'
-                      Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+                      Do not monitor processes if Python script equals 'gcloud'
+                      Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
                     type: boolean
                   exeGorouter:
                     description: |-
@@ -644,8 +654,8 @@ spec:
                     type: boolean
                   exeHatch:
                     description: |-
-                      Do not monitor processes if EXE name equals 'hatch'
-                      Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+                      Do not monitor processes if Python script equals 'hatch'
+                      Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
                     type: boolean
                   exeHeartbeat:
                     description: |-
@@ -659,8 +669,8 @@ spec:
                     type: boolean
                   exeJupyter:
                     description: |-
-                      Do not monitor processes if EXE name equals 'jupyter'
-                      Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+                      Do not monitor processes if Python script equals 'jupyter'
+                      Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
                     type: boolean
                   exeLocket:
                     description: |-
@@ -694,8 +704,8 @@ spec:
                     type: boolean
                   exeOpenstack:
                     description: |-
-                      Do not monitor processes if EXE name equals 'openstack'
-                      Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+                      Do not monitor processes if Python script equals 'openstack'
+                      Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
                     type: boolean
                   exeOptcnibinhostlocal:
                     description: |-
@@ -714,8 +724,8 @@ spec:
                     type: boolean
                   exePip:
                     description: |-
-                      Do not monitor processes if EXE name equals 'pip'
-                      Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+                      Do not monitor processes if Python script equals 'pip'
+                      Rule id: 73 - Do not monitor processes if Python script equals 'pip'
                     type: boolean
                   exeRep:
                     description: |-
@@ -794,8 +804,8 @@ spec:
                     type: boolean
                   exeWheel:
                     description: |-
-                      Do not monitor processes if EXE name equals 'wheel'
-                      Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+                      Do not monitor processes if Python script equals 'wheel'
+                      Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
                     type: boolean
                   exeYq:
                     description: |-
@@ -804,8 +814,8 @@ spec:
                     type: boolean
                   exeYum:
                     description: |-
-                      Do not monitor processes if EXE name equals 'yum'
-                      Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+                      Do not monitor processes if Python script equals 'yum'
+                      Rule id: 76 - Do not monitor processes if Python script equals 'yum'
                     type: boolean
                   goStatic:
                     description: |-
@@ -826,6 +836,11 @@ spec:
                     description: |-
                       Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
                       Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
+                    type: boolean
+                  jmcActivegatecommandlinetool:
+                    description: |-
+                      Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+                      Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
                     type: boolean
                   k8sCassandraoperator:
                     description: |-
@@ -896,6 +911,11 @@ spec:
                     description: |-
                       Do not monitor processes if PHP script exists
                       (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
+                    type: boolean
+                  pySupervisord:
+                    description: |-
+                      Do not monitor processes if Python script contains 'supervisord'
+                      Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
                     type: boolean
                 type: object
               managementPolicies:
@@ -1046,8 +1066,8 @@ spec:
                     type: boolean
                   exeAnsible:
                     description: |-
-                      Do not monitor processes if EXE name equals 'ansible'
-                      Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+                      Do not monitor processes if Python script equals 'ansible'
+                      Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
                     type: boolean
                   exeAuctioneer:
                     description: |-
@@ -1061,13 +1081,13 @@ spec:
                     type: boolean
                   exeAws:
                     description: |-
-                      Do not monitor processes if EXE name equals 'aws'
-                      Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+                      Do not monitor processes if Python script equals 'aws'
+                      Rule id: 81 - Do not monitor processes if Python script equals 'aws'
                     type: boolean
                   exeAz:
                     description: |-
-                      Do not monitor processes if EXE name equals 'az'
-                      Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+                      Do not monitor processes if Python script equals 'az'
+                      Rule id: 82 - Do not monitor processes if Python script equals 'az'
                     type: boolean
                   exeBbs:
                     description: |-
@@ -1096,8 +1116,8 @@ spec:
                     type: boolean
                   exeConda:
                     description: |-
-                      Do not monitor processes if EXE name equals 'conda'
-                      Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+                      Do not monitor processes if Python script equals 'conda'
+                      Rule id: 78 - Do not monitor processes if Python script equals 'conda'
                     type: boolean
                   exeDoppler:
                     description: |-
@@ -1126,8 +1146,8 @@ spec:
                     type: boolean
                   exeGcloud:
                     description: |-
-                      Do not monitor processes if EXE name equals 'gcloud'
-                      Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+                      Do not monitor processes if Python script equals 'gcloud'
+                      Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
                     type: boolean
                   exeGorouter:
                     description: |-
@@ -1141,8 +1161,8 @@ spec:
                     type: boolean
                   exeHatch:
                     description: |-
-                      Do not monitor processes if EXE name equals 'hatch'
-                      Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+                      Do not monitor processes if Python script equals 'hatch'
+                      Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
                     type: boolean
                   exeHeartbeat:
                     description: |-
@@ -1156,8 +1176,8 @@ spec:
                     type: boolean
                   exeJupyter:
                     description: |-
-                      Do not monitor processes if EXE name equals 'jupyter'
-                      Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+                      Do not monitor processes if Python script equals 'jupyter'
+                      Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
                     type: boolean
                   exeLocket:
                     description: |-
@@ -1191,8 +1211,8 @@ spec:
                     type: boolean
                   exeOpenstack:
                     description: |-
-                      Do not monitor processes if EXE name equals 'openstack'
-                      Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+                      Do not monitor processes if Python script equals 'openstack'
+                      Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
                     type: boolean
                   exeOptcnibinhostlocal:
                     description: |-
@@ -1211,8 +1231,8 @@ spec:
                     type: boolean
                   exePip:
                     description: |-
-                      Do not monitor processes if EXE name equals 'pip'
-                      Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+                      Do not monitor processes if Python script equals 'pip'
+                      Rule id: 73 - Do not monitor processes if Python script equals 'pip'
                     type: boolean
                   exeRep:
                     description: |-
@@ -1291,8 +1311,8 @@ spec:
                     type: boolean
                   exeWheel:
                     description: |-
-                      Do not monitor processes if EXE name equals 'wheel'
-                      Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+                      Do not monitor processes if Python script equals 'wheel'
+                      Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
                     type: boolean
                   exeYq:
                     description: |-
@@ -1301,8 +1321,8 @@ spec:
                     type: boolean
                   exeYum:
                     description: |-
-                      Do not monitor processes if EXE name equals 'yum'
-                      Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+                      Do not monitor processes if Python script equals 'yum'
+                      Rule id: 76 - Do not monitor processes if Python script equals 'yum'
                     type: boolean
                   goStatic:
                     description: |-
@@ -1326,6 +1346,11 @@ spec:
                     description: |-
                       Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
                       Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
+                    type: boolean
+                  jmcActivegatecommandlinetool:
+                    description: |-
+                      Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+                      Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
                     type: boolean
                   k8sCassandraoperator:
                     description: |-
@@ -1396,6 +1421,11 @@ spec:
                     description: |-
                       Do not monitor processes if PHP script exists
                       (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
+                    type: boolean
+                  pySupervisord:
+                    description: |-
+                      Do not monitor processes if Python script contains 'supervisord'
+                      Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
                     type: boolean
                 type: object
               conditions:

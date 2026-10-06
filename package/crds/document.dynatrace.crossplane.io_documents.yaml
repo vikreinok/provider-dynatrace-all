@@ -79,6 +79,19 @@ spec:
                     description: If provided, this will be the id of the document.
                       If not provided, a system-generated id is used.
                     type: string
+                  description:
+                    description: A short description of the document
+                    type: string
+                  isReshareable:
+                    description: Specifies whether recipients of a direct share can
+                      share the document further
+                    type: boolean
+                  labels:
+                    description: Labels attached to the document
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   name:
                     description: The name/name of the document
                     type: string
@@ -111,6 +124,19 @@ spec:
                     description: If provided, this will be the id of the document.
                       If not provided, a system-generated id is used.
                     type: string
+                  description:
+                    description: A short description of the document
+                    type: string
+                  isReshareable:
+                    description: Specifies whether recipients of a direct share can
+                      share the document further
+                    type: boolean
+                  labels:
+                    description: Labels attached to the document
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   name:
                     description: The name/name of the document
                     type: string
@@ -234,8 +260,21 @@ spec:
                     description: If provided, this will be the id of the document.
                       If not provided, a system-generated id is used.
                     type: string
+                  description:
+                    description: A short description of the document
+                    type: string
                   id:
                     type: string
+                  isReshareable:
+                    description: Specifies whether recipients of a direct share can
+                      share the document further
+                    type: boolean
+                  labels:
+                    description: Labels attached to the document
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   name:
                     description: The name/name of the document
                     type: string

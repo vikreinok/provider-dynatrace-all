@@ -80,19 +80,28 @@ spec:
                     type: string
                   issuetheme:
                     description: |-
-                      (String) Possible Values: ERROR, INFO, RESOLVED
-                      Possible Values: `ERROR`, `INFO`, `RESOLVED`
+                      (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+                      Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
                     type: string
                   issuetrackersystem:
                     description: |-
-                      (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-                      Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
+                      tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+                      Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
                     type: string
-                  password:
+                  passwordSecretRef:
                     description: |-
-                      (String) Password
+                      (String, Sensitive) Password
                       Password
-                    type: string
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   tokenSecretRef:
                     description: |-
                       (String, Sensitive) Token
@@ -153,19 +162,28 @@ spec:
                     type: string
                   issuetheme:
                     description: |-
-                      (String) Possible Values: ERROR, INFO, RESOLVED
-                      Possible Values: `ERROR`, `INFO`, `RESOLVED`
+                      (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+                      Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
                     type: string
                   issuetrackersystem:
                     description: |-
-                      (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-                      Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
+                      tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+                      Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
                     type: string
-                  password:
+                  passwordSecretRef:
                     description: |-
-                      (String) Password
+                      (String, Sensitive) Password
                       Password
-                    type: string
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   tokenSecretRef:
                     description: |-
                       (String, Sensitive) Token
@@ -308,18 +326,13 @@ spec:
                     type: string
                   issuetheme:
                     description: |-
-                      (String) Possible Values: ERROR, INFO, RESOLVED
-                      Possible Values: `ERROR`, `INFO`, `RESOLVED`
+                      (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+                      Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
                     type: string
                   issuetrackersystem:
                     description: |-
-                      (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-                      Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
-                    type: string
-                  password:
-                    description: |-
-                      (String) Password
-                      Password
+                      tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+                      Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
                     type: string
                   url:
                     description: |-

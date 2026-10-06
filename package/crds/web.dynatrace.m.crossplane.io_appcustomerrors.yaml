@@ -95,8 +95,8 @@ spec:
                                 type: array
                               keyMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               keyPattern:
                                 description: |-
@@ -105,8 +105,8 @@ spec:
                                 type: string
                               valueMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               valuePattern:
                                 description: |-
@@ -124,8 +124,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               initProvider:
@@ -177,8 +177,8 @@ spec:
                                 type: array
                               keyMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               keyPattern:
                                 description: |-
@@ -187,8 +187,8 @@ spec:
                                 type: string
                               valueMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               valuePattern:
                                 description: |-
@@ -206,8 +206,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               managementPolicies:
@@ -319,8 +319,8 @@ spec:
                                 type: array
                               keyMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               keyPattern:
                                 description: |-
@@ -329,8 +329,8 @@ spec:
                                 type: string
                               valueMatcher:
                                 description: |-
-                                  (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                  Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                  (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                  Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                 type: string
                               valuePattern:
                                 description: |-
@@ -351,8 +351,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               conditions:

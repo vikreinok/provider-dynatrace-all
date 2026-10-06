@@ -15,35 +15,41 @@ import (
 
 type ConditionsConditionInitParameters struct {
 
-	// (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-	// Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+	// (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+	// The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
 	Attribute *string `json:"attribute,omitempty" tf:"attribute,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-	// Condition to check the attribute against
+	// (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+	// The predicate that tests the value of the attribute.
+	//
+	// The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
 	Predicate []PredicateInitParameters `json:"predicate,omitempty" tf:"predicate,omitempty"`
 }
 
 type ConditionsConditionObservation struct {
 
-	// (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-	// Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+	// (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+	// The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
 	Attribute *string `json:"attribute,omitempty" tf:"attribute,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-	// Condition to check the attribute against
+	// (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+	// The predicate that tests the value of the attribute.
+	//
+	// The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
 	Predicate []PredicateObservation `json:"predicate,omitempty" tf:"predicate,omitempty"`
 }
 
 type ConditionsConditionParameters struct {
 
-	// (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-	// Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+	// (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+	// The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
 	// +kubebuilder:validation:Optional
 	Attribute *string `json:"attribute" tf:"attribute,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-	// Condition to check the attribute against
+	// (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+	// The predicate that tests the value of the attribute.
+	//
+	// The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
 	// +kubebuilder:validation:Optional
 	Predicate []PredicateParameters `json:"predicate" tf:"predicate,omitempty"`
 }
@@ -69,12 +75,12 @@ type ConditionsParameters struct {
 
 type DetectionRulesInitParameters struct {
 
-	// (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-	// Conditions
+	// (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+	// A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
 	Conditions []ConditionsInitParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (String) Rule description
-	// Rule description
+	// (String) A short description of this failure detection rule.
+	// A short description of this failure detection rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
@@ -85,23 +91,23 @@ type DetectionRulesInitParameters struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Rule name
-	// Rule name
+	// (String) The display name of this failure detection rule.
+	// The display name of this failure detection rule.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Failure detection parameters
-	// Failure detection parameters
+	// (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+	// The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
 	ParameterID *string `json:"parameterId,omitempty" tf:"parameter_id,omitempty"`
 }
 
 type DetectionRulesObservation struct {
 
-	// (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-	// Conditions
+	// (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+	// A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
 	Conditions []ConditionsObservation `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (String) Rule description
-	// Rule description
+	// (String) A short description of this failure detection rule.
+	// A short description of this failure detection rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
@@ -115,24 +121,24 @@ type DetectionRulesObservation struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Rule name
-	// Rule name
+	// (String) The display name of this failure detection rule.
+	// The display name of this failure detection rule.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Failure detection parameters
-	// Failure detection parameters
+	// (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+	// The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
 	ParameterID *string `json:"parameterId,omitempty" tf:"parameter_id,omitempty"`
 }
 
 type DetectionRulesParameters struct {
 
-	// (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-	// Conditions
+	// (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+	// A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
 	// +kubebuilder:validation:Optional
 	Conditions []ConditionsParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (String) Rule description
-	// Rule description
+	// (String) A short description of this failure detection rule.
+	// A short description of this failure detection rule.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -146,127 +152,139 @@ type DetectionRulesParameters struct {
 	// +kubebuilder:validation:Optional
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (String) Rule name
-	// Rule name
+	// (String) The display name of this failure detection rule.
+	// The display name of this failure detection rule.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Failure detection parameters
-	// Failure detection parameters
+	// (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+	// The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
 	// +kubebuilder:validation:Optional
 	ParameterID *string `json:"parameterId,omitempty" tf:"parameter_id,omitempty"`
 }
 
 type PredicateInitParameters struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Default: false.
+	// If `true`, the string comparison is case-sensitive. Default: `false`.
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (Set of String) Management zones
-	// Management zones
+	// (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+	// A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
 	// +listType=set
 	ManagementZones []*string `json:"managementZones,omitempty" tf:"management_zones,omitempty"`
 
-	// (String) Predicate type
-	// Predicate type
+	// (String) The type of predicate to apply. Available types depend on the condition attribute:
+	// The type of predicate to apply. Available types depend on the condition attribute:
+	// * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+	// * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+	// * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+	// * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
 	PredicateType *string `json:"predicateType,omitempty" tf:"predicate_type,omitempty"`
 
-	// (Set of String) Service types
-	// Service types
+	// (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+	// A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
 	// +listType=set
 	ServiceType []*string `json:"serviceType,omitempty" tf:"service_type,omitempty"`
 
-	// (Set of String) Tag keys
-	// Tag keys
+	// (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+	// A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
 	// +listType=set
 	TagKeys []*string `json:"tagKeys,omitempty" tf:"tag_keys,omitempty"`
 
-	// (Set of String) Tags (exact match)
-	// Tags (exact match)
+	// (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+	// A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (Set of String) Names
-	// Names
+	// (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+	// A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
 	// +listType=set
 	TextValues []*string `json:"textValues,omitempty" tf:"text_values,omitempty"`
 }
 
 type PredicateObservation struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Default: false.
+	// If `true`, the string comparison is case-sensitive. Default: `false`.
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (Set of String) Management zones
-	// Management zones
+	// (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+	// A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
 	// +listType=set
 	ManagementZones []*string `json:"managementZones,omitempty" tf:"management_zones,omitempty"`
 
-	// (String) Predicate type
-	// Predicate type
+	// (String) The type of predicate to apply. Available types depend on the condition attribute:
+	// The type of predicate to apply. Available types depend on the condition attribute:
+	// * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+	// * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+	// * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+	// * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
 	PredicateType *string `json:"predicateType,omitempty" tf:"predicate_type,omitempty"`
 
-	// (Set of String) Service types
-	// Service types
+	// (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+	// A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
 	// +listType=set
 	ServiceType []*string `json:"serviceType,omitempty" tf:"service_type,omitempty"`
 
-	// (Set of String) Tag keys
-	// Tag keys
+	// (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+	// A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
 	// +listType=set
 	TagKeys []*string `json:"tagKeys,omitempty" tf:"tag_keys,omitempty"`
 
-	// (Set of String) Tags (exact match)
-	// Tags (exact match)
+	// (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+	// A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (Set of String) Names
-	// Names
+	// (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+	// A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
 	// +listType=set
 	TextValues []*string `json:"textValues,omitempty" tf:"text_values,omitempty"`
 }
 
 type PredicateParameters struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Default: false.
+	// If `true`, the string comparison is case-sensitive. Default: `false`.
 	// +kubebuilder:validation:Optional
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (Set of String) Management zones
-	// Management zones
+	// (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+	// A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ManagementZones []*string `json:"managementZones,omitempty" tf:"management_zones,omitempty"`
 
-	// (String) Predicate type
-	// Predicate type
+	// (String) The type of predicate to apply. Available types depend on the condition attribute:
+	// The type of predicate to apply. Available types depend on the condition attribute:
+	// * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+	// * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+	// * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+	// * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
 	// +kubebuilder:validation:Optional
 	PredicateType *string `json:"predicateType" tf:"predicate_type,omitempty"`
 
-	// (Set of String) Service types
-	// Service types
+	// (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+	// A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ServiceType []*string `json:"serviceType,omitempty" tf:"service_type,omitempty"`
 
-	// (Set of String) Tag keys
-	// Tag keys
+	// (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+	// A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	TagKeys []*string `json:"tagKeys,omitempty" tf:"tag_keys,omitempty"`
 
-	// (Set of String) Tags (exact match)
-	// Tags (exact match)
+	// (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+	// A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (Set of String) Names
-	// Names
+	// (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+	// A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	TextValues []*string `json:"textValues,omitempty" tf:"text_values,omitempty"`

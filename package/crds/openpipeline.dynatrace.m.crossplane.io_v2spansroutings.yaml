@@ -77,8 +77,8 @@ spec:
                                 type: string
                               description:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               enabled:
                                 description: |-
@@ -218,8 +218,8 @@ spec:
                                 type: string
                               description:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               enabled:
                                 description: |-
@@ -412,8 +412,8 @@ spec:
                                 type: string
                               description:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               enabled:
                                 description: |-

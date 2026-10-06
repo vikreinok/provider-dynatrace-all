@@ -42,7 +42,7 @@ type DoNotTrackInitParameters struct {
 	ComplyWithDoNotTrack *bool `json:"complyWithDoNotTrack,omitempty" tf:"comply_with_do_not_track,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-	// Possible Values: `Anonymous`, `Disable_rum`
+	// Possible values: `anonymous`, `disable-rum`
 	DoNotTrack *string `json:"doNotTrack,omitempty" tf:"do_not_track,omitempty"`
 }
 
@@ -53,7 +53,7 @@ type DoNotTrackObservation struct {
 	ComplyWithDoNotTrack *bool `json:"complyWithDoNotTrack,omitempty" tf:"comply_with_do_not_track,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-	// Possible Values: `Anonymous`, `Disable_rum`
+	// Possible values: `anonymous`, `disable-rum`
 	DoNotTrack *string `json:"doNotTrack,omitempty" tf:"do_not_track,omitempty"`
 }
 
@@ -65,7 +65,7 @@ type DoNotTrackParameters struct {
 	ComplyWithDoNotTrack *bool `json:"complyWithDoNotTrack" tf:"comply_with_do_not_track,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) Most modern web browsers have a privacy feature called "Do Not Track" that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting. (see below for nested schema)
-	// Possible Values: `Anonymous`, `Disable_rum`
+	// Possible values: `anonymous`, `disable-rum`
 	// +kubebuilder:validation:Optional
 	DoNotTrack *string `json:"doNotTrack,omitempty" tf:"do_not_track,omitempty"`
 }
@@ -82,8 +82,8 @@ type MaskingInitParameters struct {
 	// Once enabled, IP address masking sets the last octet of monitored IPv4 addresses and the last 80 bits of IPv6 addresses to zeroes. GPS coordinates are rounded up to 1 decimal place (~10 km). This masking occurs in memory. Full IP addresses are never written to disk. Location lookups are made using anonymized IP addresses and GPS coordinates.
 	IPAddressMaskingEnabled *bool `json:"ipAddressMaskingEnabled,omitempty" tf:"ip_address_masking_enabled,omitempty"`
 
-	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
 	PersonalDataURIMaskingEnabled *bool `json:"personalDataUriMaskingEnabled,omitempty" tf:"personal_data_uri_masking_enabled,omitempty"`
 
 	// (Boolean) When Dynatrace detects a user action that triggers a page load or an AJAX/XHR action. To learn more about masking user actions, visit Mask user actions.. When Dynatrace detects a user action that triggers a page load or an AJAX/XHR action, it constructs a name for the user action based on:
@@ -118,8 +118,8 @@ type MaskingObservation struct {
 	// Once enabled, IP address masking sets the last octet of monitored IPv4 addresses and the last 80 bits of IPv6 addresses to zeroes. GPS coordinates are rounded up to 1 decimal place (~10 km). This masking occurs in memory. Full IP addresses are never written to disk. Location lookups are made using anonymized IP addresses and GPS coordinates.
 	IPAddressMaskingEnabled *bool `json:"ipAddressMaskingEnabled,omitempty" tf:"ip_address_masking_enabled,omitempty"`
 
-	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
 	PersonalDataURIMaskingEnabled *bool `json:"personalDataUriMaskingEnabled,omitempty" tf:"personal_data_uri_masking_enabled,omitempty"`
 
 	// (Boolean) When Dynatrace detects a user action that triggers a page load or an AJAX/XHR action. To learn more about masking user actions, visit Mask user actions.. When Dynatrace detects a user action that triggers a page load or an AJAX/XHR action, it constructs a name for the user action based on:
@@ -156,8 +156,8 @@ type MaskingParameters struct {
 	// +kubebuilder:validation:Optional
 	IPAddressMaskingEnabled *bool `json:"ipAddressMaskingEnabled,omitempty" tf:"ip_address_masking_enabled,omitempty"`
 
-	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
-	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures full URIs on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs and request headers contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// side to enable detailed performance analysis of your applications. For complete details, visit Mask personal data in URIs.. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
+	// Dynatrace captures the URIs and request headers sent from desktop and mobile browsers. Dynatrace also captures request data on the server-side to enable detailed performance analysis of your applications. For complete details, visit [Mask personal data in URIs](https://dt-url.net/mask-personal-data-in-URIs).. URIs, query strings, headers, exception messages and data captured for request attributes can contain personal data. When this setting is enabled, Dynatrace automatically detects UUIDs, credit card numbers, email addresses, IP addresses, and other IDs and replaces those values with placeholders. The personal data is then masked in PurePath analysis, error analysis, user action naming for RUM, and elsewhere in Dynatrace.
 	// +kubebuilder:validation:Optional
 	PersonalDataURIMaskingEnabled *bool `json:"personalDataUriMaskingEnabled" tf:"personal_data_uri_masking_enabled,omitempty"`
 
@@ -196,8 +196,8 @@ type PrivacyInitParameters struct {
 	// Most modern web browsers have a privacy feature called ["Do Not Track"](https://dt-url.net/sb3n0pnl) that individual users may have enabled on their devices. Customize how Dynatrace should behave when it encounters this setting.
 	DoNotTrack []DoNotTrackInitParameters `json:"doNotTrack,omitempty" tf:"do_not_track,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Masking []MaskingInitParameters `json:"masking,omitempty" tf:"masking,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) User tracking (see below for nested schema)
@@ -222,8 +222,8 @@ type PrivacyObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Masking []MaskingObservation `json:"masking,omitempty" tf:"masking,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) User tracking (see below for nested schema)
@@ -248,8 +248,8 @@ type PrivacyParameters struct {
 	// +kubebuilder:validation:Optional
 	DoNotTrack []DoNotTrackParameters `json:"doNotTrack,omitempty" tf:"do_not_track,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Masking []MaskingParameters `json:"masking,omitempty" tf:"masking,omitempty"`
 

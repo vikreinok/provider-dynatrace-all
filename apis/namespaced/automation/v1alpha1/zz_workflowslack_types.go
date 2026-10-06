@@ -15,47 +15,56 @@ import (
 
 type WorkflowSlackInitParameters struct {
 
-	// (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
+	// (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+	// Accept external approvals can enable Slack users to directly respond to approval request.
+	ExternalApproval *bool `json:"externalApproval,omitempty" tf:"external_approval,omitempty"`
 
-	// (String) The name of the Slack connection
-	// The name of the Slack connection
+	// (String) Provide a unique and clearly identifiable connection name to your Slack App.
+	// Provide a unique and clearly identifiable connection name to your Slack App.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String, Sensitive) The bot token obtained from the Slack App Management UI
-	// The bot token obtained from the Slack App Management UI
+	// (String, Sensitive) The signing secret obtained from the Slack App Management UI.
+	// The signing secret obtained from the Slack App Management UI.
+	SigningSecretSecretRef *v2.LocalSecretKeySelector `json:"signingSecretSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) The bot token obtained from the Slack App Management UI.
+	// The bot token obtained from the Slack App Management UI.
 	TokenSecretRef v2.LocalSecretKeySelector `json:"tokenSecretRef" tf:"-"`
 }
 
 type WorkflowSlackObservation struct {
 
+	// (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+	// Accept external approvals can enable Slack users to directly respond to approval request.
+	ExternalApproval *bool `json:"externalApproval,omitempty" tf:"external_approval,omitempty"`
+
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
-
-	// (String) The name of the Slack connection
-	// The name of the Slack connection
+	// (String) Provide a unique and clearly identifiable connection name to your Slack App.
+	// Provide a unique and clearly identifiable connection name to your Slack App.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type WorkflowSlackParameters struct {
 
-	// (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+	// (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+	// Accept external approvals can enable Slack users to directly respond to approval request.
 	// +kubebuilder:validation:Optional
-	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
+	ExternalApproval *bool `json:"externalApproval,omitempty" tf:"external_approval,omitempty"`
 
-	// (String) The name of the Slack connection
-	// The name of the Slack connection
+	// (String) Provide a unique and clearly identifiable connection name to your Slack App.
+	// Provide a unique and clearly identifiable connection name to your Slack App.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String, Sensitive) The bot token obtained from the Slack App Management UI
-	// The bot token obtained from the Slack App Management UI
+	// (String, Sensitive) The signing secret obtained from the Slack App Management UI.
+	// The signing secret obtained from the Slack App Management UI.
+	// +kubebuilder:validation:Optional
+	SigningSecretSecretRef *v2.LocalSecretKeySelector `json:"signingSecretSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) The bot token obtained from the Slack App Management UI.
+	// The bot token obtained from the Slack App Management UI.
 	// +kubebuilder:validation:Optional
 	TokenSecretRef v2.LocalSecretKeySelector `json:"tokenSecretRef" tf:"-"`
 }

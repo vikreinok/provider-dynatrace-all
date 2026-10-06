@@ -608,6 +608,56 @@ func (mg *UserSessions) SetWriteConnectionSecretToReference(r *xpv2.SecretRefere
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2BizeventsDataforwarding.
+func (mg *V2BizeventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2BizeventsIngestsources.
 func (mg *V2BizeventsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -805,6 +855,56 @@ func (mg *V2BizeventsRouting) SetProviderConfigReference(r *xpv2.Reference) {
 
 // SetWriteConnectionSecretToReference of this V2BizeventsRouting.
 func (mg *V2BizeventsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2DavisEventsDataforwarding.
+func (mg *V2DavisEventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -1008,6 +1108,56 @@ func (mg *V2DavisEventsRouting) SetWriteConnectionSecretToReference(r *xpv2.Secr
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2DavisProblemsDataforwarding.
+func (mg *V2DavisProblemsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2DavisProblemsIngestsources.
 func (mg *V2DavisProblemsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -1205,6 +1355,56 @@ func (mg *V2DavisProblemsRouting) SetProviderConfigReference(r *xpv2.Reference) 
 
 // SetWriteConnectionSecretToReference of this V2DavisProblemsRouting.
 func (mg *V2DavisProblemsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2EventsDataforwarding.
+func (mg *V2EventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -1408,6 +1608,56 @@ func (mg *V2EventsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretRef
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2EventsSdlcDataforwarding.
+func (mg *V2EventsSdlcDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2EventsSdlcIngestsources.
 func (mg *V2EventsSdlcIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -1605,6 +1855,56 @@ func (mg *V2EventsSdlcRouting) SetProviderConfigReference(r *xpv2.Reference) {
 
 // SetWriteConnectionSecretToReference of this V2EventsSdlcRouting.
 func (mg *V2EventsSdlcRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2EventsSecurityDataforwarding.
+func (mg *V2EventsSecurityDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -1808,6 +2108,56 @@ func (mg *V2EventsSecurityRouting) SetWriteConnectionSecretToReference(r *xpv2.S
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2LogsDataforwarding.
+func (mg *V2LogsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2LogsIngestsources.
 func (mg *V2LogsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -2005,6 +2355,56 @@ func (mg *V2LogsRouting) SetProviderConfigReference(r *xpv2.Reference) {
 
 // SetWriteConnectionSecretToReference of this V2LogsRouting.
 func (mg *V2LogsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2MetricsDataforwarding.
+func (mg *V2MetricsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -2208,6 +2608,56 @@ func (mg *V2MetricsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretRe
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2SecurityEventsDataforwarding.
+func (mg *V2SecurityEventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2SecurityEventsIngestsources.
 func (mg *V2SecurityEventsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -2405,6 +2855,56 @@ func (mg *V2SecurityEventsRouting) SetProviderConfigReference(r *xpv2.Reference)
 
 // SetWriteConnectionSecretToReference of this V2SecurityEventsRouting.
 func (mg *V2SecurityEventsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2SpansDataforwarding.
+func (mg *V2SpansDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -2608,6 +3108,56 @@ func (mg *V2SpansRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretRefe
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2SystemEventsDataforwarding.
+func (mg *V2SystemEventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2SystemEventsIngestsources.
 func (mg *V2SystemEventsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -2808,6 +3358,56 @@ func (mg *V2SystemEventsRouting) SetWriteConnectionSecretToReference(r *xpv2.Sec
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2UserEventsDataforwarding.
+func (mg *V2UserEventsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this V2UserEventsIngestsources.
 func (mg *V2UserEventsIngestsources) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -3005,6 +3605,56 @@ func (mg *V2UserEventsRouting) SetProviderConfigReference(r *xpv2.Reference) {
 
 // SetWriteConnectionSecretToReference of this V2UserEventsRouting.
 func (mg *V2UserEventsRouting) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this V2UsersessionsDataforwarding.
+func (mg *V2UsersessionsDataforwarding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 

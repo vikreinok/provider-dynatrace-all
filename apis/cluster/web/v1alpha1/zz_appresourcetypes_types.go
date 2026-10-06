@@ -18,7 +18,7 @@ type AppResourceTypesInitParameters struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
+	// The primary type of the resource. Possible values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
 	PrimaryResourceType *string `json:"primaryResourceType,omitempty" tf:"primary_resource_type,omitempty"`
 
 	// The regular expression to detect the resource.
@@ -34,7 +34,7 @@ type AppResourceTypesObservation struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
+	// The primary type of the resource. Possible values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
 	PrimaryResourceType *string `json:"primaryResourceType,omitempty" tf:"primary_resource_type,omitempty"`
 
 	// The regular expression to detect the resource.
@@ -50,7 +50,7 @@ type AppResourceTypesParameters struct {
 	// +kubebuilder:validation:Optional
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// Possible Values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
+	// The primary type of the resource. Possible values: `CSS`, `IMAGE`, `OTHER`, `SCRIPT`
 	// +kubebuilder:validation:Optional
 	PrimaryResourceType *string `json:"primaryResourceType,omitempty" tf:"primary_resource_type,omitempty"`
 

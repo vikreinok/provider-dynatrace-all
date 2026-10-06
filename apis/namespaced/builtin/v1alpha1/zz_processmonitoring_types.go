@@ -59,8 +59,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 61 - Do not monitor processes if EXE name contains 'Agent.Worker'
 	ExeAgentworker *bool `json:"exeAgentworker,omitempty" tf:"exe_agentworker,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'ansible'
-	// Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+	// Do not monitor processes if Python script equals 'ansible'
+	// Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
 	ExeAnsible *bool `json:"exeAnsible,omitempty" tf:"exe_ansible,omitempty"`
 
 	// Do monitor processes if EXE name equals 'auctioneer'
@@ -71,12 +71,12 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 52 - Do not monitor processes if EXE name equals 'auditbeat'
 	ExeAuditbeat *bool `json:"exeAuditbeat,omitempty" tf:"exe_auditbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'aws'
-	// Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+	// Do not monitor processes if Python script equals 'aws'
+	// Rule id: 81 - Do not monitor processes if Python script equals 'aws'
 	ExeAws *bool `json:"exeAws,omitempty" tf:"exe_aws,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'az'
-	// Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+	// Do not monitor processes if Python script equals 'az'
+	// Rule id: 82 - Do not monitor processes if Python script equals 'az'
 	ExeAz *bool `json:"exeAz,omitempty" tf:"exe_az,omitempty"`
 
 	// Do monitor processes if EXE name equals 'bbs'
@@ -99,8 +99,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 10 - Do monitor processes if EXE name equals 'cc-uploader'
 	ExeCcuploader *bool `json:"exeCcuploader,omitempty" tf:"exe_ccuploader,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'conda'
-	// Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+	// Do not monitor processes if Python script equals 'conda'
+	// Rule id: 78 - Do not monitor processes if Python script equals 'conda'
 	ExeConda *bool `json:"exeConda,omitempty" tf:"exe_conda,omitempty"`
 
 	// Do monitor processes if EXE name equals 'doppler'
@@ -123,8 +123,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 54 - Do not monitor processes if EXE name equals 'functionbeat'
 	ExeFunctionbeat *bool `json:"exeFunctionbeat,omitempty" tf:"exe_functionbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'gcloud'
-	// Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+	// Do not monitor processes if Python script equals 'gcloud'
+	// Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
 	ExeGcloud *bool `json:"exeGcloud,omitempty" tf:"exe_gcloud,omitempty"`
 
 	// Do monitor processes if EXE name equals 'gorouter'
@@ -135,8 +135,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 55 - Do not monitor processes if EXE name equals 'grootfs'
 	ExeGrootfs *bool `json:"exeGrootfs,omitempty" tf:"exe_grootfs,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'hatch'
-	// Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+	// Do not monitor processes if Python script equals 'hatch'
+	// Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
 	ExeHatch *bool `json:"exeHatch,omitempty" tf:"exe_hatch,omitempty"`
 
 	// Do not monitor processes if EXE name equals 'heartbeat'
@@ -147,8 +147,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 6 - Do monitor processes if EXE name equals 'influxd'
 	ExeInfluxd *bool `json:"exeInfluxd,omitempty" tf:"exe_influxd,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'jupyter'
-	// Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+	// Do not monitor processes if Python script equals 'jupyter'
+	// Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
 	ExeJupyter *bool `json:"exeJupyter,omitempty" tf:"exe_jupyter,omitempty"`
 
 	// Do monitor processes if EXE name equals 'locket'
@@ -175,8 +175,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 71 - Do not monitor processes if EXE name equals 'openhandlecollector.exe'
 	ExeOpenhandlecollector *bool `json:"exeOpenhandlecollector,omitempty" tf:"exe_openhandlecollector,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'openstack'
-	// Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+	// Do not monitor processes if Python script equals 'openstack'
+	// Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
 	ExeOpenstack *bool `json:"exeOpenstack,omitempty" tf:"exe_openstack,omitempty"`
 
 	// Do not monitor processes if EXE path equals '/opt/cni/bin/host-local'
@@ -191,8 +191,8 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 2 - Do not monitor processes if EXE name equals 'php-cgi'
 	ExePhpcgi *bool `json:"exePhpcgi,omitempty" tf:"exe_phpcgi,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'pip'
-	// Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+	// Do not monitor processes if Python script equals 'pip'
+	// Rule id: 73 - Do not monitor processes if Python script equals 'pip'
 	ExePip *bool `json:"exePip,omitempty" tf:"exe_pip,omitempty"`
 
 	// Do monitor processes if EXE name equals 'rep'
@@ -255,16 +255,16 @@ type ProcessMonitoringInitParameters struct {
 	// Rule id: 4 - Do monitor processes if EXE name equals 'w3wp.exe'
 	ExeW3Wp *bool `json:"exeW3Wp,omitempty" tf:"exe_w3wp,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'wheel'
-	// Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+	// Do not monitor processes if Python script equals 'wheel'
+	// Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
 	ExeWheel *bool `json:"exeWheel,omitempty" tf:"exe_wheel,omitempty"`
 
 	// Do not monitor processes if EXE name equals 'yq'
 	// Rule id: 72 - Do not monitor processes if EXE name equals 'yq'
 	ExeYq *bool `json:"exeYq,omitempty" tf:"exe_yq,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'yum'
-	// Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+	// Do not monitor processes if Python script equals 'yum'
+	// Rule id: 76 - Do not monitor processes if Python script equals 'yum'
 	ExeYum *bool `json:"exeYum,omitempty" tf:"exe_yum,omitempty"`
 
 	// Do not monitor processes if Go Binary Linkage equals 'static'
@@ -282,6 +282,10 @@ type ProcessMonitoringInitParameters struct {
 	// Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
 	// Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
 	JarEclipseequinox *bool `json:"jarEclipseequinox,omitempty" tf:"jar_eclipseequinox,omitempty"`
+
+	// Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	// Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	JmcActivegatecommandlinetool *bool `json:"jmcActivegatecommandlinetool,omitempty" tf:"jmc_activegatecommandlinetool,omitempty"`
 
 	// Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
 	// Rule id: 69 - Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
@@ -338,6 +342,10 @@ type ProcessMonitoringInitParameters struct {
 	// Do not monitor processes if PHP script exists
 	// (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
 	PHPScript *bool `json:"phpScript,omitempty" tf:"php_script,omitempty"`
+
+	// Do not monitor processes if Python script contains 'supervisord'
+	// Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
+	PySupervisord *bool `json:"pySupervisord,omitempty" tf:"py_supervisord,omitempty"`
 }
 
 type ProcessMonitoringObservation struct {
@@ -386,8 +394,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 61 - Do not monitor processes if EXE name contains 'Agent.Worker'
 	ExeAgentworker *bool `json:"exeAgentworker,omitempty" tf:"exe_agentworker,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'ansible'
-	// Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+	// Do not monitor processes if Python script equals 'ansible'
+	// Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
 	ExeAnsible *bool `json:"exeAnsible,omitempty" tf:"exe_ansible,omitempty"`
 
 	// Do monitor processes if EXE name equals 'auctioneer'
@@ -398,12 +406,12 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 52 - Do not monitor processes if EXE name equals 'auditbeat'
 	ExeAuditbeat *bool `json:"exeAuditbeat,omitempty" tf:"exe_auditbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'aws'
-	// Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+	// Do not monitor processes if Python script equals 'aws'
+	// Rule id: 81 - Do not monitor processes if Python script equals 'aws'
 	ExeAws *bool `json:"exeAws,omitempty" tf:"exe_aws,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'az'
-	// Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+	// Do not monitor processes if Python script equals 'az'
+	// Rule id: 82 - Do not monitor processes if Python script equals 'az'
 	ExeAz *bool `json:"exeAz,omitempty" tf:"exe_az,omitempty"`
 
 	// Do monitor processes if EXE name equals 'bbs'
@@ -426,8 +434,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 10 - Do monitor processes if EXE name equals 'cc-uploader'
 	ExeCcuploader *bool `json:"exeCcuploader,omitempty" tf:"exe_ccuploader,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'conda'
-	// Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+	// Do not monitor processes if Python script equals 'conda'
+	// Rule id: 78 - Do not monitor processes if Python script equals 'conda'
 	ExeConda *bool `json:"exeConda,omitempty" tf:"exe_conda,omitempty"`
 
 	// Do monitor processes if EXE name equals 'doppler'
@@ -450,8 +458,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 54 - Do not monitor processes if EXE name equals 'functionbeat'
 	ExeFunctionbeat *bool `json:"exeFunctionbeat,omitempty" tf:"exe_functionbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'gcloud'
-	// Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+	// Do not monitor processes if Python script equals 'gcloud'
+	// Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
 	ExeGcloud *bool `json:"exeGcloud,omitempty" tf:"exe_gcloud,omitempty"`
 
 	// Do monitor processes if EXE name equals 'gorouter'
@@ -462,8 +470,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 55 - Do not monitor processes if EXE name equals 'grootfs'
 	ExeGrootfs *bool `json:"exeGrootfs,omitempty" tf:"exe_grootfs,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'hatch'
-	// Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+	// Do not monitor processes if Python script equals 'hatch'
+	// Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
 	ExeHatch *bool `json:"exeHatch,omitempty" tf:"exe_hatch,omitempty"`
 
 	// Do not monitor processes if EXE name equals 'heartbeat'
@@ -474,8 +482,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 6 - Do monitor processes if EXE name equals 'influxd'
 	ExeInfluxd *bool `json:"exeInfluxd,omitempty" tf:"exe_influxd,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'jupyter'
-	// Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+	// Do not monitor processes if Python script equals 'jupyter'
+	// Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
 	ExeJupyter *bool `json:"exeJupyter,omitempty" tf:"exe_jupyter,omitempty"`
 
 	// Do monitor processes if EXE name equals 'locket'
@@ -502,8 +510,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 71 - Do not monitor processes if EXE name equals 'openhandlecollector.exe'
 	ExeOpenhandlecollector *bool `json:"exeOpenhandlecollector,omitempty" tf:"exe_openhandlecollector,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'openstack'
-	// Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+	// Do not monitor processes if Python script equals 'openstack'
+	// Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
 	ExeOpenstack *bool `json:"exeOpenstack,omitempty" tf:"exe_openstack,omitempty"`
 
 	// Do not monitor processes if EXE path equals '/opt/cni/bin/host-local'
@@ -518,8 +526,8 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 2 - Do not monitor processes if EXE name equals 'php-cgi'
 	ExePhpcgi *bool `json:"exePhpcgi,omitempty" tf:"exe_phpcgi,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'pip'
-	// Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+	// Do not monitor processes if Python script equals 'pip'
+	// Rule id: 73 - Do not monitor processes if Python script equals 'pip'
 	ExePip *bool `json:"exePip,omitempty" tf:"exe_pip,omitempty"`
 
 	// Do monitor processes if EXE name equals 'rep'
@@ -582,16 +590,16 @@ type ProcessMonitoringObservation struct {
 	// Rule id: 4 - Do monitor processes if EXE name equals 'w3wp.exe'
 	ExeW3Wp *bool `json:"exeW3Wp,omitempty" tf:"exe_w3wp,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'wheel'
-	// Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+	// Do not monitor processes if Python script equals 'wheel'
+	// Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
 	ExeWheel *bool `json:"exeWheel,omitempty" tf:"exe_wheel,omitempty"`
 
 	// Do not monitor processes if EXE name equals 'yq'
 	// Rule id: 72 - Do not monitor processes if EXE name equals 'yq'
 	ExeYq *bool `json:"exeYq,omitempty" tf:"exe_yq,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'yum'
-	// Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+	// Do not monitor processes if Python script equals 'yum'
+	// Rule id: 76 - Do not monitor processes if Python script equals 'yum'
 	ExeYum *bool `json:"exeYum,omitempty" tf:"exe_yum,omitempty"`
 
 	// Do not monitor processes if Go Binary Linkage equals 'static'
@@ -612,6 +620,10 @@ type ProcessMonitoringObservation struct {
 	// Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
 	// Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
 	JarEclipseequinox *bool `json:"jarEclipseequinox,omitempty" tf:"jar_eclipseequinox,omitempty"`
+
+	// Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	// Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	JmcActivegatecommandlinetool *bool `json:"jmcActivegatecommandlinetool,omitempty" tf:"jmc_activegatecommandlinetool,omitempty"`
 
 	// Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
 	// Rule id: 69 - Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
@@ -668,6 +680,10 @@ type ProcessMonitoringObservation struct {
 	// Do not monitor processes if PHP script exists
 	// (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
 	PHPScript *bool `json:"phpScript,omitempty" tf:"php_script,omitempty"`
+
+	// Do not monitor processes if Python script contains 'supervisord'
+	// Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
+	PySupervisord *bool `json:"pySupervisord,omitempty" tf:"py_supervisord,omitempty"`
 }
 
 type ProcessMonitoringParameters struct {
@@ -727,8 +743,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeAgentworker *bool `json:"exeAgentworker,omitempty" tf:"exe_agentworker,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'ansible'
-	// Rule id: 79 - Do not monitor processes if EXE name equals 'ansible'
+	// Do not monitor processes if Python script equals 'ansible'
+	// Rule id: 79 - Do not monitor processes if Python script equals 'ansible'
 	// +kubebuilder:validation:Optional
 	ExeAnsible *bool `json:"exeAnsible,omitempty" tf:"exe_ansible,omitempty"`
 
@@ -742,13 +758,13 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeAuditbeat *bool `json:"exeAuditbeat,omitempty" tf:"exe_auditbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'aws'
-	// Rule id: 81 - Do not monitor processes if EXE name equals 'aws'
+	// Do not monitor processes if Python script equals 'aws'
+	// Rule id: 81 - Do not monitor processes if Python script equals 'aws'
 	// +kubebuilder:validation:Optional
 	ExeAws *bool `json:"exeAws,omitempty" tf:"exe_aws,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'az'
-	// Rule id: 82 - Do not monitor processes if EXE name equals 'az'
+	// Do not monitor processes if Python script equals 'az'
+	// Rule id: 82 - Do not monitor processes if Python script equals 'az'
 	// +kubebuilder:validation:Optional
 	ExeAz *bool `json:"exeAz,omitempty" tf:"exe_az,omitempty"`
 
@@ -777,8 +793,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeCcuploader *bool `json:"exeCcuploader,omitempty" tf:"exe_ccuploader,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'conda'
-	// Rule id: 78 - Do not monitor processes if EXE name equals 'conda'
+	// Do not monitor processes if Python script equals 'conda'
+	// Rule id: 78 - Do not monitor processes if Python script equals 'conda'
 	// +kubebuilder:validation:Optional
 	ExeConda *bool `json:"exeConda,omitempty" tf:"exe_conda,omitempty"`
 
@@ -807,8 +823,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeFunctionbeat *bool `json:"exeFunctionbeat,omitempty" tf:"exe_functionbeat,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'gcloud'
-	// Rule id: 83 - Do not monitor processes if EXE name equals 'gcloud'
+	// Do not monitor processes if Python script equals 'gcloud'
+	// Rule id: 83 - Do not monitor processes if Python script equals 'gcloud'
 	// +kubebuilder:validation:Optional
 	ExeGcloud *bool `json:"exeGcloud,omitempty" tf:"exe_gcloud,omitempty"`
 
@@ -822,8 +838,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeGrootfs *bool `json:"exeGrootfs,omitempty" tf:"exe_grootfs,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'hatch'
-	// Rule id: 74 - Do not monitor processes if EXE name equals 'hatch'
+	// Do not monitor processes if Python script equals 'hatch'
+	// Rule id: 74 - Do not monitor processes if Python script equals 'hatch'
 	// +kubebuilder:validation:Optional
 	ExeHatch *bool `json:"exeHatch,omitempty" tf:"exe_hatch,omitempty"`
 
@@ -837,8 +853,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeInfluxd *bool `json:"exeInfluxd,omitempty" tf:"exe_influxd,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'jupyter'
-	// Rule id: 77 - Do not monitor processes if EXE name equals 'jupyter'
+	// Do not monitor processes if Python script equals 'jupyter'
+	// Rule id: 77 - Do not monitor processes if Python script equals 'jupyter'
 	// +kubebuilder:validation:Optional
 	ExeJupyter *bool `json:"exeJupyter,omitempty" tf:"exe_jupyter,omitempty"`
 
@@ -872,8 +888,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeOpenhandlecollector *bool `json:"exeOpenhandlecollector,omitempty" tf:"exe_openhandlecollector,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'openstack'
-	// Rule id: 80 - Do not monitor processes if EXE name equals 'openstack'
+	// Do not monitor processes if Python script equals 'openstack'
+	// Rule id: 80 - Do not monitor processes if Python script equals 'openstack'
 	// +kubebuilder:validation:Optional
 	ExeOpenstack *bool `json:"exeOpenstack,omitempty" tf:"exe_openstack,omitempty"`
 
@@ -892,8 +908,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExePhpcgi *bool `json:"exePhpcgi,omitempty" tf:"exe_phpcgi,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'pip'
-	// Rule id: 73 - Do not monitor processes if EXE name equals 'pip'
+	// Do not monitor processes if Python script equals 'pip'
+	// Rule id: 73 - Do not monitor processes if Python script equals 'pip'
 	// +kubebuilder:validation:Optional
 	ExePip *bool `json:"exePip,omitempty" tf:"exe_pip,omitempty"`
 
@@ -972,8 +988,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeW3Wp *bool `json:"exeW3Wp,omitempty" tf:"exe_w3wp,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'wheel'
-	// Rule id: 75 - Do not monitor processes if EXE name equals 'wheel'
+	// Do not monitor processes if Python script equals 'wheel'
+	// Rule id: 75 - Do not monitor processes if Python script equals 'wheel'
 	// +kubebuilder:validation:Optional
 	ExeWheel *bool `json:"exeWheel,omitempty" tf:"exe_wheel,omitempty"`
 
@@ -982,8 +998,8 @@ type ProcessMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	ExeYq *bool `json:"exeYq,omitempty" tf:"exe_yq,omitempty"`
 
-	// Do not monitor processes if EXE name equals 'yum'
-	// Rule id: 76 - Do not monitor processes if EXE name equals 'yum'
+	// Do not monitor processes if Python script equals 'yum'
+	// Rule id: 76 - Do not monitor processes if Python script equals 'yum'
 	// +kubebuilder:validation:Optional
 	ExeYum *bool `json:"exeYum,omitempty" tf:"exe_yum,omitempty"`
 
@@ -1006,6 +1022,11 @@ type ProcessMonitoringParameters struct {
 	// Rule id: 57 - Do not monitor processes if Java JAR file begins with 'org.eclipse.equinox.launcher'
 	// +kubebuilder:validation:Optional
 	JarEclipseequinox *bool `json:"jarEclipseequinox,omitempty" tf:"jar_eclipseequinox,omitempty"`
+
+	// Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	// Rule id: 85 - Do not monitor process if Java Main class contains 'ActiveGateCommandLineTool'
+	// +kubebuilder:validation:Optional
+	JmcActivegatecommandlinetool *bool `json:"jmcActivegatecommandlinetool,omitempty" tf:"jmc_activegatecommandlinetool,omitempty"`
 
 	// Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
 	// Rule id: 69 - Do not monitor processes if Kubernetes container name equals 'cassandra-operator'
@@ -1076,6 +1097,11 @@ type ProcessMonitoringParameters struct {
 	// (v1.274) Rule id: 1 - Do not monitor processes if PHP script exists
 	// +kubebuilder:validation:Optional
 	PHPScript *bool `json:"phpScript,omitempty" tf:"php_script,omitempty"`
+
+	// Do not monitor processes if Python script contains 'supervisord'
+	// Rule id: 86 - Do not monitor processes if Python script contains 'supervisord'
+	// +kubebuilder:validation:Optional
+	PySupervisord *bool `json:"pySupervisord,omitempty" tf:"py_supervisord,omitempty"`
 }
 
 // ProcessMonitoringSpec defines the desired state of ProcessMonitoring

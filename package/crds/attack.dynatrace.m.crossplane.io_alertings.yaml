@@ -65,8 +65,8 @@ spec:
                     type: boolean
                   enabledAttackMitigations:
                     description: |-
-                      (Set of String) Attack State
-                      Attack State
+                      (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+                      Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
                     items:
                       type: string
                     type: array
@@ -97,8 +97,8 @@ spec:
                     type: boolean
                   enabledAttackMitigations:
                     description: |-
-                      (Set of String) Attack State
-                      Attack State
+                      (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+                      Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
                     items:
                       type: string
                     type: array
@@ -188,8 +188,8 @@ spec:
                     type: boolean
                   enabledAttackMitigations:
                     description: |-
-                      (Set of String) Attack State
-                      Attack State
+                      (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+                      Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
                     items:
                       type: string
                     type: array

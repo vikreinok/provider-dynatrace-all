@@ -61,8 +61,8 @@ spec:
                 properties:
                   allowedOutboundConnections:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         enforced:
@@ -96,8 +96,8 @@ spec:
                 properties:
                   allowedOutboundConnections:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         enforced:
@@ -186,8 +186,8 @@ spec:
                 properties:
                   allowedOutboundConnections:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         enforced:

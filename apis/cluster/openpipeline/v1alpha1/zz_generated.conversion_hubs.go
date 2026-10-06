@@ -43,6 +43,9 @@ func (tr *UserEvents) Hub() {}
 func (tr *UserSessions) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2BizeventsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2BizeventsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -53,6 +56,9 @@ func (tr *V2BizeventsPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2BizeventsRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2DavisEventsDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2DavisEventsIngestsources) Hub() {}
@@ -67,6 +73,9 @@ func (tr *V2DavisEventsPipelines) Hub() {}
 func (tr *V2DavisEventsRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2DavisProblemsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2DavisProblemsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -77,6 +86,9 @@ func (tr *V2DavisProblemsPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2DavisProblemsRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2EventsDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2EventsIngestsources) Hub() {}
@@ -91,6 +103,9 @@ func (tr *V2EventsPipelines) Hub() {}
 func (tr *V2EventsRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2EventsSdlcDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2EventsSdlcIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -101,6 +116,9 @@ func (tr *V2EventsSdlcPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2EventsSdlcRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2EventsSecurityDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2EventsSecurityIngestsources) Hub() {}
@@ -115,6 +133,9 @@ func (tr *V2EventsSecurityPipelines) Hub() {}
 func (tr *V2EventsSecurityRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2LogsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2LogsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -125,6 +146,9 @@ func (tr *V2LogsPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2LogsRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2MetricsDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2MetricsIngestsources) Hub() {}
@@ -139,6 +163,9 @@ func (tr *V2MetricsPipelines) Hub() {}
 func (tr *V2MetricsRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2SecurityEventsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2SecurityEventsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -149,6 +176,9 @@ func (tr *V2SecurityEventsPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2SecurityEventsRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2SpansDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2SpansIngestsources) Hub() {}
@@ -163,6 +193,9 @@ func (tr *V2SpansPipelines) Hub() {}
 func (tr *V2SpansRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2SystemEventsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2SystemEventsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -175,6 +208,9 @@ func (tr *V2SystemEventsPipelines) Hub() {}
 func (tr *V2SystemEventsRouting) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *V2UserEventsDataforwarding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *V2UserEventsIngestsources) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -185,6 +221,9 @@ func (tr *V2UserEventsPipelines) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2UserEventsRouting) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *V2UsersessionsDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *V2UsersessionsIngestsources) Hub() {}

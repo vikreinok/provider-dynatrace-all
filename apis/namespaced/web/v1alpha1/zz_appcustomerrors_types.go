@@ -23,8 +23,8 @@ type AppCustomErrorsInitParameters struct {
 	// (Field has overlap with `dynatrace_application_error_rules`) This setting overrides Apdex settings for individual rules listed below
 	IgnoreCustomErrorsInApdexCalculation *bool `json:"ignoreCustomErrorsInApdexCalculation,omitempty" tf:"ignore_custom_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
 
@@ -41,8 +41,8 @@ type AppCustomErrorsObservation struct {
 	// (Field has overlap with `dynatrace_application_error_rules`) This setting overrides Apdex settings for individual rules listed below
 	IgnoreCustomErrorsInApdexCalculation *bool `json:"ignoreCustomErrorsInApdexCalculation,omitempty" tf:"ignore_custom_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
 
@@ -58,8 +58,8 @@ type AppCustomErrorsParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreCustomErrorsInApdexCalculation *bool `json:"ignoreCustomErrorsInApdexCalculation,omitempty" tf:"ignore_custom_errors_in_apdex_calculation,omitempty"`
 
-	// (String) The scope of this setting (APPLICATION)
-	// The scope of this setting (APPLICATION)
+	// default)
+	// The scope of this setting (APPLICATION, environment-default)
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 }
@@ -118,16 +118,16 @@ type ErrorRuleInitParameters struct {
 	// Capture settings
 	CaptureSettings []CaptureSettingsInitParameters `json:"captureSettings,omitempty" tf:"capture_settings,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	KeyMatcher *string `json:"keyMatcher,omitempty" tf:"key_matcher,omitempty"`
 
 	// insensitive key pattern
 	// A case-insensitive key pattern
 	KeyPattern *string `json:"keyPattern,omitempty" tf:"key_pattern,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	ValueMatcher *string `json:"valueMatcher,omitempty" tf:"value_matcher,omitempty"`
 
 	// insensitive value pattern
@@ -141,16 +141,16 @@ type ErrorRuleObservation struct {
 	// Capture settings
 	CaptureSettings []CaptureSettingsObservation `json:"captureSettings,omitempty" tf:"capture_settings,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	KeyMatcher *string `json:"keyMatcher,omitempty" tf:"key_matcher,omitempty"`
 
 	// insensitive key pattern
 	// A case-insensitive key pattern
 	KeyPattern *string `json:"keyPattern,omitempty" tf:"key_pattern,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	ValueMatcher *string `json:"valueMatcher,omitempty" tf:"value_matcher,omitempty"`
 
 	// insensitive value pattern
@@ -165,8 +165,8 @@ type ErrorRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	CaptureSettings []CaptureSettingsParameters `json:"captureSettings" tf:"capture_settings,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match key. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match key. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	// +kubebuilder:validation:Optional
 	KeyMatcher *string `json:"keyMatcher" tf:"key_matcher,omitempty"`
 
@@ -175,8 +175,8 @@ type ErrorRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	KeyPattern *string `json:"keyPattern,omitempty" tf:"key_pattern,omitempty"`
 
-	// (String) Possible Values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-	// Possible Values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+	// (String) Match value. Possible values: ALL, BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+	// Match value. Possible values: `ALL`, `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
 	// +kubebuilder:validation:Optional
 	ValueMatcher *string `json:"valueMatcher" tf:"value_matcher,omitempty"`
 

@@ -15,6 +15,10 @@ import (
 
 type OneagentInitParameters struct {
 
+	// (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+	// Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+	BinaryDetectionMode *string `json:"binaryDetectionMode,omitempty" tf:"binary_detection_mode,omitempty"`
+
 	// (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
 	// Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
 	ContainerTimezoneHeuristicEnabled *bool `json:"containerTimezoneHeuristicEnabled,omitempty" tf:"container_timezone_heuristic_enabled,omitempty"`
@@ -39,8 +43,8 @@ type OneagentInitParameters struct {
 	// Allows detection of logs and event logs written by IIS server.
 	IisdetectionEnabled *bool `json:"iisdetectionEnabled,omitempty" tf:"iisdetection_enabled,omitempty"`
 
-	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
 	LogScannerLinuxNFSEnabled *bool `json:"logScannerLinuxNfsEnabled,omitempty" tf:"log_scanner_linux_nfs_enabled,omitempty"`
 
 	// (Number) Defines the maximum number of log group instances per entity after which, the new automatic ones wouldn't be added.
@@ -52,7 +56,7 @@ type OneagentInitParameters struct {
 	MinBinaryDetectionLimitBytes *float64 `json:"minBinaryDetectionLimitBytes,omitempty" tf:"min_binary_detection_limit_bytes,omitempty"`
 
 	// (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
 	MonitorOwnLogsEnabled *bool `json:"monitorOwnLogsEnabled,omitempty" tf:"monitor_own_logs_enabled,omitempty"`
 
 	// (Boolean) Automatically detect logs written by important processes. For more details, check our documentation
@@ -77,6 +81,10 @@ type OneagentInitParameters struct {
 }
 
 type OneagentObservation struct {
+
+	// (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+	// Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+	BinaryDetectionMode *string `json:"binaryDetectionMode,omitempty" tf:"binary_detection_mode,omitempty"`
 
 	// (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
 	// Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
@@ -105,8 +113,8 @@ type OneagentObservation struct {
 	// Allows detection of logs and event logs written by IIS server.
 	IisdetectionEnabled *bool `json:"iisdetectionEnabled,omitempty" tf:"iisdetection_enabled,omitempty"`
 
-	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
 	LogScannerLinuxNFSEnabled *bool `json:"logScannerLinuxNfsEnabled,omitempty" tf:"log_scanner_linux_nfs_enabled,omitempty"`
 
 	// (Number) Defines the maximum number of log group instances per entity after which, the new automatic ones wouldn't be added.
@@ -118,7 +126,7 @@ type OneagentObservation struct {
 	MinBinaryDetectionLimitBytes *float64 `json:"minBinaryDetectionLimitBytes,omitempty" tf:"min_binary_detection_limit_bytes,omitempty"`
 
 	// (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
 	MonitorOwnLogsEnabled *bool `json:"monitorOwnLogsEnabled,omitempty" tf:"monitor_own_logs_enabled,omitempty"`
 
 	// (Boolean) Automatically detect logs written by important processes. For more details, check our documentation
@@ -143,6 +151,11 @@ type OneagentObservation struct {
 }
 
 type OneagentParameters struct {
+
+	// (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+	// Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+	// +kubebuilder:validation:Optional
+	BinaryDetectionMode *string `json:"binaryDetectionMode,omitempty" tf:"binary_detection_mode,omitempty"`
 
 	// (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
 	// Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
@@ -174,8 +187,8 @@ type OneagentParameters struct {
 	// +kubebuilder:validation:Optional
 	IisdetectionEnabled *bool `json:"iisdetectionEnabled,omitempty" tf:"iisdetection_enabled,omitempty"`
 
-	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+	// (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+	// Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
 	// +kubebuilder:validation:Optional
 	LogScannerLinuxNFSEnabled *bool `json:"logScannerLinuxNfsEnabled,omitempty" tf:"log_scanner_linux_nfs_enabled,omitempty"`
 
@@ -190,7 +203,7 @@ type OneagentParameters struct {
 	MinBinaryDetectionLimitBytes *float64 `json:"minBinaryDetectionLimitBytes,omitempty" tf:"min_binary_detection_limit_bytes,omitempty"`
 
 	// (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+	// Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
 	// +kubebuilder:validation:Optional
 	MonitorOwnLogsEnabled *bool `json:"monitorOwnLogsEnabled,omitempty" tf:"monitor_own_logs_enabled,omitempty"`
 

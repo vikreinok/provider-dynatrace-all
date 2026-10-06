@@ -119,8 +119,6 @@ spec:
                       (String) The URL of the target job template.
                       The URL of the target job template.
 
-                      For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
-
                       **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
                     type: string
                   legacyId:
@@ -221,8 +219,6 @@ spec:
                     description: |-
                       (String) The URL of the target job template.
                       The URL of the target job template.
-
-                      For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
 
                       **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
                     type: string
@@ -426,8 +422,6 @@ spec:
                     description: |-
                       (String) The URL of the target job template.
                       The URL of the target job template.
-
-                      For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
 
                       **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
                     type: string

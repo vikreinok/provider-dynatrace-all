@@ -15,8 +15,8 @@ import (
 
 type BlocklistEntrieInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// (String) Possible values: BUCKET, TABLE
@@ -26,8 +26,8 @@ type BlocklistEntrieInitParameters struct {
 
 type BlocklistEntrieObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// (String) Possible values: BUCKET, TABLE
@@ -37,8 +37,8 @@ type BlocklistEntrieObservation struct {
 
 type BlocklistEntrieParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
@@ -88,6 +88,14 @@ type CopilotInitParameters struct {
 	// aware queries.
 	// You can enrich Dynatrace generative and agentic AI with your environment data. This lets you generate more accurate queries that identify and reference relevant entities, events, spans, logs, and metrics from your environment. Once enabled, Dynatrace Intelligence periodically scans your Grail data to create its own semantic index. Please note, it can take up to 24 hours to reflect changes. Learn more about [environment-aware queries](https://dt-url.net/4g42iu7 "Dynatrace Generative AI environment aware queries").
 	EnableTenantAwareDataMining *bool `json:"enableTenantAwareDataMining,omitempty" tf:"enable_tenant_aware_data_mining,omitempty"`
+
+	// (Boolean) Enable PII blocking
+	// Enable PII blocking
+	PiiBlockingEnabled *bool `json:"piiBlockingEnabled,omitempty" tf:"pii_blocking_enabled,omitempty"`
+
+	// (Block List, Max: 1) PII blocking types (see below for nested schema)
+	// PII blocking types
+	PiiBlockingTypes []PiiBlockingTypesInitParameters `json:"piiBlockingTypes,omitempty" tf:"pii_blocking_types,omitempty"`
 }
 
 type CopilotObservation struct {
@@ -114,6 +122,14 @@ type CopilotObservation struct {
 
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (Boolean) Enable PII blocking
+	// Enable PII blocking
+	PiiBlockingEnabled *bool `json:"piiBlockingEnabled,omitempty" tf:"pii_blocking_enabled,omitempty"`
+
+	// (Block List, Max: 1) PII blocking types (see below for nested schema)
+	// PII blocking types
+	PiiBlockingTypes []PiiBlockingTypesObservation `json:"piiBlockingTypes,omitempty" tf:"pii_blocking_types,omitempty"`
 }
 
 type CopilotParameters struct {
@@ -142,6 +158,142 @@ type CopilotParameters struct {
 	// You can enrich Dynatrace generative and agentic AI with your environment data. This lets you generate more accurate queries that identify and reference relevant entities, events, spans, logs, and metrics from your environment. Once enabled, Dynatrace Intelligence periodically scans your Grail data to create its own semantic index. Please note, it can take up to 24 hours to reflect changes. Learn more about [environment-aware queries](https://dt-url.net/4g42iu7 "Dynatrace Generative AI environment aware queries").
 	// +kubebuilder:validation:Optional
 	EnableTenantAwareDataMining *bool `json:"enableTenantAwareDataMining,omitempty" tf:"enable_tenant_aware_data_mining,omitempty"`
+
+	// (Boolean) Enable PII blocking
+	// Enable PII blocking
+	// +kubebuilder:validation:Optional
+	PiiBlockingEnabled *bool `json:"piiBlockingEnabled,omitempty" tf:"pii_blocking_enabled,omitempty"`
+
+	// (Block List, Max: 1) PII blocking types (see below for nested schema)
+	// PII blocking types
+	// +kubebuilder:validation:Optional
+	PiiBlockingTypes []PiiBlockingTypesParameters `json:"piiBlockingTypes,omitempty" tf:"pii_blocking_types,omitempty"`
+}
+
+type PiiBlockingTypesInitParameters struct {
+
+	// (Boolean) Canadian social insurance number
+	// Canadian social insurance number
+	CanadianSocialInsuranceNumber *bool `json:"canadianSocialInsuranceNumber,omitempty" tf:"canadian_social_insurance_number,omitempty"`
+
+	// (Boolean) Credit card number
+	// Credit card number
+	CreditCardNumber *bool `json:"creditCardNumber,omitempty" tf:"credit_card_number,omitempty"`
+
+	// (Boolean) Email address
+	// Email address
+	EmailAddress *bool `json:"emailAddress,omitempty" tf:"email_address,omitempty"`
+
+	// (Boolean) IP address
+	// IP address
+	IPAddress *bool `json:"ipAddress,omitempty" tf:"ip_address,omitempty"`
+
+	// (Boolean) IBAN bank account
+	// IBAN bank account
+	IbanBankAccount *bool `json:"ibanBankAccount,omitempty" tf:"iban_bank_account,omitempty"`
+
+	// (Boolean) Phone number
+	// Phone number
+	PhoneNumber *bool `json:"phoneNumber,omitempty" tf:"phone_number,omitempty"`
+
+	// (Boolean) URL query parameters
+	// URL query parameters
+	URLQueryParameters *bool `json:"urlQueryParameters,omitempty" tf:"url_query_parameters,omitempty"`
+
+	// (Boolean) US bank number
+	// US bank number
+	UsBankNumber *bool `json:"usBankNumber,omitempty" tf:"us_bank_number,omitempty"`
+
+	// (Boolean) US social security number
+	// US social security number
+	UsSocialSecurityNumber *bool `json:"usSocialSecurityNumber,omitempty" tf:"us_social_security_number,omitempty"`
+}
+
+type PiiBlockingTypesObservation struct {
+
+	// (Boolean) Canadian social insurance number
+	// Canadian social insurance number
+	CanadianSocialInsuranceNumber *bool `json:"canadianSocialInsuranceNumber,omitempty" tf:"canadian_social_insurance_number,omitempty"`
+
+	// (Boolean) Credit card number
+	// Credit card number
+	CreditCardNumber *bool `json:"creditCardNumber,omitempty" tf:"credit_card_number,omitempty"`
+
+	// (Boolean) Email address
+	// Email address
+	EmailAddress *bool `json:"emailAddress,omitempty" tf:"email_address,omitempty"`
+
+	// (Boolean) IP address
+	// IP address
+	IPAddress *bool `json:"ipAddress,omitempty" tf:"ip_address,omitempty"`
+
+	// (Boolean) IBAN bank account
+	// IBAN bank account
+	IbanBankAccount *bool `json:"ibanBankAccount,omitempty" tf:"iban_bank_account,omitempty"`
+
+	// (Boolean) Phone number
+	// Phone number
+	PhoneNumber *bool `json:"phoneNumber,omitempty" tf:"phone_number,omitempty"`
+
+	// (Boolean) URL query parameters
+	// URL query parameters
+	URLQueryParameters *bool `json:"urlQueryParameters,omitempty" tf:"url_query_parameters,omitempty"`
+
+	// (Boolean) US bank number
+	// US bank number
+	UsBankNumber *bool `json:"usBankNumber,omitempty" tf:"us_bank_number,omitempty"`
+
+	// (Boolean) US social security number
+	// US social security number
+	UsSocialSecurityNumber *bool `json:"usSocialSecurityNumber,omitempty" tf:"us_social_security_number,omitempty"`
+}
+
+type PiiBlockingTypesParameters struct {
+
+	// (Boolean) Canadian social insurance number
+	// Canadian social insurance number
+	// +kubebuilder:validation:Optional
+	CanadianSocialInsuranceNumber *bool `json:"canadianSocialInsuranceNumber" tf:"canadian_social_insurance_number,omitempty"`
+
+	// (Boolean) Credit card number
+	// Credit card number
+	// +kubebuilder:validation:Optional
+	CreditCardNumber *bool `json:"creditCardNumber" tf:"credit_card_number,omitempty"`
+
+	// (Boolean) Email address
+	// Email address
+	// +kubebuilder:validation:Optional
+	EmailAddress *bool `json:"emailAddress" tf:"email_address,omitempty"`
+
+	// (Boolean) IP address
+	// IP address
+	// +kubebuilder:validation:Optional
+	IPAddress *bool `json:"ipAddress" tf:"ip_address,omitempty"`
+
+	// (Boolean) IBAN bank account
+	// IBAN bank account
+	// +kubebuilder:validation:Optional
+	IbanBankAccount *bool `json:"ibanBankAccount" tf:"iban_bank_account,omitempty"`
+
+	// (Boolean) Phone number
+	// Phone number
+	// +kubebuilder:validation:Optional
+	PhoneNumber *bool `json:"phoneNumber" tf:"phone_number,omitempty"`
+
+	// (Boolean) URL query parameters
+	// URL query parameters
+	// +kubebuilder:validation:Optional
+	URLQueryParameters *bool `json:"urlQueryParameters" tf:"url_query_parameters,omitempty"`
+
+	// (Boolean) US bank number
+	// US bank number
+	// +kubebuilder:validation:Optional
+	UsBankNumber *bool `json:"usBankNumber" tf:"us_bank_number,omitempty"`
+
+	// (Boolean) US social security number
+	// US social security number
+	// +kubebuilder:validation:Optional
+	UsSocialSecurityNumber *bool `json:"usSocialSecurityNumber" tf:"us_social_security_number,omitempty"`
 }
 
 // CopilotSpec defines the desired state of Copilot

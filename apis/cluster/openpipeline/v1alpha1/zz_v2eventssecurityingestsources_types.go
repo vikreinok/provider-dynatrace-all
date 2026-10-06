@@ -262,6 +262,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeDimensionObservation struct {
@@ -289,6 +293,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeDimensionParameters struct {
@@ -322,6 +330,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeInitParameters struct {
@@ -354,7 +367,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -370,7 +383,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -388,7 +401,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// +kubebuilder:validation:Optional
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -400,8 +413,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// Field Extraction
 	FieldExtraction []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionInitParameters `json:"fieldExtraction,omitempty" tf:"field_extraction,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	ForwarderConfigID *string `json:"forwarderConfigId,omitempty" tf:"forwarder_config_id,omitempty"`
 }
 
@@ -411,8 +424,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// Field Extraction
 	FieldExtraction []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionObservation `json:"fieldExtraction,omitempty" tf:"field_extraction,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	ForwarderConfigID *string `json:"forwarderConfigId,omitempty" tf:"forwarder_config_id,omitempty"`
 }
 
@@ -423,8 +436,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardin
 	// +kubebuilder:validation:Optional
 	FieldExtraction []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorAzureLogForwardingFieldExtractionParameters `json:"fieldExtraction" tf:"field_extraction,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ForwarderConfigID *string `json:"forwarderConfigId" tf:"forwarder_config_id,omitempty"`
 }
@@ -478,7 +491,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventProv
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -497,7 +510,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventProv
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -519,7 +532,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventProv
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -574,7 +587,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventType
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -593,7 +606,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventType
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -615,7 +628,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventEventType
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -646,6 +659,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeDimensionObservation struct {
@@ -673,6 +690,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeDimensionParameters struct {
@@ -706,6 +727,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeInitParameters struct {
@@ -738,7 +764,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -754,7 +780,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -772,7 +798,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtr
 	// +kubebuilder:validation:Optional
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorBizeventFieldExtractionIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -919,7 +945,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCostAllocationVal
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -938,7 +964,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCostAllocationVal
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -960,7 +986,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCostAllocationVal
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -991,6 +1017,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDime
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDimensionsDimensionObservation struct {
@@ -1018,6 +1048,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDime
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDimensionsDimensionParameters struct {
@@ -1051,6 +1085,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDime
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricDimensionsInitParameters struct {
@@ -1109,22 +1148,22 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorCounterMetricPara
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisInitParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Properties []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesInitParameters `json:"properties,omitempty" tf:"properties,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisObservation struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Properties []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesObservation `json:"properties,omitempty" tf:"properties,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Properties []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesParameters `json:"properties" tf:"properties,omitempty"`
 }
@@ -1150,37 +1189,50 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesPa
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesPropertyInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
+
 	// (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
-	// no documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesPropertyObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
+
 	// (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
-	// no documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisPropertiesPropertyParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Key *string `json:"key" tf:"key,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
-	// no documentation available
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
 	// +kubebuilder:validation:Optional
-	Value *string `json:"value" tf:"value,omitempty"`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
+
+	// (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
+	// No documentation available
+	// +kubebuilder:validation:Optional
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDqlInitParameters struct {
@@ -1382,6 +1434,57 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorFieldsRenameParam
 	Fields []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorFieldsRenameFieldsParameters `json:"fields" tf:"fields,omitempty"`
 }
 
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupInitParameters struct {
+
+	// (String) Optional prefix for all output geo fields. If specified, output fields will be prefixed as .geo.. If omitted, output fields will be geo..
+	// Optional prefix for all output geo fields. If specified, output fields will be prefixed as <prefix>.geo.<field>. If omitted, output fields will be geo.<field>.
+	GeoFieldPrefix *string `json:"geoFieldPrefix,omitempty" tf:"geo_field_prefix,omitempty"`
+
+	// (String) The field key that contains the IP address to be resolved to a geo location.
+	// The field key that contains the IP address to be resolved to a geo location.
+	IPFieldKey *string `json:"ipFieldKey,omitempty" tf:"ip_field_key,omitempty"`
+
+	// (Set of String) The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: cityName, continentIsoCode, continentName, countryIsoCode, countryName, location, postalCode, regionIsoCode, regionName, subdivisionIsoCodes
+	// The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: `cityName`, `continentIsoCode`, `continentName`, `countryIsoCode`, `countryName`, `location`, `postalCode`, `regionIsoCode`, `regionName`, `subdivisionIsoCodes`
+	// +listType=set
+	OutputFields []*string `json:"outputFields,omitempty" tf:"output_fields,omitempty"`
+}
+
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupObservation struct {
+
+	// (String) Optional prefix for all output geo fields. If specified, output fields will be prefixed as .geo.. If omitted, output fields will be geo..
+	// Optional prefix for all output geo fields. If specified, output fields will be prefixed as <prefix>.geo.<field>. If omitted, output fields will be geo.<field>.
+	GeoFieldPrefix *string `json:"geoFieldPrefix,omitempty" tf:"geo_field_prefix,omitempty"`
+
+	// (String) The field key that contains the IP address to be resolved to a geo location.
+	// The field key that contains the IP address to be resolved to a geo location.
+	IPFieldKey *string `json:"ipFieldKey,omitempty" tf:"ip_field_key,omitempty"`
+
+	// (Set of String) The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: cityName, continentIsoCode, continentName, countryIsoCode, countryName, location, postalCode, regionIsoCode, regionName, subdivisionIsoCodes
+	// The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: `cityName`, `continentIsoCode`, `continentName`, `countryIsoCode`, `countryName`, `location`, `postalCode`, `regionIsoCode`, `regionName`, `subdivisionIsoCodes`
+	// +listType=set
+	OutputFields []*string `json:"outputFields,omitempty" tf:"output_fields,omitempty"`
+}
+
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupParameters struct {
+
+	// (String) Optional prefix for all output geo fields. If specified, output fields will be prefixed as .geo.. If omitted, output fields will be geo..
+	// Optional prefix for all output geo fields. If specified, output fields will be prefixed as <prefix>.geo.<field>. If omitted, output fields will be geo.<field>.
+	// +kubebuilder:validation:Optional
+	GeoFieldPrefix *string `json:"geoFieldPrefix,omitempty" tf:"geo_field_prefix,omitempty"`
+
+	// (String) The field key that contains the IP address to be resolved to a geo location.
+	// The field key that contains the IP address to be resolved to a geo location.
+	// +kubebuilder:validation:Optional
+	IPFieldKey *string `json:"ipFieldKey" tf:"ip_field_key,omitempty"`
+
+	// (Set of String) The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: cityName, continentIsoCode, continentName, countryIsoCode, countryName, location, postalCode, regionIsoCode, regionName, subdivisionIsoCodes
+	// The geo fields to enrich the record with. If empty or not specified, the default fields (city name, country ISO code, country name, location) are used. Possible values: `cityName`, `continentIsoCode`, `continentName`, `countryIsoCode`, `countryName`, `location`, `postalCode`, `regionIsoCode`, `regionName`, `subdivisionIsoCodes`
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	OutputFields []*string `json:"outputFields,omitempty" tf:"output_fields,omitempty"`
+}
+
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDimensionsDimensionInitParameters struct {
 
 	// (String) Destination field name
@@ -1407,6 +1510,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDi
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDimensionsDimensionObservation struct {
@@ -1434,6 +1541,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDi
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDimensionsDimensionParameters struct {
@@ -1467,6 +1578,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDi
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricDimensionsInitParameters struct {
@@ -1575,8 +1691,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInitParameters st
 	// Davis event extraction processor attributes
 	Davis []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisInitParameters `json:"davis,omitempty" tf:"davis,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Block List, Max: 1) DQL processor attributes (see below for nested schema)
@@ -1599,6 +1715,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInitParameters st
 	// Fields rename processor attributes
 	FieldsRename []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorFieldsRenameInitParameters `json:"fieldsRename,omitempty" tf:"fields_rename,omitempty"`
 
+	// (Block List, Max: 1) Geo lookup processor attributes (see below for nested schema)
+	// Geo lookup processor attributes
+	GeoLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupInitParameters `json:"geoLookup,omitempty" tf:"geo_lookup,omitempty"`
+
 	// (Block List, Max: 1) Histogram metric processor attributes (see below for nested schema)
 	// Histogram metric processor attributes
 	HistogramMetric []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricInitParameters `json:"histogramMetric,omitempty" tf:"histogram_metric,omitempty"`
@@ -1606,6 +1726,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInitParameters st
 	// (String) The ID of this resource.
 	// Processor identifier
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (Block List, Max: 1) Inline lookup processor attributes (see below for nested schema)
+	// Inline lookup processor attributes
+	InlineLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupInitParameters `json:"inlineLookup,omitempty" tf:"inline_lookup,omitempty"`
 
 	// (String) See our documentation
 	// [See our documentation](https://dt-url.net/bp234rv)
@@ -1655,13 +1779,74 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInitParameters st
 	// Technology processor attributes
 	Technology []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorTechnologyInitParameters `json:"technology,omitempty" tf:"technology,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `histogramMetric`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (Block List, Max: 1) Value metric processor attributes (see below for nested schema)
 	// Value metric processor attributes
 	ValueMetric []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricInitParameters `json:"valueMetric,omitempty" tf:"value_metric,omitempty"`
+}
+
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupInitParameters struct {
+
+	// (String) Default value
+	// The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+	DefaultValue *string `json:"defaultValue,omitempty" tf:"default_value,omitempty"`
+
+	// (String) The field key to write the matched lookup value to.
+	// The field key to write the matched lookup value to.
+	DestinationField *string `json:"destinationField,omitempty" tf:"destination_field,omitempty"`
+
+	// value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	// The key-value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	InlineLookupTable *string `json:"inlineLookupTable,omitempty" tf:"inline_lookup_table,omitempty"`
+
+	// (String) The field key whose value is looked up in the lookup table.
+	// The field key whose value is looked up in the lookup table.
+	SourceField *string `json:"sourceField,omitempty" tf:"source_field,omitempty"`
+}
+
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupObservation struct {
+
+	// (String) Default value
+	// The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+	DefaultValue *string `json:"defaultValue,omitempty" tf:"default_value,omitempty"`
+
+	// (String) The field key to write the matched lookup value to.
+	// The field key to write the matched lookup value to.
+	DestinationField *string `json:"destinationField,omitempty" tf:"destination_field,omitempty"`
+
+	// value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	// The key-value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	InlineLookupTable *string `json:"inlineLookupTable,omitempty" tf:"inline_lookup_table,omitempty"`
+
+	// (String) The field key whose value is looked up in the lookup table.
+	// The field key whose value is looked up in the lookup table.
+	SourceField *string `json:"sourceField,omitempty" tf:"source_field,omitempty"`
+}
+
+type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupParameters struct {
+
+	// (String) Default value
+	// The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+	// +kubebuilder:validation:Optional
+	DefaultValue *string `json:"defaultValue,omitempty" tf:"default_value,omitempty"`
+
+	// (String) The field key to write the matched lookup value to.
+	// The field key to write the matched lookup value to.
+	// +kubebuilder:validation:Optional
+	DestinationField *string `json:"destinationField" tf:"destination_field,omitempty"`
+
+	// value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	// The key-value pairs of the inline lookup table, encoded as a compact JSON string: [[["key1","key2"],"value1"],[["key3"],"value2"]].
+	// +kubebuilder:validation:Optional
+	InlineLookupTable *string `json:"inlineLookupTable" tf:"inline_lookup_table,omitempty"`
+
+	// (String) The field key whose value is looked up in the lookup table.
+	// The field key whose value is looked up in the lookup table.
+	// +kubebuilder:validation:Optional
+	SourceField *string `json:"sourceField" tf:"source_field,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorObservation struct {
@@ -1690,8 +1875,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorObservation struc
 	// Davis event extraction processor attributes
 	Davis []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisObservation `json:"davis,omitempty" tf:"davis,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Block List, Max: 1) DQL processor attributes (see below for nested schema)
@@ -1714,6 +1899,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorObservation struc
 	// Fields rename processor attributes
 	FieldsRename []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorFieldsRenameObservation `json:"fieldsRename,omitempty" tf:"fields_rename,omitempty"`
 
+	// (Block List, Max: 1) Geo lookup processor attributes (see below for nested schema)
+	// Geo lookup processor attributes
+	GeoLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupObservation `json:"geoLookup,omitempty" tf:"geo_lookup,omitempty"`
+
 	// (Block List, Max: 1) Histogram metric processor attributes (see below for nested schema)
 	// Histogram metric processor attributes
 	HistogramMetric []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorHistogramMetricObservation `json:"histogramMetric,omitempty" tf:"histogram_metric,omitempty"`
@@ -1721,6 +1910,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorObservation struc
 	// (String) The ID of this resource.
 	// Processor identifier
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (Block List, Max: 1) Inline lookup processor attributes (see below for nested schema)
+	// Inline lookup processor attributes
+	InlineLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupObservation `json:"inlineLookup,omitempty" tf:"inline_lookup,omitempty"`
 
 	// (String) See our documentation
 	// [See our documentation](https://dt-url.net/bp234rv)
@@ -1770,8 +1963,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorObservation struc
 	// Technology processor attributes
 	Technology []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorTechnologyObservation `json:"technology,omitempty" tf:"technology,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `histogramMetric`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (Block List, Max: 1) Value metric processor attributes (see below for nested schema)
@@ -1811,8 +2004,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorParameters struct
 	// +kubebuilder:validation:Optional
 	Davis []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorDavisParameters `json:"davis,omitempty" tf:"davis,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description" tf:"description,omitempty"`
 
@@ -1841,6 +2034,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorParameters struct
 	// +kubebuilder:validation:Optional
 	FieldsRename []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorFieldsRenameParameters `json:"fieldsRename,omitempty" tf:"fields_rename,omitempty"`
 
+	// (Block List, Max: 1) Geo lookup processor attributes (see below for nested schema)
+	// Geo lookup processor attributes
+	// +kubebuilder:validation:Optional
+	GeoLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorGeoLookupParameters `json:"geoLookup,omitempty" tf:"geo_lookup,omitempty"`
+
 	// (Block List, Max: 1) Histogram metric processor attributes (see below for nested schema)
 	// Histogram metric processor attributes
 	// +kubebuilder:validation:Optional
@@ -1850,6 +2048,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorParameters struct
 	// Processor identifier
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
+
+	// (Block List, Max: 1) Inline lookup processor attributes (see below for nested schema)
+	// Inline lookup processor attributes
+	// +kubebuilder:validation:Optional
+	InlineLookup []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorInlineLookupParameters `json:"inlineLookup,omitempty" tf:"inline_lookup,omitempty"`
 
 	// (String) See our documentation
 	// [See our documentation](https://dt-url.net/bp234rv)
@@ -1911,8 +2114,8 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorParameters struct
 	// +kubebuilder:validation:Optional
 	Technology []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorTechnologyParameters `json:"technology,omitempty" tf:"technology,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `histogramMetric`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 
@@ -1993,7 +2196,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorProductAllocation
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2012,7 +2215,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorProductAllocation
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2034,7 +2237,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorProductAllocation
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -2065,6 +2268,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCoun
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCounterMetricDimensionsDimensionObservation struct {
@@ -2092,6 +2299,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCoun
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCounterMetricDimensionsDimensionParameters struct {
@@ -2125,6 +2336,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCoun
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareCounterMetricDimensionsInitParameters struct {
@@ -2232,6 +2448,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHist
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHistogramMetricDimensionsDimensionObservation struct {
@@ -2259,6 +2479,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHist
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHistogramMetricDimensionsDimensionParameters struct {
@@ -2292,6 +2516,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHist
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareHistogramMetricDimensionsInitParameters struct {
@@ -2438,6 +2667,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValu
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValueMetricDimensionsDimensionObservation struct {
@@ -2465,6 +2698,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValu
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValueMetricDimensionsDimensionParameters struct {
@@ -2498,6 +2735,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValu
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSamplingAwareValueMetricDimensionsInitParameters struct {
@@ -2668,7 +2910,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventCat
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2687,7 +2929,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventCat
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2709,7 +2951,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventCat
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -2764,7 +3006,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventPro
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2783,7 +3025,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventPro
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2805,7 +3047,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventPro
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -2860,7 +3102,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventSta
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2879,7 +3121,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventSta
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2901,7 +3143,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventSta
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -2956,7 +3198,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventTyp
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2975,7 +3217,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventTyp
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -2997,7 +3239,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventEventTyp
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -3028,6 +3270,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeDimensionObservation struct {
@@ -3055,6 +3301,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeDimensionParameters struct {
@@ -3088,6 +3338,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeInitParameters struct {
@@ -3120,7 +3375,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3136,7 +3391,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3154,7 +3409,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExt
 	// +kubebuilder:validation:Optional
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSdlcEventFieldExtractionIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -3305,7 +3560,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityContextVa
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3324,7 +3579,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityContextVa
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3346,7 +3601,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityContextVa
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -3377,6 +3632,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeDimensionObservation struct {
@@ -3404,6 +3663,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeDimensionParameters struct {
@@ -3437,6 +3700,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeInitParameters struct {
@@ -3469,7 +3737,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3485,7 +3753,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// Fields
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3503,7 +3771,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFiel
 	// +kubebuilder:validation:Optional
 	Include []V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSecurityEventFieldExtractionIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -3633,6 +3901,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeFie
 	// (String) Referenced field name
 	// Referenced field name
 	ReferencedFieldName *string `json:"referencedFieldName,omitempty" tf:"referenced_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeFieldsToExtractSmartscapeFieldExtractionEntryObservation struct {
@@ -3644,6 +3916,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeFie
 	// (String) Referenced field name
 	// Referenced field name
 	ReferencedFieldName *string `json:"referencedFieldName,omitempty" tf:"referenced_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeFieldsToExtractSmartscapeFieldExtractionEntryParameters struct {
@@ -3651,12 +3927,17 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeFie
 	// (String) Field name
 	// Field name
 	// +kubebuilder:validation:Optional
-	FieldName *string `json:"fieldName" tf:"field_name,omitempty"`
+	FieldName *string `json:"fieldName,omitempty" tf:"field_name,omitempty"`
 
 	// (String) Referenced field name
 	// Referenced field name
 	// +kubebuilder:validation:Optional
 	ReferencedFieldName *string `json:"referencedFieldName" tf:"referenced_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeIDComponentsIDComponentInitParameters struct {
@@ -3793,7 +4074,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeNod
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3812,7 +4093,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeNod
 	// Constant multi value
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -3834,7 +4115,7 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorSmartscapeNodeNod
 	// +kubebuilder:validation:Optional
 	MultiValueConstant []*string `json:"multiValueConstant,omitempty" tf:"multi_value_constant,omitempty"`
 
-	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, histogramMetric, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+	// (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
 	// Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -4036,6 +4317,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimens
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimensionsDimensionObservation struct {
@@ -4063,6 +4348,10 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimens
 	// (String) Source field name
 	// Source field name
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimensionsDimensionParameters struct {
@@ -4096,6 +4385,11 @@ type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimens
 	// Source field name
 	// +kubebuilder:validation:Optional
 	SourceFieldName *string `json:"sourceFieldName,omitempty" tf:"source_field_name,omitempty"`
+
+	// (String) Strategy for field extraction. Possible values: equals, startsWith
+	// Strategy for field extraction. Possible values: `equals`, `startsWith`
+	// +kubebuilder:validation:Optional
+	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 }
 
 type V2EventsSecurityIngestsourcesProcessingProcessorsProcessorValueMetricDimensionsInitParameters struct {

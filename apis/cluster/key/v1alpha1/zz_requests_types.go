@@ -15,46 +15,57 @@ import (
 
 type RequestsInitParameters struct {
 
+	// (Map of String) The ids of the key requests
 	// The ids of the key requests
 	// +mapType=granular
 	KeyRequestIds map[string]*string `json:"keyRequestIds,omitempty" tf:"key_request_ids,omitempty"`
 
+	// (Set of String) The names of the key requests
 	// The names of the key requests
 	// +listType=set
 	Names []*string `json:"names,omitempty" tf:"names,omitempty"`
 
-	// ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 }
 
 type RequestsObservation struct {
+
+	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (Map of String) The ids of the key requests
 	// The ids of the key requests
 	// +mapType=granular
 	KeyRequestIds map[string]*string `json:"keyRequestIds,omitempty" tf:"key_request_ids,omitempty"`
 
+	// (Set of String) The names of the key requests
 	// The names of the key requests
 	// +listType=set
 	Names []*string `json:"names,omitempty" tf:"names,omitempty"`
 
-	// ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 }
 
 type RequestsParameters struct {
 
+	// (Map of String) The ids of the key requests
 	// The ids of the key requests
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	KeyRequestIds map[string]*string `json:"keyRequestIds,omitempty" tf:"key_request_ids,omitempty"`
 
+	// (Set of String) The names of the key requests
 	// The names of the key requests
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Names []*string `json:"names,omitempty" tf:"names,omitempty"`
 
-	// ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	// +kubebuilder:validation:Optional
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 }
@@ -86,7 +97,7 @@ type RequestsStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Requests is the Schema for the Requestss API. <no value>
+// Requests is the Schema for the Requestss API. The resource
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

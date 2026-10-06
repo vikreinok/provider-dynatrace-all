@@ -257,7 +257,8 @@ spec:
                                   (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
                                   The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 
-                                  If not set, then the Desktop preconfigured device is used
+                                  If not set, then the Desktop preconfigured device is used.
+                                  Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
                                 items:
                                   properties:
                                     download:
@@ -272,7 +273,7 @@ spec:
                                       type: number
                                     networkType:
                                       description: |-
-                                        (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+                                        , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
                                         The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
                                       type: string
                                     upload:
@@ -648,10 +649,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -700,7 +699,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -737,10 +736,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -789,7 +786,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -932,10 +929,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -984,7 +979,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1101,10 +1096,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1153,7 +1146,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1190,10 +1183,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1242,7 +1233,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1352,10 +1343,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1404,7 +1393,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1441,10 +1430,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1493,7 +1480,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1596,10 +1583,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1648,7 +1633,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1685,10 +1670,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1737,7 +1720,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1819,10 +1802,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1871,7 +1852,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -1908,10 +1889,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -1960,7 +1939,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -2227,7 +2206,8 @@ spec:
                                   (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
                                   The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 
-                                  If not set, then the Desktop preconfigured device is used
+                                  If not set, then the Desktop preconfigured device is used.
+                                  Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
                                 items:
                                   properties:
                                     download:
@@ -2242,7 +2222,7 @@ spec:
                                       type: number
                                     networkType:
                                       description: |-
-                                        (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+                                        , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
                                         The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
                                       type: string
                                     upload:
@@ -2618,10 +2598,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -2670,7 +2648,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -2707,10 +2685,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -2759,7 +2735,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -2902,10 +2878,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -2954,7 +2928,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3071,10 +3045,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3123,7 +3095,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3160,10 +3132,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3212,7 +3182,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3322,10 +3292,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3374,7 +3342,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3411,10 +3379,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3463,7 +3429,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3566,10 +3532,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3618,7 +3582,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3655,10 +3619,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3707,7 +3669,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3789,10 +3751,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3841,7 +3801,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -3878,10 +3838,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -3930,7 +3888,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -4291,7 +4249,8 @@ spec:
                                   (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
                                   The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 
-                                  If not set, then the Desktop preconfigured device is used
+                                  If not set, then the Desktop preconfigured device is used.
+                                  Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
                                 items:
                                   properties:
                                     download:
@@ -4306,7 +4265,7 @@ spec:
                                       type: number
                                     networkType:
                                       description: |-
-                                        (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+                                        , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
                                         The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
                                       type: string
                                     upload:
@@ -4682,10 +4641,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -4734,7 +4691,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -4771,10 +4728,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -4823,7 +4778,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -4966,10 +4921,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5018,7 +4971,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5135,10 +5088,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5187,7 +5138,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5224,10 +5175,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5276,7 +5225,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5386,10 +5335,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5438,7 +5385,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5475,10 +5422,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5527,7 +5472,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5630,10 +5575,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5682,7 +5625,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5719,10 +5662,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5771,7 +5712,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5853,10 +5794,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5905,7 +5844,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array
@@ -5942,10 +5881,8 @@ spec:
                                                         type: boolean
                                                       match:
                                                         description: |-
-                                                          (String) The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-                                                          The content to look for on the page.
-                                                          Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+                                                          (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+                                                          The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
                                                         type: string
                                                       regex:
                                                         description: |-
@@ -5994,7 +5931,7 @@ spec:
                                                       type:
                                                         description: |-
                                                           (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+                                                          The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
                                                         type: string
                                                     type: object
                                                   type: array

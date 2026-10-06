@@ -15,8 +15,8 @@ import (
 
 type AppCustomConfigPropertiesInitParameters struct {
 
-	// (String) The scope of this setting
-	// The scope of this setting
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
 	// (String) Custom configuration property
@@ -26,8 +26,8 @@ type AppCustomConfigPropertiesInitParameters struct {
 
 type AppCustomConfigPropertiesObservation struct {
 
-	// (String) The scope of this setting
-	// The scope of this setting
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
 	// (String) Custom configuration property
@@ -40,8 +40,8 @@ type AppCustomConfigPropertiesObservation struct {
 
 type AppCustomConfigPropertiesParameters struct {
 
-	// (String) The scope of this setting
-	// The scope of this setting
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	// +kubebuilder:validation:Optional
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 

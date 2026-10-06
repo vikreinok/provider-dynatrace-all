@@ -122,8 +122,8 @@ spec:
                     type: object
                   type:
                     description: |-
-                      (String) Possible Values: Basic, Cloud_token, Pat
-                      Possible Values: `Basic`, `Cloud_token`, `Pat`
+                      token, pat
+                      Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
                     type: string
                   url:
                     description: |-
@@ -199,8 +199,8 @@ spec:
                     type: object
                   type:
                     description: |-
-                      (String) Possible Values: Basic, Cloud_token, Pat
-                      Possible Values: `Basic`, `Cloud_token`, `Pat`
+                      token, pat
+                      Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
                     type: string
                   url:
                     description: |-
@@ -332,8 +332,8 @@ spec:
                     type: string
                   type:
                     description: |-
-                      (String) Possible Values: Basic, Cloud_token, Pat
-                      Possible Values: `Basic`, `Cloud_token`, `Pat`
+                      token, pat
+                      Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
                     type: string
                   url:
                     description: |-

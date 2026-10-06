@@ -71,8 +71,8 @@ spec:
                     type: boolean
                   htmlPattern:
                     description: |-
-                      (String) no documentation available
-                      no documentation available
+                      (String) No documentation available
+                      No documentation available
                     type: string
                   insertAfter:
                     description: |-
@@ -81,13 +81,25 @@ spec:
                     type: string
                   operator:
                     description: |-
-                      (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-                      Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+                      (String) Example:
+                      **Example**:
+
+                      **For the URL:**
+                      `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+
+                      A rule can be specified on the URL pattern:
+                      `/lorem/ipsum.jsp`
+
+                      Using the operator:
+                      `URL ends with`
+
+                      **Result:**
+                      If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
                     type: string
                   rule:
                     description: |-
-                      (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-                      Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+                      (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+                      Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
                     type: string
                   urlPattern:
                     description: |-
@@ -120,8 +132,8 @@ spec:
                     type: boolean
                   htmlPattern:
                     description: |-
-                      (String) no documentation available
-                      no documentation available
+                      (String) No documentation available
+                      No documentation available
                     type: string
                   insertAfter:
                     description: |-
@@ -130,13 +142,25 @@ spec:
                     type: string
                   operator:
                     description: |-
-                      (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-                      Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+                      (String) Example:
+                      **Example**:
+
+                      **For the URL:**
+                      `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+
+                      A rule can be specified on the URL pattern:
+                      `/lorem/ipsum.jsp`
+
+                      Using the operator:
+                      `URL ends with`
+
+                      **Result:**
+                      If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
                     type: string
                   rule:
                     description: |-
-                      (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-                      Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+                      (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+                      Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
                     type: string
                   urlPattern:
                     description: |-
@@ -236,8 +260,8 @@ spec:
                     type: boolean
                   htmlPattern:
                     description: |-
-                      (String) no documentation available
-                      no documentation available
+                      (String) No documentation available
+                      No documentation available
                     type: string
                   id:
                     description: (String) The ID of this resource.
@@ -249,13 +273,25 @@ spec:
                     type: string
                   operator:
                     description: |-
-                      (String) Possible Values: AllPages, Contains, Ends, Equals, Starts
-                      Possible Values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
+                      (String) Example:
+                      **Example**:
+
+                      **For the URL:**
+                      `http://www.example.com:8080/lorem/ipsum.jsp?mode=desktop`
+
+                      A rule can be specified on the URL pattern:
+                      `/lorem/ipsum.jsp`
+
+                      Using the operator:
+                      `URL ends with`
+
+                      **Result:**
+                      If URL ends with .jsp do not inject the JavaScript library. Possible values: `AllPages`, `Contains`, `Ends`, `Equals`, `Starts`
                     type: string
                   rule:
                     description: |-
-                      (String) Possible Values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
-                      Possible Values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
+                      (String) Rule. Possible values: AfterSpecificHtml, Automatic, BeforeSpecificHtml, DoNotInject
+                      Rule. Possible values: `AfterSpecificHtml`, `Automatic`, `BeforeSpecificHtml`, `DoNotInject`
                     type: string
                   urlPattern:
                     description: |-

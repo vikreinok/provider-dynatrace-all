@@ -92,13 +92,13 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               value:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -117,18 +117,18 @@ spec:
                             properties:
                               email:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               integrationType:
                                 description: |-
-                                  (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-                                  Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+                                  (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+                                  Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
                                 type: string
                               jira:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     defaultAssignee:
@@ -138,8 +138,8 @@ spec:
                                       type: string
                                     project:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -155,8 +155,8 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -190,13 +190,13 @@ spec:
                             properties:
                               linkType:
                                 description: |-
-                                  (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-                                  Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+                                  (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+                                  Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -294,13 +294,13 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               value:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -319,18 +319,18 @@ spec:
                             properties:
                               email:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               integrationType:
                                 description: |-
-                                  (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-                                  Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+                                  (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+                                  Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
                                 type: string
                               jira:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     defaultAssignee:
@@ -340,8 +340,8 @@ spec:
                                       type: string
                                     project:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -357,8 +357,8 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -392,13 +392,13 @@ spec:
                             properties:
                               linkType:
                                 description: |-
-                                  (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-                                  Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+                                  (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+                                  Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -587,13 +587,13 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               value:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -612,18 +612,18 @@ spec:
                             properties:
                               email:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               integrationType:
                                 description: |-
-                                  (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-                                  Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+                                  (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+                                  Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
                                 type: string
                               jira:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     defaultAssignee:
@@ -633,8 +633,8 @@ spec:
                                       type: string
                                     project:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -650,8 +650,8 @@ spec:
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -688,13 +688,13 @@ spec:
                             properties:
                               linkType:
                                 description: |-
-                                  (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-                                  Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+                                  (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+                                  Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
                                 type: string
                               url:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array

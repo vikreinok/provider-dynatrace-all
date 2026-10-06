@@ -85,8 +85,8 @@ spec:
                     type: string
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         expression:
@@ -96,8 +96,8 @@ spec:
                           type: string
                         replacement:
                           description: |-
-                            (String) no documentation available
-                            no documentation available
+                            (String) No documentation available
+                            No documentation available
                           type: string
                         type:
                           description: |-
@@ -108,8 +108,8 @@ spec:
                     type: array
                   matchers:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         matcher:
@@ -129,8 +129,8 @@ spec:
                                 type: string
                               values:
                                 description: |-
-                                  (Set of String) no documentation available
-                                  no documentation available
+                                  (Set of String) No documentation available
+                                  No documentation available
                                 items:
                                   type: string
                                 type: array
@@ -175,8 +175,8 @@ spec:
                     type: string
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         expression:
@@ -186,8 +186,8 @@ spec:
                           type: string
                         replacement:
                           description: |-
-                            (String) no documentation available
-                            no documentation available
+                            (String) No documentation available
+                            No documentation available
                           type: string
                         type:
                           description: |-
@@ -198,8 +198,8 @@ spec:
                     type: array
                   matchers:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         matcher:
@@ -219,8 +219,8 @@ spec:
                                 type: string
                               values:
                                 description: |-
-                                  (Set of String) no documentation available
-                                  no documentation available
+                                  (Set of String) No documentation available
+                                  No documentation available
                                 items:
                                   type: string
                                 type: array
@@ -360,8 +360,8 @@ spec:
                     type: string
                   masking:
                     description: |-
-                      (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         expression:
@@ -371,8 +371,8 @@ spec:
                           type: string
                         replacement:
                           description: |-
-                            (String) no documentation available
-                            no documentation available
+                            (String) No documentation available
+                            No documentation available
                           type: string
                         type:
                           description: |-
@@ -383,8 +383,8 @@ spec:
                     type: array
                   matchers:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         matcher:
@@ -404,8 +404,8 @@ spec:
                                 type: string
                               values:
                                 description: |-
-                                  (Set of String) no documentation available
-                                  no documentation available
+                                  (Set of String) No documentation available
+                                  No documentation available
                                 items:
                                   type: string
                                 type: array

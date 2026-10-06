@@ -34,7 +34,7 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Requests is the Schema for the Requestss API. <no value>
+        description: Requests is the Schema for the Requestss API. The resource
         properties:
           apiVersion:
             description: |-
@@ -61,17 +61,23 @@ spec:
                   keyRequestIds:
                     additionalProperties:
                       type: string
-                    description: The ids of the key requests
+                    description: |-
+                      (Map of String) The ids of the key requests
+                      The ids of the key requests
                     type: object
                     x-kubernetes-map-type: granular
                   names:
-                    description: The names of the key requests
+                    description: |-
+                      (Set of String) The names of the key requests
+                      The names of the key requests
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   service:
-                    description: ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+                    description: |-
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               initProvider:
@@ -90,17 +96,23 @@ spec:
                   keyRequestIds:
                     additionalProperties:
                       type: string
-                    description: The ids of the key requests
+                    description: |-
+                      (Map of String) The ids of the key requests
+                      The ids of the key requests
                     type: object
                     x-kubernetes-map-type: granular
                   names:
-                    description: The names of the key requests
+                    description: |-
+                      (Set of String) The names of the key requests
+                      The names of the key requests
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   service:
-                    description: ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+                    description: |-
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               managementPolicies:
@@ -172,21 +184,28 @@ spec:
               atProvider:
                 properties:
                   id:
+                    description: (String) The ID of this resource.
                     type: string
                   keyRequestIds:
                     additionalProperties:
                       type: string
-                    description: The ids of the key requests
+                    description: |-
+                      (Map of String) The ids of the key requests
+                      The ids of the key requests
                     type: object
                     x-kubernetes-map-type: granular
                   names:
-                    description: The names of the key requests
+                    description: |-
+                      (Set of String) The names of the key requests
+                      The names of the key requests
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   service:
-                    description: ID of Dynatrace Service, eg. SERVICE-123ABC45678EFGH
+                    description: |-
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               conditions:

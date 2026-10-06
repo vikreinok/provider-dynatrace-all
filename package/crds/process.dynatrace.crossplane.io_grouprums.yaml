@@ -83,8 +83,8 @@ spec:
                     type: boolean
                   processGroupId:
                     description: |-
-                      PROCESS_GROUP-XXXXXXXXXXXXXXXX
-                      The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               initProvider:
@@ -111,8 +111,8 @@ spec:
                     type: boolean
                   processGroupId:
                     description: |-
-                      PROCESS_GROUP-XXXXXXXXXXXXXXXX
-                      The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               managementPolicies:
@@ -229,8 +229,8 @@ spec:
                     type: string
                   processGroupId:
                     description: |-
-                      PROCESS_GROUP-XXXXXXXXXXXXXXXX
-                      The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                 type: object
               conditions:

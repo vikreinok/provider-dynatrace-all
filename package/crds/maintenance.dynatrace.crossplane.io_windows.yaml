@@ -12,10 +12,10 @@ spec:
     - crossplane
     - managed
     - dynatrace
-    kind: Window
-    listKind: WindowList
+    kind: Windows
+    listKind: WindowsList
     plural: windows
-    singular: window
+    singular: windows
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -34,7 +34,7 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Window is the Schema for the Windows API. The resource
+        description: Windows is the Schema for the Windowss API. The resource
         properties:
           apiVersion:
             description: |-
@@ -54,7 +54,7 @@ spec:
           metadata:
             type: object
           spec:
-            description: WindowSpec defines the desired state of Window
+            description: WindowsSpec defines the desired state of Windows
             properties:
               deletionPolicy:
                 default: Delete
@@ -72,184 +72,129 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  autoDelete:
+                    description: |-
+                      (Boolean) When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                      When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                    type: boolean
                   description:
                     description: |-
-                      (String) A short description of the maintenance purpose
-                      A short description of the maintenance purpose
+                      (String) Description
+                      Description
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) The Maintenance Window is enabled or disabled
-                      The Maintenance Window is enabled or disabled
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
                     type: boolean
+                  filter:
+                    description: |-
+                      (String) DQL Filter
+                      DQL Filter
+                    type: string
                   name:
                     description: |-
-                      (String) The name of the maintenance window, displayed in the UI
-                      The name of the maintenance window, displayed in the UI
+                      (String) Name of the maintenance window
+                      Name of the maintenance window
                     type: string
-                  schedule:
+                  objectScopes:
                     description: |-
-                      (Block List, Max: 1) The schedule of the maintenance window (see below for nested schema)
-                      The schedule of the maintenance window
+                      (Block List, Max: 1) Object scopes (see below for nested schema)
+                      Object scopes
                     items:
                       properties:
-                        end:
+                        syntheticMonitors:
                           description: |-
-                            mm-dd HH:mm format
-                            The end date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        recurrence:
-                          description: |-
-                            (Block List, Max: 1) The recurrence of the maintenance window (see below for nested schema)
-                            The recurrence of the maintenance window
+                            (Block List, Min: 1, Max: 1) Synthetic monitors (see below for nested schema)
+                            Synthetic monitors
                           items:
                             properties:
-                              dayOfMonth:
+                              disableSyntheticMonitorFilter:
                                 description: |-
-                                  (Number) The day of the month for monthly maintenance.  The value of 31 is treated as the last day of the month for months that don't have a 31st day. The value of 30 is also treated as the last day of the month for February
-                                  The day of the month for monthly maintenance.  The value of `31` is treated as the last day of the month for months that don't have a 31st day. The value of `30` is also treated as the last day of the month for February
-                                type: number
-                              dayOfWeek:
-                                description: |-
-                                  (String) The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example THURSDAY
-                                  The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example `THURSDAY`
+                                  (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+                                  DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
                                 type: string
-                              durationMinutes:
+                              disableSyntheticMonitors:
                                 description: |-
-                                  (Number) The duration of the maintenance window in minutes
-                                  The duration of the maintenance window in minutes
-                                type: number
-                              startTime:
-                                description: |-
-                                  (String) The start time of the maintenance window in HH:mm format
-                                  The start time of the maintenance window in HH:mm format
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
-                                type: string
+                                  (Boolean) When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                  When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                type: boolean
                             type: object
                           type: array
-                        recurrenceType:
-                          description: |-
-                            (String) The type of the schedule recurrence. Possible values are DAILY, MONTHLY, ONCE and WEEKLY
-                            The type of the schedule recurrence. Possible values are `DAILY`, `MONTHLY`, `ONCE` and `WEEKLY`
-                          type: string
-                        start:
-                          description: |-
-                            mm-dd HH:mm format
-                            The start date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
-                        zoneId:
-                          description: |-
-                            (String) The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset UTC+01:00 format or the IANA Time Zone Database format (for example, Europe/Vienna)
-                            The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset `UTC+01:00` format or the IANA Time Zone Database format (for example, `Europe/Vienna`)
-                          type: string
                       type: object
                     type: array
-                  scope:
+                  schedule:
                     description: |-
-                      (Block List, Max: 1) the tiles this Dashboard consist of (see below for nested schema)
-                      the tiles this Dashboard consist of
+                      (Block List, Min: 1, Max: 1) Schedule definition (see below for nested schema)
+                      Schedule definition
                     items:
                       properties:
-                        entities:
+                        duration:
                           description: |-
-                            (Set of String) A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                            A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                          items:
-                            type: string
-                          type: array
-                          x-kubernetes-list-type: set
-                        matches:
+                            (Number) Duration of the maintenance window in minutes.
+                            Duration of the maintenance window in minutes.
+                          type: number
+                        timezone:
                           description: |-
-                            (Block List) A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies (see below for nested schema)
-                            A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies
+                            (String) Time zone
+                            Time zone
+                          type: string
+                        trigger:
+                          description: |-
+                            (Block List, Min: 1, Max: 1) Trigger definition. (see below for nested schema)
+                            Trigger definition.
                           items:
                             properties:
-                              mzId:
+                              once:
                                 description: |-
-                                  (String) The ID of a management zone to which the matched entities must belong
-                                  The ID of a management zone to which the matched entities must belong
-                                type: string
-                              tagCombination:
-                                description: |-
-                                  (String) The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                  The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                type: string
-                              tags:
-                                description: |-
-                                  (Block Set) The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables (see below for nested schema)
-                                  The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables
+                                  (Block List, Max: 1) Once Trigger (see below for nested schema)
+                                  Once Trigger
                                 items:
                                   properties:
-                                    context:
+                                    date:
                                       description: |-
-                                        (String) The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the CONTEXTLESS value
-                                        The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the `CONTEXTLESS` value
+                                        (String) Date for the once trigger.
+                                        Date for the once trigger.
                                       type: string
-                                    key:
+                                  type: object
+                                type: array
+                              recurring:
+                                description: |-
+                                  (Block List, Max: 1) Time trigger (see below for nested schema)
+                                  Time trigger
+                                items:
+                                  properties:
+                                    earliestStart:
                                       description: |-
-                                        (String) The key of the tag. Custom tags have the tag value here
-                                        The key of the tag. Custom tags have the tag value here
+                                        (String) Earliest start date for when the first instance of this maintenance window should be created.
+                                        Earliest start date for when the first instance of this maintenance window should be created.
                                       type: string
-                                    unknowns:
+                                    rule:
                                       description: |-
-                                        (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                        allows for configuring properties that are not explicitly supported by the current version of this provider
+                                        (String) Reference to rule which specifies on which days instance of this maintenance window should be created.
+                                        Reference to rule which specifies on which days instance of this maintenance window should be created.
                                       type: string
-                                    value:
+                                    time:
                                       description: |-
-                                        (String) The value of the tag. Not applicable to custom tags
-                                        The value of the tag. Not applicable to custom tags
+                                        (String) Time for the trigger.
+                                        Time for the trigger.
+                                      type: string
+                                    until:
+                                      description: |-
+                                        (String) Date after which instances of this recurring maintenance window should no longer be created.
+                                        Date after which instances of this recurring maintenance window should no longer be created.
                                       type: string
                                   type: object
                                 type: array
                               type:
                                 description: |-
-                                  (String) The type of the maintenance: planned or unplanned
-                                  The type of the Dynatrace entities (for example, hosts or services) you want to pick up by matching
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
+                                  (String) Type of trigger. Possible values: once, time
+                                  Type of trigger. Possible values: `once`, `time`
                                 type: string
                             type: object
                           type: array
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
                       type: object
                     type: array
-                  suppressSynthMonExec:
-                    description: |-
-                      (Boolean) Suppress execution of synthetic monitors during the maintenance
-                      Suppress execution of synthetic monitors during the maintenance
-                    type: boolean
-                  suppression:
-                    description: |-
-                      (String) The type of suppression of alerting and problem detection during the maintenance
-                      The type of suppression of alerting and problem detection during the maintenance
-                    type: string
-                  type:
-                    description: |-
-                      (String) The type of the maintenance: planned or unplanned
-                      The type of the maintenance: planned or unplanned
-                    type: string
-                  unknowns:
-                    description: |-
-                      (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                      allows for configuring properties that are not explicitly supported by the current version of this provider
-                    type: string
                 type: object
               initProvider:
                 description: |-
@@ -264,184 +209,129 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  autoDelete:
+                    description: |-
+                      (Boolean) When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                      When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                    type: boolean
                   description:
                     description: |-
-                      (String) A short description of the maintenance purpose
-                      A short description of the maintenance purpose
+                      (String) Description
+                      Description
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) The Maintenance Window is enabled or disabled
-                      The Maintenance Window is enabled or disabled
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
                     type: boolean
+                  filter:
+                    description: |-
+                      (String) DQL Filter
+                      DQL Filter
+                    type: string
                   name:
                     description: |-
-                      (String) The name of the maintenance window, displayed in the UI
-                      The name of the maintenance window, displayed in the UI
+                      (String) Name of the maintenance window
+                      Name of the maintenance window
                     type: string
-                  schedule:
+                  objectScopes:
                     description: |-
-                      (Block List, Max: 1) The schedule of the maintenance window (see below for nested schema)
-                      The schedule of the maintenance window
+                      (Block List, Max: 1) Object scopes (see below for nested schema)
+                      Object scopes
                     items:
                       properties:
-                        end:
+                        syntheticMonitors:
                           description: |-
-                            mm-dd HH:mm format
-                            The end date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        recurrence:
-                          description: |-
-                            (Block List, Max: 1) The recurrence of the maintenance window (see below for nested schema)
-                            The recurrence of the maintenance window
+                            (Block List, Min: 1, Max: 1) Synthetic monitors (see below for nested schema)
+                            Synthetic monitors
                           items:
                             properties:
-                              dayOfMonth:
+                              disableSyntheticMonitorFilter:
                                 description: |-
-                                  (Number) The day of the month for monthly maintenance.  The value of 31 is treated as the last day of the month for months that don't have a 31st day. The value of 30 is also treated as the last day of the month for February
-                                  The day of the month for monthly maintenance.  The value of `31` is treated as the last day of the month for months that don't have a 31st day. The value of `30` is also treated as the last day of the month for February
-                                type: number
-                              dayOfWeek:
-                                description: |-
-                                  (String) The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example THURSDAY
-                                  The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example `THURSDAY`
+                                  (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+                                  DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
                                 type: string
-                              durationMinutes:
+                              disableSyntheticMonitors:
                                 description: |-
-                                  (Number) The duration of the maintenance window in minutes
-                                  The duration of the maintenance window in minutes
-                                type: number
-                              startTime:
-                                description: |-
-                                  (String) The start time of the maintenance window in HH:mm format
-                                  The start time of the maintenance window in HH:mm format
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
-                                type: string
+                                  (Boolean) When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                  When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                type: boolean
                             type: object
                           type: array
-                        recurrenceType:
-                          description: |-
-                            (String) The type of the schedule recurrence. Possible values are DAILY, MONTHLY, ONCE and WEEKLY
-                            The type of the schedule recurrence. Possible values are `DAILY`, `MONTHLY`, `ONCE` and `WEEKLY`
-                          type: string
-                        start:
-                          description: |-
-                            mm-dd HH:mm format
-                            The start date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
-                        zoneId:
-                          description: |-
-                            (String) The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset UTC+01:00 format or the IANA Time Zone Database format (for example, Europe/Vienna)
-                            The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset `UTC+01:00` format or the IANA Time Zone Database format (for example, `Europe/Vienna`)
-                          type: string
                       type: object
                     type: array
-                  scope:
+                  schedule:
                     description: |-
-                      (Block List, Max: 1) the tiles this Dashboard consist of (see below for nested schema)
-                      the tiles this Dashboard consist of
+                      (Block List, Min: 1, Max: 1) Schedule definition (see below for nested schema)
+                      Schedule definition
                     items:
                       properties:
-                        entities:
+                        duration:
                           description: |-
-                            (Set of String) A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                            A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                          items:
-                            type: string
-                          type: array
-                          x-kubernetes-list-type: set
-                        matches:
+                            (Number) Duration of the maintenance window in minutes.
+                            Duration of the maintenance window in minutes.
+                          type: number
+                        timezone:
                           description: |-
-                            (Block List) A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies (see below for nested schema)
-                            A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies
+                            (String) Time zone
+                            Time zone
+                          type: string
+                        trigger:
+                          description: |-
+                            (Block List, Min: 1, Max: 1) Trigger definition. (see below for nested schema)
+                            Trigger definition.
                           items:
                             properties:
-                              mzId:
+                              once:
                                 description: |-
-                                  (String) The ID of a management zone to which the matched entities must belong
-                                  The ID of a management zone to which the matched entities must belong
-                                type: string
-                              tagCombination:
-                                description: |-
-                                  (String) The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                  The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                type: string
-                              tags:
-                                description: |-
-                                  (Block Set) The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables (see below for nested schema)
-                                  The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables
+                                  (Block List, Max: 1) Once Trigger (see below for nested schema)
+                                  Once Trigger
                                 items:
                                   properties:
-                                    context:
+                                    date:
                                       description: |-
-                                        (String) The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the CONTEXTLESS value
-                                        The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the `CONTEXTLESS` value
+                                        (String) Date for the once trigger.
+                                        Date for the once trigger.
                                       type: string
-                                    key:
+                                  type: object
+                                type: array
+                              recurring:
+                                description: |-
+                                  (Block List, Max: 1) Time trigger (see below for nested schema)
+                                  Time trigger
+                                items:
+                                  properties:
+                                    earliestStart:
                                       description: |-
-                                        (String) The key of the tag. Custom tags have the tag value here
-                                        The key of the tag. Custom tags have the tag value here
+                                        (String) Earliest start date for when the first instance of this maintenance window should be created.
+                                        Earliest start date for when the first instance of this maintenance window should be created.
                                       type: string
-                                    unknowns:
+                                    rule:
                                       description: |-
-                                        (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                        allows for configuring properties that are not explicitly supported by the current version of this provider
+                                        (String) Reference to rule which specifies on which days instance of this maintenance window should be created.
+                                        Reference to rule which specifies on which days instance of this maintenance window should be created.
                                       type: string
-                                    value:
+                                    time:
                                       description: |-
-                                        (String) The value of the tag. Not applicable to custom tags
-                                        The value of the tag. Not applicable to custom tags
+                                        (String) Time for the trigger.
+                                        Time for the trigger.
+                                      type: string
+                                    until:
+                                      description: |-
+                                        (String) Date after which instances of this recurring maintenance window should no longer be created.
+                                        Date after which instances of this recurring maintenance window should no longer be created.
                                       type: string
                                   type: object
                                 type: array
                               type:
                                 description: |-
-                                  (String) The type of the maintenance: planned or unplanned
-                                  The type of the Dynatrace entities (for example, hosts or services) you want to pick up by matching
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
+                                  (String) Type of trigger. Possible values: once, time
+                                  Type of trigger. Possible values: `once`, `time`
                                 type: string
                             type: object
                           type: array
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
                       type: object
                     type: array
-                  suppressSynthMonExec:
-                    description: |-
-                      (Boolean) Suppress execution of synthetic monitors during the maintenance
-                      Suppress execution of synthetic monitors during the maintenance
-                    type: boolean
-                  suppression:
-                    description: |-
-                      (String) The type of suppression of alerting and problem detection during the maintenance
-                      The type of suppression of alerting and problem detection during the maintenance
-                    type: string
-                  type:
-                    description: |-
-                      (String) The type of the maintenance: planned or unplanned
-                      The type of the maintenance: planned or unplanned
-                    type: string
-                  unknowns:
-                    description: |-
-                      (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                      allows for configuring properties that are not explicitly supported by the current version of this provider
-                    type: string
                 type: object
               managementPolicies:
                 default:
@@ -530,204 +420,157 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
+            - message: spec.forProvider.autoDelete is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.autoDelete)
+                || (has(self.initProvider) && has(self.initProvider.autoDelete))'
+            - message: spec.forProvider.enabled is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.enabled)
+                || (has(self.initProvider) && has(self.initProvider.enabled))'
+            - message: spec.forProvider.filter is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.filter)
+                || (has(self.initProvider) && has(self.initProvider.filter))'
             - message: spec.forProvider.name is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
                 || (has(self.initProvider) && has(self.initProvider.name))'
-            - message: spec.forProvider.suppression is a required parameter
+            - message: spec.forProvider.schedule is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.suppression)
-                || (has(self.initProvider) && has(self.initProvider.suppression))'
-            - message: spec.forProvider.type is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.type)
-                || (has(self.initProvider) && has(self.initProvider.type))'
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.schedule)
+                || (has(self.initProvider) && has(self.initProvider.schedule))'
           status:
-            description: WindowStatus defines the observed state of Window.
+            description: WindowsStatus defines the observed state of Windows.
             properties:
               atProvider:
                 properties:
+                  autoDelete:
+                    description: |-
+                      (Boolean) When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                      When enabled, this maintenance window configuration will be automatically deleted 30 days after the end of its last execution.
+                    type: boolean
                   description:
                     description: |-
-                      (String) A short description of the maintenance purpose
-                      A short description of the maintenance purpose
+                      (String) Description
+                      Description
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) The Maintenance Window is enabled or disabled
-                      The Maintenance Window is enabled or disabled
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
                     type: boolean
+                  filter:
+                    description: |-
+                      (String) DQL Filter
+                      DQL Filter
+                    type: string
                   id:
                     description: (String) The ID of this resource.
                     type: string
                   name:
                     description: |-
-                      (String) The name of the maintenance window, displayed in the UI
-                      The name of the maintenance window, displayed in the UI
+                      (String) Name of the maintenance window
+                      Name of the maintenance window
                     type: string
-                  schedule:
+                  objectScopes:
                     description: |-
-                      (Block List, Max: 1) The schedule of the maintenance window (see below for nested schema)
-                      The schedule of the maintenance window
+                      (Block List, Max: 1) Object scopes (see below for nested schema)
+                      Object scopes
                     items:
                       properties:
-                        end:
+                        syntheticMonitors:
                           description: |-
-                            mm-dd HH:mm format
-                            The end date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        recurrence:
-                          description: |-
-                            (Block List, Max: 1) The recurrence of the maintenance window (see below for nested schema)
-                            The recurrence of the maintenance window
+                            (Block List, Min: 1, Max: 1) Synthetic monitors (see below for nested schema)
+                            Synthetic monitors
                           items:
                             properties:
-                              dayOfMonth:
+                              disableSyntheticMonitorFilter:
                                 description: |-
-                                  (Number) The day of the month for monthly maintenance.  The value of 31 is treated as the last day of the month for months that don't have a 31st day. The value of 30 is also treated as the last day of the month for February
-                                  The day of the month for monthly maintenance.  The value of `31` is treated as the last day of the month for months that don't have a 31st day. The value of `30` is also treated as the last day of the month for February
-                                type: number
-                              dayOfWeek:
-                                description: |-
-                                  (String) The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example THURSDAY
-                                  The day of the week for weekly maintenance.  The format is the full name of the day in upper case, for example `THURSDAY`
+                                  (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+                                  DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
                                 type: string
-                              durationMinutes:
+                              disableSyntheticMonitors:
                                 description: |-
-                                  (Number) The duration of the maintenance window in minutes
-                                  The duration of the maintenance window in minutes
-                                type: number
-                              startTime:
-                                description: |-
-                                  (String) The start time of the maintenance window in HH:mm format
-                                  The start time of the maintenance window in HH:mm format
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
-                                type: string
+                                  (Boolean) When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                  When enabled, synthetic monitors matching the filter are paused during the maintenance window.
+                                type: boolean
                             type: object
                           type: array
-                        recurrenceType:
-                          description: |-
-                            (String) The type of the schedule recurrence. Possible values are DAILY, MONTHLY, ONCE and WEEKLY
-                            The type of the schedule recurrence. Possible values are `DAILY`, `MONTHLY`, `ONCE` and `WEEKLY`
-                          type: string
-                        start:
-                          description: |-
-                            mm-dd HH:mm format
-                            The start date and time of the maintenance window validity period in yyyy-mm-dd HH:mm format
-                          type: string
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
-                        zoneId:
-                          description: |-
-                            (String) The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset UTC+01:00 format or the IANA Time Zone Database format (for example, Europe/Vienna)
-                            The time zone of the start and end time. Default time zone is UTC. You can use either UTC offset `UTC+01:00` format or the IANA Time Zone Database format (for example, `Europe/Vienna`)
-                          type: string
                       type: object
                     type: array
-                  scope:
+                  schedule:
                     description: |-
-                      (Block List, Max: 1) the tiles this Dashboard consist of (see below for nested schema)
-                      the tiles this Dashboard consist of
+                      (Block List, Min: 1, Max: 1) Schedule definition (see below for nested schema)
+                      Schedule definition
                     items:
                       properties:
-                        entities:
+                        duration:
                           description: |-
-                            (Set of String) A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                            A list of Dynatrace entities (for example, hosts or services) to be included in the scope.  Allowed values are Dynatrace entity IDs
-                          items:
-                            type: string
-                          type: array
-                          x-kubernetes-list-type: set
-                        matches:
+                            (Number) Duration of the maintenance window in minutes.
+                            Duration of the maintenance window in minutes.
+                          type: number
+                        timezone:
                           description: |-
-                            (Block List) A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies (see below for nested schema)
-                            A list of matching rules for dynamic scope formation.  If several rules are set, the OR logic applies
+                            (String) Time zone
+                            Time zone
+                          type: string
+                        trigger:
+                          description: |-
+                            (Block List, Min: 1, Max: 1) Trigger definition. (see below for nested schema)
+                            Trigger definition.
                           items:
                             properties:
-                              mzId:
+                              once:
                                 description: |-
-                                  (String) The ID of a management zone to which the matched entities must belong
-                                  The ID of a management zone to which the matched entities must belong
-                                type: string
-                              tagCombination:
-                                description: |-
-                                  (String) The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                  The logic that applies when several tags are specified: AND/OR.  If not set, the OR logic is used
-                                type: string
-                              tags:
-                                description: |-
-                                  (Block Set) The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables (see below for nested schema)
-                                  The tag you want to use for matching.  You can use custom tags from the UI, AWS tags, Cloud Foundry tags, OpenShift/Kubernetes, and tags based on environment variables
+                                  (Block List, Max: 1) Once Trigger (see below for nested schema)
+                                  Once Trigger
                                 items:
                                   properties:
-                                    context:
+                                    date:
                                       description: |-
-                                        (String) The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the CONTEXTLESS value
-                                        The origin of the tag, such as AWS or Cloud Foundry. Custom tags use the `CONTEXTLESS` value
+                                        (String) Date for the once trigger.
+                                        Date for the once trigger.
                                       type: string
-                                    key:
+                                  type: object
+                                type: array
+                              recurring:
+                                description: |-
+                                  (Block List, Max: 1) Time trigger (see below for nested schema)
+                                  Time trigger
+                                items:
+                                  properties:
+                                    earliestStart:
                                       description: |-
-                                        (String) The key of the tag. Custom tags have the tag value here
-                                        The key of the tag. Custom tags have the tag value here
+                                        (String) Earliest start date for when the first instance of this maintenance window should be created.
+                                        Earliest start date for when the first instance of this maintenance window should be created.
                                       type: string
-                                    unknowns:
+                                    rule:
                                       description: |-
-                                        (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                        allows for configuring properties that are not explicitly supported by the current version of this provider
+                                        (String) Reference to rule which specifies on which days instance of this maintenance window should be created.
+                                        Reference to rule which specifies on which days instance of this maintenance window should be created.
                                       type: string
-                                    value:
+                                    time:
                                       description: |-
-                                        (String) The value of the tag. Not applicable to custom tags
-                                        The value of the tag. Not applicable to custom tags
+                                        (String) Time for the trigger.
+                                        Time for the trigger.
+                                      type: string
+                                    until:
+                                      description: |-
+                                        (String) Date after which instances of this recurring maintenance window should no longer be created.
+                                        Date after which instances of this recurring maintenance window should no longer be created.
                                       type: string
                                   type: object
                                 type: array
                               type:
                                 description: |-
-                                  (String) The type of the maintenance: planned or unplanned
-                                  The type of the Dynatrace entities (for example, hosts or services) you want to pick up by matching
-                                type: string
-                              unknowns:
-                                description: |-
-                                  (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                                  allows for configuring properties that are not explicitly supported by the current version of this provider
+                                  (String) Type of trigger. Possible values: once, time
+                                  Type of trigger. Possible values: `once`, `time`
                                 type: string
                             type: object
                           type: array
-                        unknowns:
-                          description: |-
-                            (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                            allows for configuring properties that are not explicitly supported by the current version of this provider
-                          type: string
                       type: object
                     type: array
-                  suppressSynthMonExec:
-                    description: |-
-                      (Boolean) Suppress execution of synthetic monitors during the maintenance
-                      Suppress execution of synthetic monitors during the maintenance
-                    type: boolean
-                  suppression:
-                    description: |-
-                      (String) The type of suppression of alerting and problem detection during the maintenance
-                      The type of suppression of alerting and problem detection during the maintenance
-                    type: string
-                  type:
-                    description: |-
-                      (String) The type of the maintenance: planned or unplanned
-                      The type of the maintenance: planned or unplanned
-                    type: string
-                  unknowns:
-                    description: |-
-                      (String) allows for configuring properties that are not explicitly supported by the current version of this provider
-                      allows for configuring properties that are not explicitly supported by the current version of this provider
-                    type: string
                 type: object
               conditions:
                 description: Conditions of the resource.

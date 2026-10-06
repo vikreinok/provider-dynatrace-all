@@ -31,17 +31,17 @@ type TrackingInitParameters struct {
 	// You can use the following placeholders to automatically insert values from the **Release monitoring** page in your query: `{NAME}`, `{VERSION}`, `{STAGE}`, `{PRODUCT}`.
 	Issuequery *string `json:"issuequery,omitempty" tf:"issuequery,omitempty"`
 
-	// (String) Possible Values: ERROR, INFO, RESOLVED
-	// Possible Values: `ERROR`, `INFO`, `RESOLVED`
+	// (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+	// Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
 	Issuetheme *string `json:"issuetheme,omitempty" tf:"issuetheme,omitempty"`
 
-	// (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-	// Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
+	// tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+	// Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
 	Issuetrackersystem *string `json:"issuetrackersystem,omitempty" tf:"issuetrackersystem,omitempty"`
 
-	// (String) Password
+	// (String, Sensitive) Password
 	// Password
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) Token
 	// Token
@@ -77,17 +77,13 @@ type TrackingObservation struct {
 	// You can use the following placeholders to automatically insert values from the **Release monitoring** page in your query: `{NAME}`, `{VERSION}`, `{STAGE}`, `{PRODUCT}`.
 	Issuequery *string `json:"issuequery,omitempty" tf:"issuequery,omitempty"`
 
-	// (String) Possible Values: ERROR, INFO, RESOLVED
-	// Possible Values: `ERROR`, `INFO`, `RESOLVED`
+	// (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+	// Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
 	Issuetheme *string `json:"issuetheme,omitempty" tf:"issuetheme,omitempty"`
 
-	// (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-	// Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
+	// tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+	// Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
 	Issuetrackersystem *string `json:"issuetrackersystem,omitempty" tf:"issuetrackersystem,omitempty"`
-
-	// (String) Password
-	// Password
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
 
 	// now.com/)
 	// For Jira, use the base URL (for example, https://jira.yourcompany.com); for GitHub, use the repository URL (for example, https://github.com/org/repo); for GitLab, use the specific project API for a single project (for example, https://gitlab.com/api/v4/projects/:projectId), and the specific group API for a multiple projects (for example, https://gitlab.com/api/v4/groups/:groupId); for ServiceNow, use your company instance URL (for example, https://yourinstance.service-now.com/)
@@ -120,20 +116,20 @@ type TrackingParameters struct {
 	// +kubebuilder:validation:Optional
 	Issuequery *string `json:"issuequery,omitempty" tf:"issuequery,omitempty"`
 
-	// (String) Possible Values: ERROR, INFO, RESOLVED
-	// Possible Values: `ERROR`, `INFO`, `RESOLVED`
+	// (String) Select the issue type to be displayed. Possible values: ERROR, INFO, RESOLVED
+	// Select the issue type to be displayed. Possible values: `ERROR`, `INFO`, `RESOLVED`
 	// +kubebuilder:validation:Optional
 	Issuetheme *string `json:"issuetheme,omitempty" tf:"issuetheme,omitempty"`
 
-	// (String) Possible Values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
-	// Possible Values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
+	// tracking system you want to query. Possible values: GITHUB, GITLAB, JIRA, JIRA_CLOUD, JIRA_ON_PREMISE, SERVICENOW
+	// Select the issue-tracking system you want to query. Possible values: `GITHUB`, `GITLAB`, `JIRA`, `JIRA_CLOUD`, `JIRA_ON_PREMISE`, `SERVICENOW`
 	// +kubebuilder:validation:Optional
 	Issuetrackersystem *string `json:"issuetrackersystem,omitempty" tf:"issuetrackersystem,omitempty"`
 
-	// (String) Password
+	// (String, Sensitive) Password
 	// Password
 	// +kubebuilder:validation:Optional
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) Token
 	// Token

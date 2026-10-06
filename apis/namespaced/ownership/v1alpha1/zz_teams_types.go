@@ -19,12 +19,12 @@ type AdditionalInformationAdditionalInformationInitParameters struct {
 	// Name
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
@@ -34,12 +34,12 @@ type AdditionalInformationAdditionalInformationObservation struct {
 	// Name
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
@@ -50,13 +50,13 @@ type AdditionalInformationAdditionalInformationParameters struct {
 	// +kubebuilder:validation:Optional
 	Key *string `json:"key" tf:"key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value" tf:"value,omitempty"`
 }
@@ -82,16 +82,16 @@ type AdditionalInformationParameters struct {
 
 type ContactDetailInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-	// Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+	// (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+	// Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
 	IntegrationType *string `json:"integrationType,omitempty" tf:"integration_type,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Jira []JiraInitParameters `json:"jira,omitempty" tf:"jira,omitempty"`
 
 	// (String) Team
@@ -102,23 +102,23 @@ type ContactDetailInitParameters struct {
 	// Channel
 	SlackChannel *string `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type ContactDetailObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-	// Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+	// (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+	// Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
 	IntegrationType *string `json:"integrationType,omitempty" tf:"integration_type,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Jira []JiraObservation `json:"jira,omitempty" tf:"jira,omitempty"`
 
 	// (String) Team
@@ -129,25 +129,25 @@ type ContactDetailObservation struct {
 	// Channel
 	SlackChannel *string `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type ContactDetailParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Possible Values: EMAIL, JIRA, MS_TEAMS, SLACK
-	// Possible Values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
+	// (String) Integration type. Possible values: EMAIL, JIRA, MS_TEAMS, SLACK
+	// Integration type. Possible values: `EMAIL`, `JIRA`, `MS_TEAMS`, `SLACK`
 	// +kubebuilder:validation:Optional
 	IntegrationType *string `json:"integrationType" tf:"integration_type,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Jira []JiraParameters `json:"jira,omitempty" tf:"jira,omitempty"`
 
@@ -161,8 +161,8 @@ type ContactDetailParameters struct {
 	// +kubebuilder:validation:Optional
 	SlackChannel *string `json:"slackChannel,omitempty" tf:"slack_channel,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
@@ -192,8 +192,8 @@ type JiraInitParameters struct {
 	// Default Assignee
 	DefaultAssignee *string `json:"defaultAssignee,omitempty" tf:"default_assignee,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Project *string `json:"project,omitempty" tf:"project,omitempty"`
 }
 
@@ -203,8 +203,8 @@ type JiraObservation struct {
 	// Default Assignee
 	DefaultAssignee *string `json:"defaultAssignee,omitempty" tf:"default_assignee,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Project *string `json:"project,omitempty" tf:"project,omitempty"`
 }
 
@@ -215,43 +215,43 @@ type JiraParameters struct {
 	// +kubebuilder:validation:Optional
 	DefaultAssignee *string `json:"defaultAssignee" tf:"default_assignee,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Project *string `json:"project" tf:"project,omitempty"`
 }
 
 type LinkInitParameters struct {
 
-	// (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-	// Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+	// (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+	// Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
 	LinkType *string `json:"linkType,omitempty" tf:"link_type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type LinkObservation struct {
 
-	// (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-	// Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+	// (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+	// Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
 	LinkType *string `json:"linkType,omitempty" tf:"link_type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type LinkParameters struct {
 
-	// (String) Possible Values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
-	// Possible Values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
+	// (String) Type. Possible values: DASHBOARD, DOCUMENTATION, HEALTH_APP, REPOSITORY, RUNBOOK, URL, WIKI
+	// Type. Possible values: `DASHBOARD`, `DOCUMENTATION`, `HEALTH_APP`, `REPOSITORY`, `RUNBOOK`, `URL`, `WIKI`
 	// +kubebuilder:validation:Optional
 	LinkType *string `json:"linkType" tf:"link_type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url" tf:"url,omitempty"`
 }

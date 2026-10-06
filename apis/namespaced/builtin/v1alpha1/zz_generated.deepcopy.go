@@ -377,6 +377,11 @@ func (in *ProcessMonitoringInitParameters) DeepCopyInto(out *ProcessMonitoringIn
 		*out = new(bool)
 		**out = **in
 	}
+	if in.JmcActivegatecommandlinetool != nil {
+		in, out := &in.JmcActivegatecommandlinetool, &out.JmcActivegatecommandlinetool
+		*out = new(bool)
+		**out = **in
+	}
 	if in.K8SCassandraoperator != nil {
 		in, out := &in.K8SCassandraoperator, &out.K8SCassandraoperator
 		*out = new(bool)
@@ -444,6 +449,11 @@ func (in *ProcessMonitoringInitParameters) DeepCopyInto(out *ProcessMonitoringIn
 	}
 	if in.PHPScript != nil {
 		in, out := &in.PHPScript, &out.PHPScript
+		*out = new(bool)
+		**out = **in
+	}
+	if in.PySupervisord != nil {
+		in, out := &in.PySupervisord, &out.PySupervisord
 		*out = new(bool)
 		**out = **in
 	}
@@ -834,6 +844,11 @@ func (in *ProcessMonitoringObservation) DeepCopyInto(out *ProcessMonitoringObser
 		*out = new(bool)
 		**out = **in
 	}
+	if in.JmcActivegatecommandlinetool != nil {
+		in, out := &in.JmcActivegatecommandlinetool, &out.JmcActivegatecommandlinetool
+		*out = new(bool)
+		**out = **in
+	}
 	if in.K8SCassandraoperator != nil {
 		in, out := &in.K8SCassandraoperator, &out.K8SCassandraoperator
 		*out = new(bool)
@@ -901,6 +916,11 @@ func (in *ProcessMonitoringObservation) DeepCopyInto(out *ProcessMonitoringObser
 	}
 	if in.PHPScript != nil {
 		in, out := &in.PHPScript, &out.PHPScript
+		*out = new(bool)
+		**out = **in
+	}
+	if in.PySupervisord != nil {
+		in, out := &in.PySupervisord, &out.PySupervisord
 		*out = new(bool)
 		**out = **in
 	}
@@ -1254,6 +1274,11 @@ func (in *ProcessMonitoringParameters) DeepCopyInto(out *ProcessMonitoringParame
 		*out = new(bool)
 		**out = **in
 	}
+	if in.JmcActivegatecommandlinetool != nil {
+		in, out := &in.JmcActivegatecommandlinetool, &out.JmcActivegatecommandlinetool
+		*out = new(bool)
+		**out = **in
+	}
 	if in.K8SCassandraoperator != nil {
 		in, out := &in.K8SCassandraoperator, &out.K8SCassandraoperator
 		*out = new(bool)
@@ -1321,6 +1346,11 @@ func (in *ProcessMonitoringParameters) DeepCopyInto(out *ProcessMonitoringParame
 	}
 	if in.PHPScript != nil {
 		in, out := &in.PHPScript, &out.PHPScript
+		*out = new(bool)
+		**out = **in
+	}
+	if in.PySupervisord != nil {
+		in, out := &in.PySupervisord, &out.PySupervisord
 		*out = new(bool)
 		**out = **in
 	}

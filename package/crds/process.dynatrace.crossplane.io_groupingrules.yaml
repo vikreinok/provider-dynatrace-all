@@ -1,0 +1,900 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: groupingrules.process.dynatrace.crossplane.io
+spec:
+  group: process.dynatrace.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - dynatrace
+    kind: GroupingRules
+    listKind: GroupingRulesList
+    plural: groupingrules
+    singular: groupingrules
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: GroupingRules is the Schema for the GroupingRuless API. The resource
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: GroupingRulesSpec defines the desired state of GroupingRules
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  customTechnologyName:
+                    description: |-
+                      stack, infrastructure and discovery modes.
+                      Note: Reported only in full-stack, infrastructure and discovery modes.
+                    type: string
+                  enabled:
+                    description: |-
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
+                    type: boolean
+                  insertAfter:
+                    description: |-
+                      (String) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                    type: string
+                  pgExtraction:
+                    description: |-
+                      (Block List, Min: 1, Max: 1) Define process groups and processes. (see below for nested schema)
+                      Define process groups and processes.
+                    items:
+                      properties:
+                        processGroupExtraction:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              detection:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. At least one rule must be defined. (see below for nested schema)
+                                  ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. **At least one rule must be defined.**
+                                items:
+                                  properties:
+                                    detectionCondition:
+                                      description: '(Block List, Min: 1) (see below
+                                        for nested schema)'
+                                      items:
+                                        properties:
+                                          caseSensitive:
+                                            description: |-
+                                              (Boolean) When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                              When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                            type: boolean
+                                          condition:
+                                            description: |-
+                                              $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $eq(svc.exe) – Matches if svc.exe matches the process property value exactly.
+                                              - $prefix(svc) – Matches if app matches the prefix of the process property value.
+                                              - $suffix(svc.py) – Matches if svc.py matches the suffix of the process property value.
+
+                                              For example, $suffix(svc.py) would detect processes named loyaltysvc.py and paymentssvc.py.
+
+                                              For more details, see [documentation](https://dt-url.net/j142w57).
+                                            type: string
+                                          name:
+                                            description: |-
+                                              (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                              If Dynatrace detects this property at startup of a process, it will be matched to this grouping rule.
+                                            type: string
+                                          property:
+                                            description: |-
+                                              (String) 2.1. Property
+                                              2.1. Property
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              name:
+                                description: |-
+                                  (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                  When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                type: string
+                              pgIdSource:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 3. Define grouping rules
+                                  3.1. Process group id source (see below for nested schema)
+                                  ### 3. Define grouping rules
+                                  **3.1. Process group id source**
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    id:
+                                      description: |-
+                                        (String) The ID of this resource.
+                                        This identifier is used by Dynatrace to recognize this process group.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.1.2. Property
+                                      type: string
+                                    standaloneRule:
+                                      description: |-
+                                        (Boolean) Valid only for deep monitored processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+                                        Valid only for **deep monitored** processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+
+                                        If this option is not selected, this rule contributes to the default Dynatrace process group detection.
+
+                                        [See our help page for examples.](https://dt-url.net/1722wrz)
+                                      type: boolean
+                                    type:
+                                      description: |-
+                                        (String) Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: CUSTOM, EXISTING
+                                        Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: `CUSTOM`, `EXISTING`
+                                      type: string
+                                  type: object
+                                type: array
+                              pgiIdSource:
+                                description: |-
+                                  (Block List, Max: 1) 3.2. Process id source
+                                  **3.2. Process id source (optional)**
+
+                                  Define a property that should be used to identify your process.
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups more granular.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.2.1. Property
+                                      type: string
+                                  type: object
+                                type: array
+                              processType:
+                                description: |-
+                                  (String) Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: PROCESS_TYPE_APACHE_HTTPD, PROCESS_TYPE_GLASSFISH, PROCESS_TYPE_GO, PROCESS_TYPE_IBM_CICS_REGION, PROCESS_TYPE_IBM_IMS_CONTROL, PROCESS_TYPE_IBM_IMS_MPR, PROCESS_TYPE_IIS_APP_POOL, PROCESS_TYPE_JAVA, PROCESS_TYPE_JBOSS, PROCESS_TYPE_NGINX, PROCESS_TYPE_NODE_JS, PROCESS_TYPE_PHP, PROCESS_TYPE_RUBY, PROCESS_TYPE_TOMCAT, PROCESS_TYPE_WEBLOGIC, PROCESS_TYPE_WEBSPHERE
+                                  Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: `PROCESS_TYPE_APACHE_HTTPD`, `PROCESS_TYPE_GLASSFISH`, `PROCESS_TYPE_GO`, `PROCESS_TYPE_IBM_CICS_REGION`, `PROCESS_TYPE_IBM_IMS_CONTROL`, `PROCESS_TYPE_IBM_IMS_MPR`, `PROCESS_TYPE_IIS_APP_POOL`, `PROCESS_TYPE_JAVA`, `PROCESS_TYPE_JBOSS`, `PROCESS_TYPE_NGINX`, `PROCESS_TYPE_NODE_JS`, `PROCESS_TYPE_PHP`, `PROCESS_TYPE_RUBY`, `PROCESS_TYPE_TOMCAT`, `PROCESS_TYPE_WEBLOGIC`, `PROCESS_TYPE_WEBSPHERE`
+                                type: string
+                              report:
+                                description: |-
+                                  meaning deep monitored or with high resource usage. Possible values: always, auto, never
+                                  Auto reports only processes which are important - meaning deep monitored or with high resource usage. Possible values: `always`, `auto`, `never`
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  scope:
+                    description: |-
+                      (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                      The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  customTechnologyName:
+                    description: |-
+                      stack, infrastructure and discovery modes.
+                      Note: Reported only in full-stack, infrastructure and discovery modes.
+                    type: string
+                  enabled:
+                    description: |-
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
+                    type: boolean
+                  insertAfter:
+                    description: |-
+                      (String) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                    type: string
+                  pgExtraction:
+                    description: |-
+                      (Block List, Min: 1, Max: 1) Define process groups and processes. (see below for nested schema)
+                      Define process groups and processes.
+                    items:
+                      properties:
+                        processGroupExtraction:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              detection:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. At least one rule must be defined. (see below for nested schema)
+                                  ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. **At least one rule must be defined.**
+                                items:
+                                  properties:
+                                    detectionCondition:
+                                      description: '(Block List, Min: 1) (see below
+                                        for nested schema)'
+                                      items:
+                                        properties:
+                                          caseSensitive:
+                                            description: |-
+                                              (Boolean) When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                              When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                            type: boolean
+                                          condition:
+                                            description: |-
+                                              $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $eq(svc.exe) – Matches if svc.exe matches the process property value exactly.
+                                              - $prefix(svc) – Matches if app matches the prefix of the process property value.
+                                              - $suffix(svc.py) – Matches if svc.py matches the suffix of the process property value.
+
+                                              For example, $suffix(svc.py) would detect processes named loyaltysvc.py and paymentssvc.py.
+
+                                              For more details, see [documentation](https://dt-url.net/j142w57).
+                                            type: string
+                                          name:
+                                            description: |-
+                                              (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                              If Dynatrace detects this property at startup of a process, it will be matched to this grouping rule.
+                                            type: string
+                                          property:
+                                            description: |-
+                                              (String) 2.1. Property
+                                              2.1. Property
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              name:
+                                description: |-
+                                  (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                  When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                type: string
+                              pgIdSource:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 3. Define grouping rules
+                                  3.1. Process group id source (see below for nested schema)
+                                  ### 3. Define grouping rules
+                                  **3.1. Process group id source**
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    id:
+                                      description: |-
+                                        (String) The ID of this resource.
+                                        This identifier is used by Dynatrace to recognize this process group.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.1.2. Property
+                                      type: string
+                                    standaloneRule:
+                                      description: |-
+                                        (Boolean) Valid only for deep monitored processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+                                        Valid only for **deep monitored** processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+
+                                        If this option is not selected, this rule contributes to the default Dynatrace process group detection.
+
+                                        [See our help page for examples.](https://dt-url.net/1722wrz)
+                                      type: boolean
+                                    type:
+                                      description: |-
+                                        (String) Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: CUSTOM, EXISTING
+                                        Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: `CUSTOM`, `EXISTING`
+                                      type: string
+                                  type: object
+                                type: array
+                              pgiIdSource:
+                                description: |-
+                                  (Block List, Max: 1) 3.2. Process id source
+                                  **3.2. Process id source (optional)**
+
+                                  Define a property that should be used to identify your process.
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups more granular.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.2.1. Property
+                                      type: string
+                                  type: object
+                                type: array
+                              processType:
+                                description: |-
+                                  (String) Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: PROCESS_TYPE_APACHE_HTTPD, PROCESS_TYPE_GLASSFISH, PROCESS_TYPE_GO, PROCESS_TYPE_IBM_CICS_REGION, PROCESS_TYPE_IBM_IMS_CONTROL, PROCESS_TYPE_IBM_IMS_MPR, PROCESS_TYPE_IIS_APP_POOL, PROCESS_TYPE_JAVA, PROCESS_TYPE_JBOSS, PROCESS_TYPE_NGINX, PROCESS_TYPE_NODE_JS, PROCESS_TYPE_PHP, PROCESS_TYPE_RUBY, PROCESS_TYPE_TOMCAT, PROCESS_TYPE_WEBLOGIC, PROCESS_TYPE_WEBSPHERE
+                                  Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: `PROCESS_TYPE_APACHE_HTTPD`, `PROCESS_TYPE_GLASSFISH`, `PROCESS_TYPE_GO`, `PROCESS_TYPE_IBM_CICS_REGION`, `PROCESS_TYPE_IBM_IMS_CONTROL`, `PROCESS_TYPE_IBM_IMS_MPR`, `PROCESS_TYPE_IIS_APP_POOL`, `PROCESS_TYPE_JAVA`, `PROCESS_TYPE_JBOSS`, `PROCESS_TYPE_NGINX`, `PROCESS_TYPE_NODE_JS`, `PROCESS_TYPE_PHP`, `PROCESS_TYPE_RUBY`, `PROCESS_TYPE_TOMCAT`, `PROCESS_TYPE_WEBLOGIC`, `PROCESS_TYPE_WEBSPHERE`
+                                type: string
+                              report:
+                                description: |-
+                                  meaning deep monitored or with high resource usage. Possible values: always, auto, never
+                                  Auto reports only processes which are important - meaning deep monitored or with high resource usage. Possible values: `always`, `auto`, `never`
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  scope:
+                    description: |-
+                      (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                      The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.enabled is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.enabled)
+                || (has(self.initProvider) && has(self.initProvider.enabled))'
+            - message: spec.forProvider.pgExtraction is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.pgExtraction)
+                || (has(self.initProvider) && has(self.initProvider.pgExtraction))'
+          status:
+            description: GroupingRulesStatus defines the observed state of GroupingRules.
+            properties:
+              atProvider:
+                properties:
+                  customTechnologyName:
+                    description: |-
+                      stack, infrastructure and discovery modes.
+                      Note: Reported only in full-stack, infrastructure and discovery modes.
+                    type: string
+                  enabled:
+                    description: |-
+                      (Boolean) This setting is enabled (true) or disabled (false)
+                      This setting is enabled (`true`) or disabled (`false`)
+                    type: boolean
+                  id:
+                    description: (String) The ID of this resource.
+                    type: string
+                  insertAfter:
+                    description: |-
+                      (String) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
+                    type: string
+                  pgExtraction:
+                    description: |-
+                      (Block List, Min: 1, Max: 1) Define process groups and processes. (see below for nested schema)
+                      Define process groups and processes.
+                    items:
+                      properties:
+                        processGroupExtraction:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
+                          items:
+                            properties:
+                              detection:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. At least one rule must be defined. (see below for nested schema)
+                                  ### 2. Define detection rules
+                                  Define process detection rules to select processes on which this rule will apply to. **At least one rule must be defined.**
+                                items:
+                                  properties:
+                                    detectionCondition:
+                                      description: '(Block List, Min: 1) (see below
+                                        for nested schema)'
+                                      items:
+                                        properties:
+                                          caseSensitive:
+                                            description: |-
+                                              (Boolean) When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                              When enabled, matching conditions are case sensitive. When disabled, matching conditions are case insensitive
+                                            type: boolean
+                                          condition:
+                                            description: |-
+                                              $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $contains(svc) – Matches if svc appears anywhere in the process property value.
+                                              - $eq(svc.exe) – Matches if svc.exe matches the process property value exactly.
+                                              - $prefix(svc) – Matches if app matches the prefix of the process property value.
+                                              - $suffix(svc.py) – Matches if svc.py matches the suffix of the process property value.
+
+                                              For example, $suffix(svc.py) would detect processes named loyaltysvc.py and paymentssvc.py.
+
+                                              For more details, see [documentation](https://dt-url.net/j142w57).
+                                            type: string
+                                          name:
+                                            description: |-
+                                              (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                              If Dynatrace detects this property at startup of a process, it will be matched to this grouping rule.
+                                            type: string
+                                          property:
+                                            description: |-
+                                              (String) 2.1. Property
+                                              2.1. Property
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              name:
+                                description: |-
+                                  (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                  When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                type: string
+                              pgIdSource:
+                                description: |-
+                                  (Block List, Min: 1, Max: 1) ### 3. Define grouping rules
+                                  3.1. Process group id source (see below for nested schema)
+                                  ### 3. Define grouping rules
+                                  **3.1. Process group id source**
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    id:
+                                      description: |-
+                                        (String) The ID of this resource.
+                                        This identifier is used by Dynatrace to recognize this process group.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.1.2. Property
+                                      type: string
+                                    standaloneRule:
+                                      description: |-
+                                        (Boolean) Valid only for deep monitored processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+                                        Valid only for **deep monitored** processes.. If this option is selected, the default Dynatrace behavior is disabled for the detected processes. Only this rule is used to separate the process group.
+
+                                        If this option is not selected, this rule contributes to the default Dynatrace process group detection.
+
+                                        [See our help page for examples.](https://dt-url.net/1722wrz)
+                                      type: boolean
+                                    type:
+                                      description: |-
+                                        (String) Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: CUSTOM, EXISTING
+                                        Pick which property should be used to identify your process group. You can pick a custom variable or pick an existing process property. Possible values: `CUSTOM`, `EXISTING`
+                                      type: string
+                                  type: object
+                                type: array
+                              pgiIdSource:
+                                description: |-
+                                  (Block List, Max: 1) 3.2. Process id source
+                                  **3.2. Process id source (optional)**
+
+                                  Define a property that should be used to identify your process.
+                                items:
+                                  properties:
+                                    advancedSettings:
+                                      description: |-
+                                        (Block List, Max: 1) Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        Set advanced options to customize delimiters and control how property values are processed.. Consider an environment with processes such as:
+                                        * `python myScript.py --env=prod12 --id=12`
+                                        * `python myScript.py --env=dev2 --id=2`
+                                        * etc.
+
+                                        To group production *(prod)* and development *(dev)* processes together you could use Command line property with:
+                                        * **Delimiter** from `--env=` to `--id` to extract `prod12 ` and `dev2 `
+                                        * Enable **Ignore numbers** to transform `prod12` to `prod*` and `dev2` to `dev*`.
+                                      items:
+                                        properties:
+                                          from:
+                                            description: |-
+                                              (String) Delimit from
+                                              Delimit from (optional)
+                                            type: string
+                                          ignoreNumbers:
+                                            description: |-
+                                              (Boolean) (e.g. versions, hex, dates, and build numbers)
+                                              (e.g. versions, hex, dates, and build numbers)
+                                            type: boolean
+                                          to:
+                                            description: |-
+                                              (String) Delimit to
+                                              Delimit to (optional)
+                                            type: string
+                                        type: object
+                                      type: array
+                                    name:
+                                      description: |-
+                                        (String) When this field is empty, OneAgent will automatically assign the process group name based on process type and properties like executable name. If you expect that multiple processes will be matched by the rule, it is highly recommended that you fill this field because it is unspecified which process will be used as the group name source.
+                                        If Dynatrace detects this property at startup of a process, it will use its value to identify process groups more granular.
+                                      type: string
+                                    property:
+                                      description: |-
+                                        (String) 2.1. Property
+                                        3.2.1. Property
+                                      type: string
+                                  type: object
+                                type: array
+                              processType:
+                                description: |-
+                                  (String) Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: PROCESS_TYPE_APACHE_HTTPD, PROCESS_TYPE_GLASSFISH, PROCESS_TYPE_GO, PROCESS_TYPE_IBM_CICS_REGION, PROCESS_TYPE_IBM_IMS_CONTROL, PROCESS_TYPE_IBM_IMS_MPR, PROCESS_TYPE_IIS_APP_POOL, PROCESS_TYPE_JAVA, PROCESS_TYPE_JBOSS, PROCESS_TYPE_NGINX, PROCESS_TYPE_NODE_JS, PROCESS_TYPE_PHP, PROCESS_TYPE_RUBY, PROCESS_TYPE_TOMCAT, PROCESS_TYPE_WEBLOGIC, PROCESS_TYPE_WEBSPHERE
+                                  Note: Not all types can be detected at startup.. Restrict this rule to specific process types to avoid mixing deep monitored properties leading to confusing results. Possible values: `PROCESS_TYPE_APACHE_HTTPD`, `PROCESS_TYPE_GLASSFISH`, `PROCESS_TYPE_GO`, `PROCESS_TYPE_IBM_CICS_REGION`, `PROCESS_TYPE_IBM_IMS_CONTROL`, `PROCESS_TYPE_IBM_IMS_MPR`, `PROCESS_TYPE_IIS_APP_POOL`, `PROCESS_TYPE_JAVA`, `PROCESS_TYPE_JBOSS`, `PROCESS_TYPE_NGINX`, `PROCESS_TYPE_NODE_JS`, `PROCESS_TYPE_PHP`, `PROCESS_TYPE_RUBY`, `PROCESS_TYPE_TOMCAT`, `PROCESS_TYPE_WEBLOGIC`, `PROCESS_TYPE_WEBSPHERE`
+                                type: string
+                              report:
+                                description: |-
+                                  meaning deep monitored or with high resource usage. Possible values: always, auto, never
+                                  Auto reports only processes which are important - meaning deep monitored or with high resource usage. Possible values: `always`, `auto`, `never`
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  scope:
+                    description: |-
+                      (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                      The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

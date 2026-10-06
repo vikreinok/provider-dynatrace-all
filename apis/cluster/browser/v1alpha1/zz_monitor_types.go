@@ -119,7 +119,7 @@ type BandwidthInitParameters struct {
 	// The latency of the network, in milliseconds
 	Latency *float64 `json:"latency,omitempty" tf:"latency,omitempty"`
 
-	// (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+	// , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
 	// The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
 	NetworkType *string `json:"networkType,omitempty" tf:"network_type,omitempty"`
 
@@ -138,7 +138,7 @@ type BandwidthObservation struct {
 	// The latency of the network, in milliseconds
 	Latency *float64 `json:"latency,omitempty" tf:"latency,omitempty"`
 
-	// (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+	// , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
 	// The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
 	NetworkType *string `json:"networkType,omitempty" tf:"network_type,omitempty"`
 
@@ -159,7 +159,7 @@ type BandwidthParameters struct {
 	// +kubebuilder:validation:Optional
 	Latency *float64 `json:"latency,omitempty" tf:"latency,omitempty"`
 
-	// (String) The type of the preconfigured network—when editing in the browser, press Crtl+Spacebar to see the list of available networks
+	// , or all of latency, download, and upload (mutually exclusive). (see below for nested schema)
 	// The type of the preconfigured network—when editing in the browser, press `Crtl+Spacebar` to see the list of available networks
 	// +kubebuilder:validation:Optional
 	NetworkType *string `json:"networkType,omitempty" tf:"network_type,omitempty"`
@@ -236,7 +236,8 @@ type ConfigurationInitParameters struct {
 	// (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	// The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	//
-	// If not set, then the Desktop preconfigured device is used
+	// If not set, then the Desktop preconfigured device is used.
+	// Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
 	Bandwidth []BandwidthInitParameters `json:"bandwidth,omitempty" tf:"bandwidth,omitempty"`
 
 	// (Set of String) Block these URLs
@@ -292,7 +293,8 @@ type ConfigurationObservation struct {
 	// (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	// The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	//
-	// If not set, then the Desktop preconfigured device is used
+	// If not set, then the Desktop preconfigured device is used.
+	// Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
 	Bandwidth []BandwidthObservation `json:"bandwidth,omitempty" tf:"bandwidth,omitempty"`
 
 	// (Set of String) Block these URLs
@@ -348,7 +350,8 @@ type ConfigurationParameters struct {
 	// (Block List, Max: 1) The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	// The emulated device of the monitor—holds either the parameters of the custom device or the name and orientation of the preconfigured device.
 	//
-	// If not set, then the Desktop preconfigured device is used
+	// If not set, then the Desktop preconfigured device is used.
+	// Set either `network_type`, or all of `latency`, `download`, and `upload` (mutually exclusive).
 	// +kubebuilder:validation:Optional
 	Bandwidth []BandwidthParameters `json:"bandwidth,omitempty" tf:"bandwidth,omitempty"`
 
@@ -1336,10 +1339,8 @@ type JavascriptWaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -1351,7 +1352,7 @@ type JavascriptWaitValidationInitParameters struct {
 	Target []JavascriptWaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -1361,10 +1362,8 @@ type JavascriptWaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -1376,7 +1375,7 @@ type JavascriptWaitValidationObservation struct {
 	Target []JavascriptWaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -1387,10 +1386,8 @@ type JavascriptWaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -1405,7 +1402,7 @@ type JavascriptWaitValidationParameters struct {
 	Target []JavascriptWaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -1786,10 +1783,8 @@ type KeystrokesWaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -1801,7 +1796,7 @@ type KeystrokesWaitValidationInitParameters struct {
 	Target []KeystrokesWaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -1811,10 +1806,8 @@ type KeystrokesWaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -1826,7 +1819,7 @@ type KeystrokesWaitValidationObservation struct {
 	Target []KeystrokesWaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -1837,10 +1830,8 @@ type KeystrokesWaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -1855,7 +1846,7 @@ type KeystrokesWaitValidationParameters struct {
 	Target []KeystrokesWaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -2426,10 +2417,8 @@ type NavigateValidateValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -2441,7 +2430,7 @@ type NavigateValidateValidationInitParameters struct {
 	Target []NavigateValidateValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -2451,10 +2440,8 @@ type NavigateValidateValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -2466,7 +2453,7 @@ type NavigateValidateValidationObservation struct {
 	Target []NavigateValidateValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -2477,10 +2464,8 @@ type NavigateValidateValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -2495,7 +2480,7 @@ type NavigateValidateValidationParameters struct {
 	Target []NavigateValidateValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -2665,10 +2650,8 @@ type NavigateWaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -2680,7 +2663,7 @@ type NavigateWaitValidationInitParameters struct {
 	Target []NavigateWaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -2690,10 +2673,8 @@ type NavigateWaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -2705,7 +2686,7 @@ type NavigateWaitValidationObservation struct {
 	Target []NavigateWaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -2716,10 +2697,8 @@ type NavigateWaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -2734,7 +2713,7 @@ type NavigateWaitValidationParameters struct {
 	Target []NavigateWaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -3181,10 +3160,8 @@ type SelectValidateValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3196,7 +3173,7 @@ type SelectValidateValidationInitParameters struct {
 	Target []SelectValidateValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3206,10 +3183,8 @@ type SelectValidateValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3221,7 +3196,7 @@ type SelectValidateValidationObservation struct {
 	Target []SelectValidateValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3232,10 +3207,8 @@ type SelectValidateValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -3250,7 +3223,7 @@ type SelectValidateValidationParameters struct {
 	Target []SelectValidateValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -3420,10 +3393,8 @@ type SelectWaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3435,7 +3406,7 @@ type SelectWaitValidationInitParameters struct {
 	Target []SelectWaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3445,10 +3416,8 @@ type SelectWaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3460,7 +3429,7 @@ type SelectWaitValidationObservation struct {
 	Target []SelectWaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3471,10 +3440,8 @@ type SelectWaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -3489,7 +3456,7 @@ type SelectWaitValidationParameters struct {
 	Target []SelectWaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -3890,10 +3857,8 @@ type TapValidateValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3905,7 +3870,7 @@ type TapValidateValidationInitParameters struct {
 	Target []TapValidateValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3915,10 +3880,8 @@ type TapValidateValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -3930,7 +3893,7 @@ type TapValidateValidationObservation struct {
 	Target []TapValidateValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -3941,10 +3904,8 @@ type TapValidateValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -3959,7 +3920,7 @@ type TapValidateValidationParameters struct {
 	Target []TapValidateValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -4129,10 +4090,8 @@ type TapWaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4144,7 +4103,7 @@ type TapWaitValidationInitParameters struct {
 	Target []TapWaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4154,10 +4113,8 @@ type TapWaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4169,7 +4126,7 @@ type TapWaitValidationObservation struct {
 	Target []TapWaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4180,10 +4137,8 @@ type TapWaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -4198,7 +4153,7 @@ type TapWaitValidationParameters struct {
 	Target []TapWaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -4590,10 +4545,8 @@ type ValidateValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4605,7 +4558,7 @@ type ValidateValidationInitParameters struct {
 	Target []ValidateValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4615,10 +4568,8 @@ type ValidateValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4630,7 +4581,7 @@ type ValidateValidationObservation struct {
 	Target []ValidateValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4641,10 +4592,8 @@ type ValidateValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -4659,7 +4608,7 @@ type ValidateValidationParameters struct {
 	Target []ValidateValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -4762,10 +4711,8 @@ type ValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4777,7 +4724,7 @@ type ValidationInitParameters struct {
 	Target []ValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4787,10 +4734,8 @@ type ValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -4802,7 +4747,7 @@ type ValidationObservation struct {
 	Target []ValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -4813,10 +4758,8 @@ type ValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -4831,7 +4774,7 @@ type ValidationParameters struct {
 	Target []ValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -5075,10 +5018,8 @@ type WaitValidationInitParameters struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -5090,7 +5031,7 @@ type WaitValidationInitParameters struct {
 	Target []WaitValidationTargetInitParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -5100,10 +5041,8 @@ type WaitValidationObservation struct {
 	// The condition of the validation. `false` means the validation succeeds if the specified content/element is found. `true` means the validation fails if the specified content/element is found
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
 	// (Boolean) Defines whether match is plain text (false) or a regular expression (true)
@@ -5115,7 +5054,7 @@ type WaitValidationObservation struct {
 	Target []WaitValidationTargetObservation `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -5126,10 +5065,8 @@ type WaitValidationParameters struct {
 	// +kubebuilder:validation:Optional
 	FailIfFound *bool `json:"failIfFound,omitempty" tf:"fail_if_found,omitempty"`
 
-	// (String) The content to look for on the page.
-	// Regular expressions are allowed. In that case set isRegex as true. Required for content_match, optional for element_match.
-	// The content to look for on the page.
-	// Regular expressions are allowed. In that case set `isRegex` as `true`. Required for `content_match`, optional for `element_match`.
+	// (String) The content to look for on the page. Regular expressions are allowed. In that case set regex as true. Required for content_match and text_match, optional for element_match.
+	// The content to look for on the page. Regular expressions are allowed. In that case set `regex` as `true`. Required for `content_match` and `text_match`, optional for `element_match`.
 	// +kubebuilder:validation:Optional
 	Match *string `json:"match,omitempty" tf:"match,omitempty"`
 
@@ -5144,7 +5081,7 @@ type WaitValidationParameters struct {
 	Target []WaitValidationTargetParameters `json:"target,omitempty" tf:"target,omitempty"`
 
 	// (String) The type of the threshold: TOTAL (total loading time) or ACTION (action loading time)
-	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element).
+	// The goal of the validation. `content_match` (check page for the specific content. Not allowed for validation inside of wait condition), `element_match` (check page for the specific element), `text_match` (check page for the specific text).
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }

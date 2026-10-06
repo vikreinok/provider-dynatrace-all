@@ -54,8 +54,8 @@ type AppKeyPerformanceXhrInitParameters struct {
 	// If the selected key performance metric is not detected, the **User action duration** metric is used instead.
 	FallbackThresholds []AppKeyPerformanceXhrFallbackThresholdsInitParameters `json:"fallbackThresholds,omitempty" tf:"fallback_thresholds,omitempty"`
 
-	// (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-	// Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+	// (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+	// Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
 	Kpm *string `json:"kpm,omitempty" tf:"kpm,omitempty"`
 
 	// (String) The scope of this setting (APPLICATION_METHOD, APPLICATION)
@@ -76,8 +76,8 @@ type AppKeyPerformanceXhrObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-	// Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+	// (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+	// Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
 	Kpm *string `json:"kpm,omitempty" tf:"kpm,omitempty"`
 
 	// (String) The scope of this setting (APPLICATION_METHOD, APPLICATION)
@@ -96,8 +96,8 @@ type AppKeyPerformanceXhrParameters struct {
 	// +kubebuilder:validation:Optional
 	FallbackThresholds []AppKeyPerformanceXhrFallbackThresholdsParameters `json:"fallbackThresholds,omitempty" tf:"fallback_thresholds,omitempty"`
 
-	// (String) Possible Values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
-	// Possible Values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
+	// (String) Key performance metric. Possible values: RESPONSE_END, RESPONSE_START, USER_ACTION_DURATION, VISUALLY_COMPLETE
+	// Key performance metric. Possible values: `RESPONSE_END`, `RESPONSE_START`, `USER_ACTION_DURATION`, `VISUALLY_COMPLETE`
 	// +kubebuilder:validation:Optional
 	Kpm *string `json:"kpm,omitempty" tf:"kpm,omitempty"`
 

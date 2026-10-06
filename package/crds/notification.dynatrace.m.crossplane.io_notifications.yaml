@@ -99,11 +99,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The password for the Ansible Tower account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         unknowns:
                           description: |-
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -242,11 +251,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The password for the Jira profile
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         projectKey:
                           description: |-
                             (String) The project key of the Jira issue to be created by this notification
@@ -290,11 +308,20 @@ spec:
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
                           type: string
-                        apiKey:
+                        apiKeySecretRef:
                           description: |-
-                            (String) The API key to access OpsGenie
+                            (String, Sensitive) The API key to access OpsGenie
                             The API key to access OpsGenie
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         domain:
                           description: |-
                             (String) The region domain of the OpsGenie
@@ -343,11 +370,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        serviceApiKey:
+                        serviceApiKeySecretRef:
                           description: |-
-                            (String) The API key to access PagerDuty
+                            (String, Sensitive) The API key to access PagerDuty
                             The API key to access PagerDuty
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         serviceName:
                           description: |-
                             (String) The name of the service
@@ -391,11 +427,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The username to the ServiceNow account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         sendEvents:
                           description: |-
                             (Boolean) Send events into ServiceNow ITOM (true)
@@ -459,11 +504,20 @@ spec:
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
                             allows for configuring properties that are not explicitly supported by the current version of this provider
                           type: string
-                        url:
+                        urlSecretRef:
                           description: |-
                             (String) The URL of the Jira API endpoint
                             The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                       type: object
                     type: array
                   trello:
@@ -487,11 +541,20 @@ spec:
                             (String) The application key for the Trello account
                             The application key for the Trello account
                           type: string
-                        authorizationToken:
+                        authorizationTokenSecretRef:
                           description: |-
-                            (String) The application token for the Trello account
+                            (String, Sensitive) The application token for the Trello account
                             The application token for the Trello account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         boardId:
                           description: |-
                             (String) The Trello board to which the card should be assigned
@@ -545,11 +608,20 @@ spec:
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
                           type: string
-                        apiKey:
+                        apiKeySecretRef:
                           description: |-
-                            (String) The API key to access OpsGenie
+                            (String, Sensitive) The API key to access OpsGenie
                             The API key for the target VictorOps account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         message:
                           description: |-
                             (String) The content of the message.  You can use the following placeholders:  * {ProblemID}: The display number of the reported problem.  * {ProblemImpact}: The impact level of the problem. Possible values are APPLICATION, SERVICE, and INFRASTRUCTURE.  * {ProblemSeverity}: The severity level of the problem. Possible values are AVAILABILITY, ERROR, PERFORMANCE, RESOURCE_CONTENTION, and CUSTOM_ALERT.  * {ProblemTitle}: A short description of the problem
@@ -754,11 +826,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The password for the Ansible Tower account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         unknowns:
                           description: |-
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -897,11 +978,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The password for the Jira profile
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         projectKey:
                           description: |-
                             (String) The project key of the Jira issue to be created by this notification
@@ -945,11 +1035,20 @@ spec:
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
                           type: string
-                        apiKey:
+                        apiKeySecretRef:
                           description: |-
-                            (String) The API key to access OpsGenie
+                            (String, Sensitive) The API key to access OpsGenie
                             The API key to access OpsGenie
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         domain:
                           description: |-
                             (String) The region domain of the OpsGenie
@@ -998,11 +1097,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        serviceApiKey:
+                        serviceApiKeySecretRef:
                           description: |-
-                            (String) The API key to access PagerDuty
+                            (String, Sensitive) The API key to access PagerDuty
                             The API key to access PagerDuty
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         serviceName:
                           description: |-
                             (String) The name of the service
@@ -1046,11 +1154,20 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
+                        passwordSecretRef:
                           description: |-
-                            (String) The password for the Ansible Tower account
+                            (String, Sensitive) The password for the Ansible Tower account
                             The username to the ServiceNow account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         sendEvents:
                           description: |-
                             (Boolean) Send events into ServiceNow ITOM (true)
@@ -1114,11 +1231,20 @@ spec:
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
                             allows for configuring properties that are not explicitly supported by the current version of this provider
                           type: string
-                        url:
+                        urlSecretRef:
                           description: |-
                             (String) The URL of the Jira API endpoint
                             The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                       type: object
                     type: array
                   trello:
@@ -1142,11 +1268,20 @@ spec:
                             (String) The application key for the Trello account
                             The application key for the Trello account
                           type: string
-                        authorizationToken:
+                        authorizationTokenSecretRef:
                           description: |-
-                            (String) The application token for the Trello account
+                            (String, Sensitive) The application token for the Trello account
                             The application token for the Trello account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         boardId:
                           description: |-
                             (String) The Trello board to which the card should be assigned
@@ -1200,11 +1335,20 @@ spec:
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
                           type: string
-                        apiKey:
+                        apiKeySecretRef:
                           description: |-
-                            (String) The API key to access OpsGenie
+                            (String, Sensitive) The API key to access OpsGenie
                             The API key for the target VictorOps account
-                          type: string
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         message:
                           description: |-
                             (String) The content of the message.  You can use the following placeholders:  * {ProblemID}: The display number of the reported problem.  * {ProblemImpact}: The impact level of the problem. Possible values are APPLICATION, SERVICE, and INFRASTRUCTURE.  * {ProblemSeverity}: The severity level of the problem. Possible values are AVAILABILITY, ERROR, PERFORMANCE, RESOURCE_CONTENTION, and CUSTOM_ALERT.  * {ProblemTitle}: A short description of the problem
@@ -1459,11 +1603,6 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
-                          description: |-
-                            (String) The password for the Ansible Tower account
-                            The password for the Ansible Tower account
-                          type: string
                         unknowns:
                           description: |-
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -1605,11 +1744,6 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        password:
-                          description: |-
-                            (String) The password for the Ansible Tower account
-                            The password for the Jira profile
-                          type: string
                         projectKey:
                           description: |-
                             (String) The project key of the Jira issue to be created by this notification
@@ -1652,11 +1786,6 @@ spec:
                           description: |-
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
-                          type: string
-                        apiKey:
-                          description: |-
-                            (String) The API key to access OpsGenie
-                            The API key to access OpsGenie
                           type: string
                         domain:
                           description: |-
@@ -1706,11 +1835,6 @@ spec:
                             (String) The name of the notification configuration
                             The name of the notification configuration
                           type: string
-                        serviceApiKey:
-                          description: |-
-                            (String) The API key to access PagerDuty
-                            The API key to access PagerDuty
-                          type: string
                         serviceName:
                           description: |-
                             (String) The name of the service
@@ -1753,11 +1877,6 @@ spec:
                           description: |-
                             (String) The name of the notification configuration
                             The name of the notification configuration
-                          type: string
-                        password:
-                          description: |-
-                            (String) The password for the Ansible Tower account
-                            The username to the ServiceNow account
                           type: string
                         sendEvents:
                           description: |-
@@ -1822,11 +1941,6 @@ spec:
                             (String) allows for configuring properties that are not explicitly supported by the current version of this provider
                             allows for configuring properties that are not explicitly supported by the current version of this provider
                           type: string
-                        url:
-                          description: |-
-                            (String) The URL of the Jira API endpoint
-                            The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
-                          type: string
                       type: object
                     type: array
                   trello:
@@ -1849,11 +1963,6 @@ spec:
                           description: |-
                             (String) The application key for the Trello account
                             The application key for the Trello account
-                          type: string
-                        authorizationToken:
-                          description: |-
-                            (String) The application token for the Trello account
-                            The application token for the Trello account
                           type: string
                         boardId:
                           description: |-
@@ -1907,11 +2016,6 @@ spec:
                           description: |-
                             (String) The ID of the associated alerting profile
                             The ID of the associated alerting profile
-                          type: string
-                        apiKey:
-                          description: |-
-                            (String) The API key to access OpsGenie
-                            The API key for the target VictorOps account
                           type: string
                         message:
                           description: |-

@@ -76,8 +76,8 @@ spec:
                 properties:
                   applicationId:
                     description: |-
-                      (String) The scope of this setting
-                      The scope of this setting
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                   customProperty:
                     description: |-
@@ -100,8 +100,8 @@ spec:
                 properties:
                   applicationId:
                     description: |-
-                      (String) The scope of this setting
-                      The scope of this setting
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                   customProperty:
                     description: |-
@@ -212,8 +212,8 @@ spec:
                 properties:
                   applicationId:
                     description: |-
-                      (String) The scope of this setting
-                      The scope of this setting
+                      (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+                      The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
                     type: string
                   customProperty:
                     description: |-

@@ -23,10 +23,6 @@ type AppSettingsInitParameters struct {
 	// Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
 	InvexDqlQueryLimit *float64 `json:"invexDqlQueryLimit,omitempty" tf:"invex_dql_query_limit,omitempty"`
 
-	// side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	// Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	InvexDqlSortLimit *float64 `json:"invexDqlSortLimit,omitempty" tf:"invex_dql_sort_limit,omitempty"`
-
 	// (Boolean) When set to true, the app will display monitoring candidates in the Hosts table
 	// When set to true, the app will display monitoring candidates in the Hosts table
 	ShowMonitoringCandidates *bool `json:"showMonitoringCandidates,omitempty" tf:"show_monitoring_candidates,omitempty"`
@@ -49,10 +45,6 @@ type AppSettingsObservation struct {
 	// Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
 	InvexDqlQueryLimit *float64 `json:"invexDqlQueryLimit,omitempty" tf:"invex_dql_query_limit,omitempty"`
 
-	// side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	// Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	InvexDqlSortLimit *float64 `json:"invexDqlSortLimit,omitempty" tf:"invex_dql_sort_limit,omitempty"`
-
 	// (Boolean) When set to true, the app will display monitoring candidates in the Hosts table
 	// When set to true, the app will display monitoring candidates in the Hosts table
 	ShowMonitoringCandidates *bool `json:"showMonitoringCandidates,omitempty" tf:"show_monitoring_candidates,omitempty"`
@@ -73,11 +65,6 @@ type AppSettingsParameters struct {
 	// Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
 	// +kubebuilder:validation:Optional
 	InvexDqlQueryLimit *float64 `json:"invexDqlQueryLimit,omitempty" tf:"invex_dql_query_limit,omitempty"`
-
-	// side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	// Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-	// +kubebuilder:validation:Optional
-	InvexDqlSortLimit *float64 `json:"invexDqlSortLimit,omitempty" tf:"invex_dql_sort_limit,omitempty"`
 
 	// (Boolean) When set to true, the app will display monitoring candidates in the Hosts table
 	// When set to true, the app will display monitoring candidates in the Hosts table
@@ -126,6 +113,8 @@ type AppSettingsStatus struct {
 type AppSettings struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.interfaceSaturationThreshold) || (has(self.initProvider) && has(self.initProvider.interfaceSaturationThreshold))",message="spec.forProvider.interfaceSaturationThreshold is a required parameter"
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.invexDqlQueryLimit) || (has(self.initProvider) && has(self.initProvider.invexDqlQueryLimit))",message="spec.forProvider.invexDqlQueryLimit is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.showMonitoringCandidates) || (has(self.initProvider) && has(self.initProvider.showMonitoringCandidates))",message="spec.forProvider.showMonitoringCandidates is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.showStandaloneHosts) || (has(self.initProvider) && has(self.initProvider.showStandaloneHosts))",message="spec.forProvider.showStandaloneHosts is a required parameter"
 	Spec   AppSettingsSpec   `json:"spec"`

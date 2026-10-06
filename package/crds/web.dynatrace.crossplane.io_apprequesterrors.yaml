@@ -130,13 +130,13 @@ spec:
                                   properties:
                                     filter:
                                       description: |-
-                                        (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                        Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                        (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                        Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                       type: string
                                     url:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -151,8 +151,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               initProvider:
@@ -225,13 +225,13 @@ spec:
                                   properties:
                                     filter:
                                       description: |-
-                                        (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                        Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                        (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                        Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                       type: string
                                     url:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -246,8 +246,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               managementPolicies:
@@ -408,13 +408,13 @@ spec:
                                   properties:
                                     filter:
                                       description: |-
-                                        (String) Possible Values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
-                                        Possible Values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
+                                        (String) Filter by URL. Possible values: BEGINS_WITH, CONTAINS, ENDS_WITH, EQUALS
+                                        Filter by URL. Possible values: `BEGINS_WITH`, `CONTAINS`, `ENDS_WITH`, `EQUALS`
                                       type: string
                                     url:
                                       description: |-
-                                        (String) no documentation available
-                                        no documentation available
+                                        (String) No documentation available
+                                        No documentation available
                                       type: string
                                   type: object
                                 type: array
@@ -432,8 +432,8 @@ spec:
                     type: boolean
                   scope:
                     description: |-
-                      (String) The scope of this setting (APPLICATION)
-                      The scope of this setting (APPLICATION)
+                      default)
+                      The scope of this setting (APPLICATION, environment-default)
                     type: string
                 type: object
               conditions:

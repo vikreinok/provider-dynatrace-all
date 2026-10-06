@@ -129,6 +129,11 @@ spec:
                             (Boolean) (Field has overlap with dynatrace_web_application) This setting is enabled (true) or disabled (false)
                             (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
                           type: boolean
+                        enabledOnGrail:
+                          description: |-
+                            (Boolean) Enable New Real User Monitoring Experience
+                            Enable New Session Replay Experience
+                          type: boolean
                       type: object
                     type: array
                 type: object
@@ -201,6 +206,11 @@ spec:
                           description: |-
                             (Boolean) (Field has overlap with dynatrace_web_application) This setting is enabled (true) or disabled (false)
                             (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
+                          type: boolean
+                        enabledOnGrail:
+                          description: |-
+                            (Boolean) Enable New Real User Monitoring Experience
+                            Enable New Session Replay Experience
                           type: boolean
                       type: object
                     type: array
@@ -364,6 +374,11 @@ spec:
                           description: |-
                             (Boolean) (Field has overlap with dynatrace_web_application) This setting is enabled (true) or disabled (false)
                             (Field has overlap with `dynatrace_web_application`) This setting is enabled (`true`) or disabled (`false`)
+                          type: boolean
+                        enabledOnGrail:
+                          description: |-
+                            (Boolean) Enable New Real User Monitoring Experience
+                            Enable New Session Replay Experience
                           type: boolean
                       type: object
                     type: array

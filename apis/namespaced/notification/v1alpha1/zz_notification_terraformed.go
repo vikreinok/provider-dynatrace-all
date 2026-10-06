@@ -21,7 +21,7 @@ func (mg *Notification) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Notification
 func (tr *Notification) GetConnectionDetailsMapping() map[string]string {
-	return nil
+	return map[string]string{"ansible_tower[*].password": "ansibleTower[*].passwordSecretRef", "jira[*].password": "jira[*].passwordSecretRef", "ops_genie[*].api_key": "opsGenie[*].apiKeySecretRef", "pager_duty[*].service_api_key": "pagerDuty[*].serviceApiKeySecretRef", "service_now[*].password": "serviceNow[*].passwordSecretRef", "slack[*].url": "slack[*].urlSecretRef", "trello[*].authorization_token": "trello[*].authorizationTokenSecretRef", "victor_ops[*].api_key": "victorOps[*].apiKeySecretRef"}
 }
 
 // GetObservation of this Notification

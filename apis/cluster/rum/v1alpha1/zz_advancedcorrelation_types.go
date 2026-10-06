@@ -15,8 +15,8 @@ import (
 
 type AdvancedCorrelationInitParameters struct {
 
-	// (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 
 	// (String) Pattern
@@ -29,8 +29,8 @@ type AdvancedCorrelationObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 
 	// (String) Pattern
@@ -40,8 +40,8 @@ type AdvancedCorrelationObservation struct {
 
 type AdvancedCorrelationParameters struct {
 
-	// (String) Possible Values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Matcher. Possible values: CONTAINS, ENDS_WITH, EQUALS, STARTS_WITH
+	// Matcher. Possible values: `CONTAINS`, `ENDS_WITH`, `EQUALS`, `STARTS_WITH`
 	// +kubebuilder:validation:Optional
 	Matcher *string `json:"matcher,omitempty" tf:"matcher,omitempty"`
 

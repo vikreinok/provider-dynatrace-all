@@ -3175,8 +3175,18 @@ func (in *SessionReplayInitParameters) DeepCopyInto(out *SessionReplayInitParame
 		*out = new(bool)
 		**out = **in
 	}
+	if in.FullSessionReplayOnGrail != nil {
+		in, out := &in.FullSessionReplayOnGrail, &out.FullSessionReplayOnGrail
+		*out = new(bool)
+		**out = **in
+	}
 	if in.OnCrash != nil {
 		in, out := &in.OnCrash, &out.OnCrash
+		*out = new(bool)
+		**out = **in
+	}
+	if in.OnCrashOnGrail != nil {
+		in, out := &in.OnCrashOnGrail, &out.OnCrashOnGrail
 		*out = new(bool)
 		**out = **in
 	}
@@ -3205,8 +3215,18 @@ func (in *SessionReplayObservation) DeepCopyInto(out *SessionReplayObservation) 
 		*out = new(bool)
 		**out = **in
 	}
+	if in.FullSessionReplayOnGrail != nil {
+		in, out := &in.FullSessionReplayOnGrail, &out.FullSessionReplayOnGrail
+		*out = new(bool)
+		**out = **in
+	}
 	if in.OnCrash != nil {
 		in, out := &in.OnCrash, &out.OnCrash
+		*out = new(bool)
+		**out = **in
+	}
+	if in.OnCrashOnGrail != nil {
+		in, out := &in.OnCrashOnGrail, &out.OnCrashOnGrail
 		*out = new(bool)
 		**out = **in
 	}
@@ -3235,8 +3255,18 @@ func (in *SessionReplayParameters) DeepCopyInto(out *SessionReplayParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.FullSessionReplayOnGrail != nil {
+		in, out := &in.FullSessionReplayOnGrail, &out.FullSessionReplayOnGrail
+		*out = new(bool)
+		**out = **in
+	}
 	if in.OnCrash != nil {
 		in, out := &in.OnCrash, &out.OnCrash
+		*out = new(bool)
+		**out = **in
+	}
+	if in.OnCrashOnGrail != nil {
+		in, out := &in.OnCrashOnGrail, &out.OnCrashOnGrail
 		*out = new(bool)
 		**out = **in
 	}

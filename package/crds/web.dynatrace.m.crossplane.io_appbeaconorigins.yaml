@@ -60,8 +60,8 @@ spec:
               forProvider:
                 properties:
                   matcher:
-                    description: 'Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`,
-                      `STARTS_WITH`'
+                    description: 'Matcher. Possible values: `CONTAINS`, `ENDS_WITH`,
+                      `EQUALS`, `STARTS_WITH`'
                     type: string
                   pattern:
                     description: Pattern
@@ -81,8 +81,8 @@ spec:
                   autoscaler.
                 properties:
                   matcher:
-                    description: 'Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`,
-                      `STARTS_WITH`'
+                    description: 'Matcher. Possible values: `CONTAINS`, `ENDS_WITH`,
+                      `EQUALS`, `STARTS_WITH`'
                     type: string
                   pattern:
                     description: Pattern
@@ -163,8 +163,8 @@ spec:
                   id:
                     type: string
                   matcher:
-                    description: 'Possible Values: `CONTAINS`, `ENDS_WITH`, `EQUALS`,
-                      `STARTS_WITH`'
+                    description: 'Matcher. Possible values: `CONTAINS`, `ENDS_WITH`,
+                      `EQUALS`, `STARTS_WITH`'
                     type: string
                   pattern:
                     description: Pattern

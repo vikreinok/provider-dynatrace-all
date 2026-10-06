@@ -79,7 +79,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name
@@ -143,7 +143,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name
@@ -268,7 +268,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name

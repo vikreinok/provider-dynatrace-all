@@ -76,8 +76,8 @@ type ProviderBreakdownInitParameters struct {
 	// Resource name
 	ResourceName *string `json:"resourceName,omitempty" tf:"resource_name,omitempty"`
 
-	// (String) Possible Values: FirstParty, ThirdParty, Cdn
-	// Possible Values: `FirstParty`, `ThirdParty`, `Cdn`
+	// (String) Resource type. Possible values: Cdn, FirstParty, ThirdParty
+	// Resource type. Possible values: `Cdn`, `FirstParty`, `ThirdParty`
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 }
 
@@ -106,8 +106,8 @@ type ProviderBreakdownObservation struct {
 	// Resource name
 	ResourceName *string `json:"resourceName,omitempty" tf:"resource_name,omitempty"`
 
-	// (String) Possible Values: FirstParty, ThirdParty, Cdn
-	// Possible Values: `FirstParty`, `ThirdParty`, `Cdn`
+	// (String) Resource type. Possible values: Cdn, FirstParty, ThirdParty
+	// Resource type. Possible values: `Cdn`, `FirstParty`, `ThirdParty`
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 }
 
@@ -138,8 +138,8 @@ type ProviderBreakdownParameters struct {
 	// +kubebuilder:validation:Optional
 	ResourceName *string `json:"resourceName,omitempty" tf:"resource_name,omitempty"`
 
-	// (String) Possible Values: FirstParty, ThirdParty, Cdn
-	// Possible Values: `FirstParty`, `ThirdParty`, `Cdn`
+	// (String) Resource type. Possible values: Cdn, FirstParty, ThirdParty
+	// Resource type. Possible values: `Cdn`, `FirstParty`, `ThirdParty`
 	// +kubebuilder:validation:Optional
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 }

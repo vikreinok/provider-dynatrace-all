@@ -56,8 +56,6 @@ type TowerNotificationInitParameters struct {
 	// (String) The URL of the target job template.
 	// The URL of the target job template.
 	//
-	// For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
-	//
 	// **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
 	JobTemplateURL *string `json:"jobTemplateUrl,omitempty" tf:"job_template_url,omitempty"`
 
@@ -128,8 +126,6 @@ type TowerNotificationObservation struct {
 	// (String) The URL of the target job template.
 	// The URL of the target job template.
 	//
-	// For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
-	//
 	// **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
 	JobTemplateURL *string `json:"jobTemplateUrl,omitempty" tf:"job_template_url,omitempty"`
 
@@ -195,8 +191,6 @@ type TowerNotificationParameters struct {
 
 	// (String) The URL of the target job template.
 	// The URL of the target job template.
-	//
-	// For example, https://<Ansible server name>/#/templates/job_template/<JobTemplateID>
 	//
 	// **Note:** Be sure to select the **Prompt on Launch** option in the Extra Variables section of your job template configuration.
 	// +kubebuilder:validation:Optional

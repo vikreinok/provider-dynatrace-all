@@ -19,8 +19,8 @@ type MaskingInitParameters struct {
 	// Maximum one capture group is allowed. If none was given, the whole expression will be treated as a capture group.
 	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Replacement *string `json:"replacement,omitempty" tf:"replacement,omitempty"`
 
 	// (String) Masking type. Possible values: SHA1, SHA256, STRING
@@ -34,8 +34,8 @@ type MaskingObservation struct {
 	// Maximum one capture group is allowed. If none was given, the whole expression will be treated as a capture group.
 	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Replacement *string `json:"replacement,omitempty" tf:"replacement,omitempty"`
 
 	// (String) Masking type. Possible values: SHA1, SHA256, STRING
@@ -50,8 +50,8 @@ type MaskingParameters struct {
 	// +kubebuilder:validation:Optional
 	Expression *string `json:"expression" tf:"expression,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Replacement *string `json:"replacement,omitempty" tf:"replacement,omitempty"`
 
@@ -71,8 +71,8 @@ type MatcherInitParameters struct {
 	// Possible values: `MATCHES`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (Set of String) no documentation available
-	// no documentation available
+	// (Set of String) No documentation available
+	// No documentation available
 	// +listType=set
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
@@ -87,8 +87,8 @@ type MatcherObservation struct {
 	// Possible values: `MATCHES`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (Set of String) no documentation available
-	// no documentation available
+	// (Set of String) No documentation available
+	// No documentation available
 	// +listType=set
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
@@ -105,8 +105,8 @@ type MatcherParameters struct {
 	// +kubebuilder:validation:Optional
 	Operator *string `json:"operator" tf:"operator,omitempty"`
 
-	// (Set of String) no documentation available
-	// no documentation available
+	// (Set of String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Values []*string `json:"values" tf:"values,omitempty"`
@@ -141,12 +141,12 @@ type SensitiveDataMaskingInitParameters struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Masking []MaskingInitParameters `json:"masking,omitempty" tf:"masking,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Matchers []MatchersInitParameters `json:"matchers,omitempty" tf:"matchers,omitempty"`
 
 	// (String) Name
@@ -171,12 +171,12 @@ type SensitiveDataMaskingObservation struct {
 	// Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Masking []MaskingObservation `json:"masking,omitempty" tf:"masking,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Matchers []MatchersObservation `json:"matchers,omitempty" tf:"matchers,omitempty"`
 
 	// (String) Name
@@ -200,13 +200,13 @@ type SensitiveDataMaskingParameters struct {
 	// +kubebuilder:validation:Optional
 	InsertAfter *string `json:"insertAfter,omitempty" tf:"insert_after,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Masking []MaskingParameters `json:"masking,omitempty" tf:"masking,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Matchers []MatchersParameters `json:"matchers,omitempty" tf:"matchers,omitempty"`
 

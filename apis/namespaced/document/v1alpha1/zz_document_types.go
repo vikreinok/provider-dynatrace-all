@@ -21,6 +21,16 @@ type DocumentInitParameters struct {
 	// If provided, this will be the id of the document. If not provided, a system-generated id is used.
 	CustomID *string `json:"customId,omitempty" tf:"custom_id,omitempty"`
 
+	// A short description of the document
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// Specifies whether recipients of a direct share can share the document further
+	IsReshareable *bool `json:"isReshareable,omitempty" tf:"is_reshareable,omitempty"`
+
+	// Labels attached to the document
+	// +listType=set
+	Labels []*string `json:"labels,omitempty" tf:"labels,omitempty"`
+
 	// The name/name of the document
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -39,7 +49,17 @@ type DocumentObservation struct {
 	// If provided, this will be the id of the document. If not provided, a system-generated id is used.
 	CustomID *string `json:"customId,omitempty" tf:"custom_id,omitempty"`
 
+	// A short description of the document
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Specifies whether recipients of a direct share can share the document further
+	IsReshareable *bool `json:"isReshareable,omitempty" tf:"is_reshareable,omitempty"`
+
+	// Labels attached to the document
+	// +listType=set
+	Labels []*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// The name/name of the document
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -66,6 +86,19 @@ type DocumentParameters struct {
 	// If provided, this will be the id of the document. If not provided, a system-generated id is used.
 	// +kubebuilder:validation:Optional
 	CustomID *string `json:"customId,omitempty" tf:"custom_id,omitempty"`
+
+	// A short description of the document
+	// +kubebuilder:validation:Optional
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// Specifies whether recipients of a direct share can share the document further
+	// +kubebuilder:validation:Optional
+	IsReshareable *bool `json:"isReshareable,omitempty" tf:"is_reshareable,omitempty"`
+
+	// Labels attached to the document
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Labels []*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// The name/name of the document
 	// +kubebuilder:validation:Optional

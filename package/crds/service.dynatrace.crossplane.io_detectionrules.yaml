@@ -89,7 +89,7 @@ spec:
                       properties:
                         additionalRequiredAttributes:
                           description: |-
-                            Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+                            Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 
                             All attribute values contribute to the final service ID.
                           items:
@@ -103,7 +103,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name
@@ -151,7 +151,7 @@ spec:
                       properties:
                         additionalRequiredAttributes:
                           description: |-
-                            Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+                            Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 
                             All attribute values contribute to the final service ID.
                           items:
@@ -165,7 +165,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name
@@ -302,7 +302,7 @@ spec:
                       properties:
                         additionalRequiredAttributes:
                           description: |-
-                            Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+                            Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 
                             All attribute values contribute to the final service ID.
                           items:
@@ -316,7 +316,7 @@ spec:
                             If empty, the condition will always match.
                           type: string
                         description:
-                          description: no documentation available
+                          description: No documentation available
                           type: string
                         ruleName:
                           description: Rule name

@@ -73,7 +73,7 @@ type CustomSessionPropertiesAllowInitParameters struct {
 	// Field name validation should be case-insensitive
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	FieldDataType *string `json:"fieldDataType,omitempty" tf:"field_data_type,omitempty"`
 
 	// Field name
@@ -85,7 +85,7 @@ type CustomSessionPropertiesAllowListCustomSessionPropertiesAllowInitParameters 
 	// Field name validation should be case-insensitive
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	FieldDataType *string `json:"fieldDataType,omitempty" tf:"field_data_type,omitempty"`
 
 	// Field name
@@ -97,7 +97,7 @@ type CustomSessionPropertiesAllowListCustomSessionPropertiesAllowObservation str
 	// Field name validation should be case-insensitive
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	FieldDataType *string `json:"fieldDataType,omitempty" tf:"field_data_type,omitempty"`
 
 	// Field name
@@ -110,7 +110,7 @@ type CustomSessionPropertiesAllowListCustomSessionPropertiesAllowParameters stru
 	// +kubebuilder:validation:Optional
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	// +kubebuilder:validation:Optional
 	FieldDataType *string `json:"fieldDataType" tf:"field_data_type,omitempty"`
 
@@ -138,7 +138,7 @@ type CustomSessionPropertiesAllowObservation struct {
 	// Field name validation should be case-insensitive
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	FieldDataType *string `json:"fieldDataType,omitempty" tf:"field_data_type,omitempty"`
 
 	// Field name
@@ -151,7 +151,7 @@ type CustomSessionPropertiesAllowParameters struct {
 	// +kubebuilder:validation:Optional
 	CaseInsensitiveNamingEnabled *bool `json:"caseInsensitiveNamingEnabled,omitempty" tf:"case_insensitive_naming_enabled,omitempty"`
 
-	// Datatype. Possible Values: `BOOLEAN`, `NUMBER`, `STRING`
+	// Datatype. Possible values: `BOOLEAN`, `NUMBER`, `STRING`
 	// +kubebuilder:validation:Optional
 	FieldDataType *string `json:"fieldDataType" tf:"field_data_type,omitempty"`
 

@@ -85,8 +85,8 @@ spec:
                             properties:
                               name:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               type:
                                 description: |-
@@ -117,6 +117,64 @@ spec:
                       aware queries.
                       You can enrich Dynatrace generative and agentic AI with your environment data. This lets you generate more accurate queries that identify and reference relevant entities, events, spans, logs, and metrics from your environment. Once enabled, Dynatrace Intelligence periodically scans your Grail data to create its own semantic index. Please note, it can take up to 24 hours to reflect changes. Learn more about [environment-aware queries](https://dt-url.net/4g42iu7 "Dynatrace Generative AI environment aware queries").
                     type: boolean
+                  piiBlockingEnabled:
+                    description: |-
+                      (Boolean) Enable PII blocking
+                      Enable PII blocking
+                    type: boolean
+                  piiBlockingTypes:
+                    description: |-
+                      (Block List, Max: 1) PII blocking types (see below for nested schema)
+                      PII blocking types
+                    items:
+                      properties:
+                        canadianSocialInsuranceNumber:
+                          description: |-
+                            (Boolean) Canadian social insurance number
+                            Canadian social insurance number
+                          type: boolean
+                        creditCardNumber:
+                          description: |-
+                            (Boolean) Credit card number
+                            Credit card number
+                          type: boolean
+                        emailAddress:
+                          description: |-
+                            (Boolean) Email address
+                            Email address
+                          type: boolean
+                        ibanBankAccount:
+                          description: |-
+                            (Boolean) IBAN bank account
+                            IBAN bank account
+                          type: boolean
+                        ipAddress:
+                          description: |-
+                            (Boolean) IP address
+                            IP address
+                          type: boolean
+                        phoneNumber:
+                          description: |-
+                            (Boolean) Phone number
+                            Phone number
+                          type: boolean
+                        urlQueryParameters:
+                          description: |-
+                            (Boolean) URL query parameters
+                            URL query parameters
+                          type: boolean
+                        usBankNumber:
+                          description: |-
+                            (Boolean) US bank number
+                            US bank number
+                          type: boolean
+                        usSocialSecurityNumber:
+                          description: |-
+                            (Boolean) US social security number
+                            US social security number
+                          type: boolean
+                      type: object
+                    type: array
                 type: object
               initProvider:
                 description: |-
@@ -144,8 +202,8 @@ spec:
                             properties:
                               name:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               type:
                                 description: |-
@@ -176,6 +234,64 @@ spec:
                       aware queries.
                       You can enrich Dynatrace generative and agentic AI with your environment data. This lets you generate more accurate queries that identify and reference relevant entities, events, spans, logs, and metrics from your environment. Once enabled, Dynatrace Intelligence periodically scans your Grail data to create its own semantic index. Please note, it can take up to 24 hours to reflect changes. Learn more about [environment-aware queries](https://dt-url.net/4g42iu7 "Dynatrace Generative AI environment aware queries").
                     type: boolean
+                  piiBlockingEnabled:
+                    description: |-
+                      (Boolean) Enable PII blocking
+                      Enable PII blocking
+                    type: boolean
+                  piiBlockingTypes:
+                    description: |-
+                      (Block List, Max: 1) PII blocking types (see below for nested schema)
+                      PII blocking types
+                    items:
+                      properties:
+                        canadianSocialInsuranceNumber:
+                          description: |-
+                            (Boolean) Canadian social insurance number
+                            Canadian social insurance number
+                          type: boolean
+                        creditCardNumber:
+                          description: |-
+                            (Boolean) Credit card number
+                            Credit card number
+                          type: boolean
+                        emailAddress:
+                          description: |-
+                            (Boolean) Email address
+                            Email address
+                          type: boolean
+                        ibanBankAccount:
+                          description: |-
+                            (Boolean) IBAN bank account
+                            IBAN bank account
+                          type: boolean
+                        ipAddress:
+                          description: |-
+                            (Boolean) IP address
+                            IP address
+                          type: boolean
+                        phoneNumber:
+                          description: |-
+                            (Boolean) Phone number
+                            Phone number
+                          type: boolean
+                        urlQueryParameters:
+                          description: |-
+                            (Boolean) URL query parameters
+                            URL query parameters
+                          type: boolean
+                        usBankNumber:
+                          description: |-
+                            (Boolean) US bank number
+                            US bank number
+                          type: boolean
+                        usSocialSecurityNumber:
+                          description: |-
+                            (Boolean) US social security number
+                            US social security number
+                          type: boolean
+                      type: object
+                    type: array
                 type: object
               managementPolicies:
                 default:
@@ -286,8 +402,8 @@ spec:
                             properties:
                               name:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               type:
                                 description: |-
@@ -321,6 +437,64 @@ spec:
                   id:
                     description: (String) The ID of this resource.
                     type: string
+                  piiBlockingEnabled:
+                    description: |-
+                      (Boolean) Enable PII blocking
+                      Enable PII blocking
+                    type: boolean
+                  piiBlockingTypes:
+                    description: |-
+                      (Block List, Max: 1) PII blocking types (see below for nested schema)
+                      PII blocking types
+                    items:
+                      properties:
+                        canadianSocialInsuranceNumber:
+                          description: |-
+                            (Boolean) Canadian social insurance number
+                            Canadian social insurance number
+                          type: boolean
+                        creditCardNumber:
+                          description: |-
+                            (Boolean) Credit card number
+                            Credit card number
+                          type: boolean
+                        emailAddress:
+                          description: |-
+                            (Boolean) Email address
+                            Email address
+                          type: boolean
+                        ibanBankAccount:
+                          description: |-
+                            (Boolean) IBAN bank account
+                            IBAN bank account
+                          type: boolean
+                        ipAddress:
+                          description: |-
+                            (Boolean) IP address
+                            IP address
+                          type: boolean
+                        phoneNumber:
+                          description: |-
+                            (Boolean) Phone number
+                            Phone number
+                          type: boolean
+                        urlQueryParameters:
+                          description: |-
+                            (Boolean) URL query parameters
+                            URL query parameters
+                          type: boolean
+                        usBankNumber:
+                          description: |-
+                            (Boolean) US bank number
+                            US bank number
+                          type: boolean
+                        usSocialSecurityNumber:
+                          description: |-
+                            (Boolean) US social security number
+                            US social security number
+                          type: boolean
+                      type: object
+                    type: array
                 type: object
               conditions:
                 description: Conditions of the resource.

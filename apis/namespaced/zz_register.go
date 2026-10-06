@@ -62,11 +62,11 @@ import (
 	v1alpha1extension "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/extension/v1alpha1"
 	v1alpha1failure "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/failure/v1alpha1"
 	v1alpha1frequent "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/frequent/v1alpha1"
+	v1alpha1gcp "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/gcp/v1alpha1"
 	v1alpha1generic "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/generic/v1alpha1"
 	v1alpha1geolocation "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/geolocation/v1alpha1"
 	v1alpha1github "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/github/v1alpha1"
 	v1alpha1gitlab "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/gitlab/v1alpha1"
-	v1alpha1golden "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/golden/v1alpha1"
 	v1alpha1grail "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/grail/v1alpha1"
 	v1alpha1histogram "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/histogram/v1alpha1"
 	v1alpha1host "github.com/vikreinok/provider-dynatrace-all/apis/namespaced/host/v1alpha1"
@@ -206,11 +206,11 @@ func init() {
 		v1alpha1extension.SchemeBuilder.AddToScheme,
 		v1alpha1failure.SchemeBuilder.AddToScheme,
 		v1alpha1frequent.SchemeBuilder.AddToScheme,
+		v1alpha1gcp.SchemeBuilder.AddToScheme,
 		v1alpha1generic.SchemeBuilder.AddToScheme,
 		v1alpha1geolocation.SchemeBuilder.AddToScheme,
 		v1alpha1github.SchemeBuilder.AddToScheme,
 		v1alpha1gitlab.SchemeBuilder.AddToScheme,
-		v1alpha1golden.SchemeBuilder.AddToScheme,
 		v1alpha1grail.SchemeBuilder.AddToScheme,
 		v1alpha1histogram.SchemeBuilder.AddToScheme,
 		v1alpha1host.SchemeBuilder.AddToScheme,

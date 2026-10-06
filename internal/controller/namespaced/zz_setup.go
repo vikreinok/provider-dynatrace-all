@@ -131,13 +131,14 @@ import (
 	detectionrulesfailure "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/failure/detectionrules"
 	detectionrulesets "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/failure/detectionrulesets"
 	issues "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/frequent/issues"
+	connectiongcp "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/gcp/connection"
+	principal "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/gcp/principal"
 	relationships "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/generic/relationships"
 	setting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/generic/setting"
 	types "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/generic/types"
 	geolocation "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/geolocation/geolocation"
 	connectiongithub "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/github/connection"
 	connectiongitlab "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/gitlab/connection"
-	state "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/golden/state"
 	metricsallowall "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/grail/metricsallowall"
 	metricsallowlist "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/grail/metricsallowlist"
 	securitycontext "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/grail/securitycontext"
@@ -157,6 +158,7 @@ import (
 	monitorscript "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/http/monitorscript"
 	extensionactiveversion "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/hub/extensionactiveversion"
 	extensionconfig "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/hub/extensionconfig"
+	extensionv2config "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/hub/extensionv2config"
 	permissions "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/hub/permissions"
 	subscriptions "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/hub/subscriptions"
 	permission "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/iam/permission"
@@ -202,6 +204,7 @@ import (
 	transactionmonitoring "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/mainframe/transactionmonitoring"
 	maintenance "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/maintenance/maintenance"
 	window "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/maintenance/window"
+	windows "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/maintenance/windows"
 	backup "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/managed/backup"
 	internetproxy "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/managed/internetproxy"
 	networkzones "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/managed/networkzones"
@@ -243,6 +246,7 @@ import (
 	traffic "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/network/traffic"
 	zonenetwork "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/network/zone"
 	zones "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/network/zones"
+	zonev2 "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/network/zonev2"
 	notificationnotification "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/notification/notification"
 	defaultmode "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/oneagent/defaultmode"
 	defaultversion "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/oneagent/defaultversion"
@@ -261,54 +265,67 @@ import (
 	systemevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/systemevents"
 	userevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/userevents"
 	usersessions "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/usersessions"
+	v2bizeventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2bizeventsdataforwarding"
 	v2bizeventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2bizeventsingestsources"
 	v2bizeventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2bizeventspipelinegroups"
 	v2bizeventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2bizeventspipelines"
 	v2bizeventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2bizeventsrouting"
+	v2daviseventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2daviseventsdataforwarding"
 	v2daviseventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2daviseventsingestsources"
 	v2daviseventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2daviseventspipelinegroups"
 	v2daviseventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2daviseventspipelines"
 	v2daviseventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2daviseventsrouting"
+	v2davisproblemsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2davisproblemsdataforwarding"
 	v2davisproblemsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2davisproblemsingestsources"
 	v2davisproblemspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2davisproblemspipelinegroups"
 	v2davisproblemspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2davisproblemspipelines"
 	v2davisproblemsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2davisproblemsrouting"
+	v2eventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventsdataforwarding"
 	v2eventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventsingestsources"
 	v2eventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventspipelinegroups"
 	v2eventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventspipelines"
 	v2eventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventsrouting"
+	v2eventssdlcdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssdlcdataforwarding"
 	v2eventssdlcingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssdlcingestsources"
 	v2eventssdlcpipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssdlcpipelinegroups"
 	v2eventssdlcpipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssdlcpipelines"
 	v2eventssdlcrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssdlcrouting"
+	v2eventssecuritydataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssecuritydataforwarding"
 	v2eventssecurityingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssecurityingestsources"
 	v2eventssecuritypipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssecuritypipelinegroups"
 	v2eventssecuritypipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssecuritypipelines"
 	v2eventssecurityrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2eventssecurityrouting"
+	v2logsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2logsdataforwarding"
 	v2logsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2logsingestsources"
 	v2logspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2logspipelinegroups"
 	v2logspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2logspipelines"
 	v2logsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2logsrouting"
+	v2metricsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2metricsdataforwarding"
 	v2metricsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2metricsingestsources"
 	v2metricspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2metricspipelinegroups"
 	v2metricspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2metricspipelines"
 	v2metricsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2metricsrouting"
+	v2securityeventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2securityeventsdataforwarding"
 	v2securityeventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2securityeventsingestsources"
 	v2securityeventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2securityeventspipelinegroups"
 	v2securityeventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2securityeventspipelines"
 	v2securityeventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2securityeventsrouting"
+	v2spansdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2spansdataforwarding"
 	v2spansingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2spansingestsources"
 	v2spanspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2spanspipelinegroups"
 	v2spanspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2spanspipelines"
 	v2spansrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2spansrouting"
+	v2systemeventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2systemeventsdataforwarding"
 	v2systemeventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2systemeventsingestsources"
 	v2systemeventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2systemeventspipelinegroups"
 	v2systemeventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2systemeventspipelines"
 	v2systemeventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2systemeventsrouting"
+	v2usereventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usereventsdataforwarding"
 	v2usereventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usereventsingestsources"
 	v2usereventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usereventspipelinegroups"
 	v2usereventspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usereventspipelines"
 	v2usereventsrouting "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usereventsrouting"
+	v2usersessionsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usersessionsdataforwarding"
 	v2usersessionsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usersessionsingestsources"
 	v2usersessionspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usersessionspipelinegroups"
 	v2usersessionspipelines "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/openpipeline/v2usersessionspipelines"
@@ -331,6 +348,7 @@ import (
 	availability "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/availability"
 	groupdetection "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/groupdetection"
 	groupdetectionflags "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/groupdetectionflags"
+	groupingrules "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/groupingrules"
 	groupmonitoring "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/groupmonitoring"
 	grouprum "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/grouprum"
 	groupsimpledetection "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/process/groupsimpledetection"
@@ -386,12 +404,13 @@ import (
 	eventsspan "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/span/events"
 	availabilitysynthetic "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/synthetic/availability"
 	location "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/synthetic/location"
+	primarygrailtags "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/synthetic/primarygrailtags"
 	settingstoken "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/token/settings"
 	startfilters "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/transaction/startfilters"
 	notificationtrello "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/trello/notification"
 	servicesmetrics "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/unified/servicesmetrics"
 	servicesopentel "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/unified/servicesopentel"
-	windows "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/update/windows"
+	windowsupdate "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/update/windows"
 	basedsamplingurl "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/url/basedsampling"
 	analyticsusability "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/usability/analytics"
 	actionmetrics "github.com/vikreinok/provider-dynatrace-all/internal/controller/namespaced/user/actionmetrics"
@@ -561,13 +580,14 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		detectionrulesfailure.Setup,
 		detectionrulesets.Setup,
 		issues.Setup,
+		connectiongcp.Setup,
+		principal.Setup,
 		relationships.Setup,
 		setting.Setup,
 		types.Setup,
 		geolocation.Setup,
 		connectiongithub.Setup,
 		connectiongitlab.Setup,
-		state.Setup,
 		metricsallowall.Setup,
 		metricsallowlist.Setup,
 		securitycontext.Setup,
@@ -587,6 +607,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		monitorscript.Setup,
 		extensionactiveversion.Setup,
 		extensionconfig.Setup,
+		extensionv2config.Setup,
 		permissions.Setup,
 		subscriptions.Setup,
 		permission.Setup,
@@ -632,6 +653,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		transactionmonitoring.Setup,
 		maintenance.Setup,
 		window.Setup,
+		windows.Setup,
 		backup.Setup,
 		internetproxy.Setup,
 		networkzones.Setup,
@@ -673,6 +695,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		traffic.Setup,
 		zonenetwork.Setup,
 		zones.Setup,
+		zonev2.Setup,
 		notificationnotification.Setup,
 		defaultmode.Setup,
 		defaultversion.Setup,
@@ -691,54 +714,67 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		systemevents.Setup,
 		userevents.Setup,
 		usersessions.Setup,
+		v2bizeventsdataforwarding.Setup,
 		v2bizeventsingestsources.Setup,
 		v2bizeventspipelinegroups.Setup,
 		v2bizeventspipelines.Setup,
 		v2bizeventsrouting.Setup,
+		v2daviseventsdataforwarding.Setup,
 		v2daviseventsingestsources.Setup,
 		v2daviseventspipelinegroups.Setup,
 		v2daviseventspipelines.Setup,
 		v2daviseventsrouting.Setup,
+		v2davisproblemsdataforwarding.Setup,
 		v2davisproblemsingestsources.Setup,
 		v2davisproblemspipelinegroups.Setup,
 		v2davisproblemspipelines.Setup,
 		v2davisproblemsrouting.Setup,
+		v2eventsdataforwarding.Setup,
 		v2eventsingestsources.Setup,
 		v2eventspipelinegroups.Setup,
 		v2eventspipelines.Setup,
 		v2eventsrouting.Setup,
+		v2eventssdlcdataforwarding.Setup,
 		v2eventssdlcingestsources.Setup,
 		v2eventssdlcpipelinegroups.Setup,
 		v2eventssdlcpipelines.Setup,
 		v2eventssdlcrouting.Setup,
+		v2eventssecuritydataforwarding.Setup,
 		v2eventssecurityingestsources.Setup,
 		v2eventssecuritypipelinegroups.Setup,
 		v2eventssecuritypipelines.Setup,
 		v2eventssecurityrouting.Setup,
+		v2logsdataforwarding.Setup,
 		v2logsingestsources.Setup,
 		v2logspipelinegroups.Setup,
 		v2logspipelines.Setup,
 		v2logsrouting.Setup,
+		v2metricsdataforwarding.Setup,
 		v2metricsingestsources.Setup,
 		v2metricspipelinegroups.Setup,
 		v2metricspipelines.Setup,
 		v2metricsrouting.Setup,
+		v2securityeventsdataforwarding.Setup,
 		v2securityeventsingestsources.Setup,
 		v2securityeventspipelinegroups.Setup,
 		v2securityeventspipelines.Setup,
 		v2securityeventsrouting.Setup,
+		v2spansdataforwarding.Setup,
 		v2spansingestsources.Setup,
 		v2spanspipelinegroups.Setup,
 		v2spanspipelines.Setup,
 		v2spansrouting.Setup,
+		v2systemeventsdataforwarding.Setup,
 		v2systemeventsingestsources.Setup,
 		v2systemeventspipelinegroups.Setup,
 		v2systemeventspipelines.Setup,
 		v2systemeventsrouting.Setup,
+		v2usereventsdataforwarding.Setup,
 		v2usereventsingestsources.Setup,
 		v2usereventspipelinegroups.Setup,
 		v2usereventspipelines.Setup,
 		v2usereventsrouting.Setup,
+		v2usersessionsdataforwarding.Setup,
 		v2usersessionsingestsources.Setup,
 		v2usersessionspipelinegroups.Setup,
 		v2usersessionspipelines.Setup,
@@ -761,6 +797,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		availability.Setup,
 		groupdetection.Setup,
 		groupdetectionflags.Setup,
+		groupingrules.Setup,
 		groupmonitoring.Setup,
 		grouprum.Setup,
 		groupsimpledetection.Setup,
@@ -816,12 +853,13 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		eventsspan.Setup,
 		availabilitysynthetic.Setup,
 		location.Setup,
+		primarygrailtags.Setup,
 		settingstoken.Setup,
 		startfilters.Setup,
 		notificationtrello.Setup,
 		servicesmetrics.Setup,
 		servicesopentel.Setup,
-		windows.Setup,
+		windowsupdate.Setup,
 		basedsamplingurl.Setup,
 		analyticsusability.Setup,
 		actionmetrics.Setup,
@@ -997,13 +1035,14 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		detectionrulesfailure.SetupGated,
 		detectionrulesets.SetupGated,
 		issues.SetupGated,
+		connectiongcp.SetupGated,
+		principal.SetupGated,
 		relationships.SetupGated,
 		setting.SetupGated,
 		types.SetupGated,
 		geolocation.SetupGated,
 		connectiongithub.SetupGated,
 		connectiongitlab.SetupGated,
-		state.SetupGated,
 		metricsallowall.SetupGated,
 		metricsallowlist.SetupGated,
 		securitycontext.SetupGated,
@@ -1023,6 +1062,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		monitorscript.SetupGated,
 		extensionactiveversion.SetupGated,
 		extensionconfig.SetupGated,
+		extensionv2config.SetupGated,
 		permissions.SetupGated,
 		subscriptions.SetupGated,
 		permission.SetupGated,
@@ -1068,6 +1108,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		transactionmonitoring.SetupGated,
 		maintenance.SetupGated,
 		window.SetupGated,
+		windows.SetupGated,
 		backup.SetupGated,
 		internetproxy.SetupGated,
 		networkzones.SetupGated,
@@ -1109,6 +1150,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		traffic.SetupGated,
 		zonenetwork.SetupGated,
 		zones.SetupGated,
+		zonev2.SetupGated,
 		notificationnotification.SetupGated,
 		defaultmode.SetupGated,
 		defaultversion.SetupGated,
@@ -1127,54 +1169,67 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		systemevents.SetupGated,
 		userevents.SetupGated,
 		usersessions.SetupGated,
+		v2bizeventsdataforwarding.SetupGated,
 		v2bizeventsingestsources.SetupGated,
 		v2bizeventspipelinegroups.SetupGated,
 		v2bizeventspipelines.SetupGated,
 		v2bizeventsrouting.SetupGated,
+		v2daviseventsdataforwarding.SetupGated,
 		v2daviseventsingestsources.SetupGated,
 		v2daviseventspipelinegroups.SetupGated,
 		v2daviseventspipelines.SetupGated,
 		v2daviseventsrouting.SetupGated,
+		v2davisproblemsdataforwarding.SetupGated,
 		v2davisproblemsingestsources.SetupGated,
 		v2davisproblemspipelinegroups.SetupGated,
 		v2davisproblemspipelines.SetupGated,
 		v2davisproblemsrouting.SetupGated,
+		v2eventsdataforwarding.SetupGated,
 		v2eventsingestsources.SetupGated,
 		v2eventspipelinegroups.SetupGated,
 		v2eventspipelines.SetupGated,
 		v2eventsrouting.SetupGated,
+		v2eventssdlcdataforwarding.SetupGated,
 		v2eventssdlcingestsources.SetupGated,
 		v2eventssdlcpipelinegroups.SetupGated,
 		v2eventssdlcpipelines.SetupGated,
 		v2eventssdlcrouting.SetupGated,
+		v2eventssecuritydataforwarding.SetupGated,
 		v2eventssecurityingestsources.SetupGated,
 		v2eventssecuritypipelinegroups.SetupGated,
 		v2eventssecuritypipelines.SetupGated,
 		v2eventssecurityrouting.SetupGated,
+		v2logsdataforwarding.SetupGated,
 		v2logsingestsources.SetupGated,
 		v2logspipelinegroups.SetupGated,
 		v2logspipelines.SetupGated,
 		v2logsrouting.SetupGated,
+		v2metricsdataforwarding.SetupGated,
 		v2metricsingestsources.SetupGated,
 		v2metricspipelinegroups.SetupGated,
 		v2metricspipelines.SetupGated,
 		v2metricsrouting.SetupGated,
+		v2securityeventsdataforwarding.SetupGated,
 		v2securityeventsingestsources.SetupGated,
 		v2securityeventspipelinegroups.SetupGated,
 		v2securityeventspipelines.SetupGated,
 		v2securityeventsrouting.SetupGated,
+		v2spansdataforwarding.SetupGated,
 		v2spansingestsources.SetupGated,
 		v2spanspipelinegroups.SetupGated,
 		v2spanspipelines.SetupGated,
 		v2spansrouting.SetupGated,
+		v2systemeventsdataforwarding.SetupGated,
 		v2systemeventsingestsources.SetupGated,
 		v2systemeventspipelinegroups.SetupGated,
 		v2systemeventspipelines.SetupGated,
 		v2systemeventsrouting.SetupGated,
+		v2usereventsdataforwarding.SetupGated,
 		v2usereventsingestsources.SetupGated,
 		v2usereventspipelinegroups.SetupGated,
 		v2usereventspipelines.SetupGated,
 		v2usereventsrouting.SetupGated,
+		v2usersessionsdataforwarding.SetupGated,
 		v2usersessionsingestsources.SetupGated,
 		v2usersessionspipelinegroups.SetupGated,
 		v2usersessionspipelines.SetupGated,
@@ -1197,6 +1252,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		availability.SetupGated,
 		groupdetection.SetupGated,
 		groupdetectionflags.SetupGated,
+		groupingrules.SetupGated,
 		groupmonitoring.SetupGated,
 		grouprum.SetupGated,
 		groupsimpledetection.SetupGated,
@@ -1252,12 +1308,13 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		eventsspan.SetupGated,
 		availabilitysynthetic.SetupGated,
 		location.SetupGated,
+		primarygrailtags.SetupGated,
 		settingstoken.SetupGated,
 		startfilters.SetupGated,
 		notificationtrello.SetupGated,
 		servicesmetrics.SetupGated,
 		servicesopentel.SetupGated,
-		windows.SetupGated,
+		windowsupdate.SetupGated,
 		basedsamplingurl.SetupGated,
 		analyticsusability.SetupGated,
 		actionmetrics.SetupGated,
@@ -1432,13 +1489,14 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		detectionrulesfailure.SetupWebhookWithManager,
 		detectionrulesets.SetupWebhookWithManager,
 		issues.SetupWebhookWithManager,
+		connectiongcp.SetupWebhookWithManager,
+		principal.SetupWebhookWithManager,
 		relationships.SetupWebhookWithManager,
 		setting.SetupWebhookWithManager,
 		types.SetupWebhookWithManager,
 		geolocation.SetupWebhookWithManager,
 		connectiongithub.SetupWebhookWithManager,
 		connectiongitlab.SetupWebhookWithManager,
-		state.SetupWebhookWithManager,
 		metricsallowall.SetupWebhookWithManager,
 		metricsallowlist.SetupWebhookWithManager,
 		securitycontext.SetupWebhookWithManager,
@@ -1458,6 +1516,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		monitorscript.SetupWebhookWithManager,
 		extensionactiveversion.SetupWebhookWithManager,
 		extensionconfig.SetupWebhookWithManager,
+		extensionv2config.SetupWebhookWithManager,
 		permissions.SetupWebhookWithManager,
 		subscriptions.SetupWebhookWithManager,
 		permission.SetupWebhookWithManager,
@@ -1503,6 +1562,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		transactionmonitoring.SetupWebhookWithManager,
 		maintenance.SetupWebhookWithManager,
 		window.SetupWebhookWithManager,
+		windows.SetupWebhookWithManager,
 		backup.SetupWebhookWithManager,
 		internetproxy.SetupWebhookWithManager,
 		networkzones.SetupWebhookWithManager,
@@ -1544,6 +1604,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		traffic.SetupWebhookWithManager,
 		zonenetwork.SetupWebhookWithManager,
 		zones.SetupWebhookWithManager,
+		zonev2.SetupWebhookWithManager,
 		notificationnotification.SetupWebhookWithManager,
 		defaultmode.SetupWebhookWithManager,
 		defaultversion.SetupWebhookWithManager,
@@ -1562,54 +1623,67 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		systemevents.SetupWebhookWithManager,
 		userevents.SetupWebhookWithManager,
 		usersessions.SetupWebhookWithManager,
+		v2bizeventsdataforwarding.SetupWebhookWithManager,
 		v2bizeventsingestsources.SetupWebhookWithManager,
 		v2bizeventspipelinegroups.SetupWebhookWithManager,
 		v2bizeventspipelines.SetupWebhookWithManager,
 		v2bizeventsrouting.SetupWebhookWithManager,
+		v2daviseventsdataforwarding.SetupWebhookWithManager,
 		v2daviseventsingestsources.SetupWebhookWithManager,
 		v2daviseventspipelinegroups.SetupWebhookWithManager,
 		v2daviseventspipelines.SetupWebhookWithManager,
 		v2daviseventsrouting.SetupWebhookWithManager,
+		v2davisproblemsdataforwarding.SetupWebhookWithManager,
 		v2davisproblemsingestsources.SetupWebhookWithManager,
 		v2davisproblemspipelinegroups.SetupWebhookWithManager,
 		v2davisproblemspipelines.SetupWebhookWithManager,
 		v2davisproblemsrouting.SetupWebhookWithManager,
+		v2eventsdataforwarding.SetupWebhookWithManager,
 		v2eventsingestsources.SetupWebhookWithManager,
 		v2eventspipelinegroups.SetupWebhookWithManager,
 		v2eventspipelines.SetupWebhookWithManager,
 		v2eventsrouting.SetupWebhookWithManager,
+		v2eventssdlcdataforwarding.SetupWebhookWithManager,
 		v2eventssdlcingestsources.SetupWebhookWithManager,
 		v2eventssdlcpipelinegroups.SetupWebhookWithManager,
 		v2eventssdlcpipelines.SetupWebhookWithManager,
 		v2eventssdlcrouting.SetupWebhookWithManager,
+		v2eventssecuritydataforwarding.SetupWebhookWithManager,
 		v2eventssecurityingestsources.SetupWebhookWithManager,
 		v2eventssecuritypipelinegroups.SetupWebhookWithManager,
 		v2eventssecuritypipelines.SetupWebhookWithManager,
 		v2eventssecurityrouting.SetupWebhookWithManager,
+		v2logsdataforwarding.SetupWebhookWithManager,
 		v2logsingestsources.SetupWebhookWithManager,
 		v2logspipelinegroups.SetupWebhookWithManager,
 		v2logspipelines.SetupWebhookWithManager,
 		v2logsrouting.SetupWebhookWithManager,
+		v2metricsdataforwarding.SetupWebhookWithManager,
 		v2metricsingestsources.SetupWebhookWithManager,
 		v2metricspipelinegroups.SetupWebhookWithManager,
 		v2metricspipelines.SetupWebhookWithManager,
 		v2metricsrouting.SetupWebhookWithManager,
+		v2securityeventsdataforwarding.SetupWebhookWithManager,
 		v2securityeventsingestsources.SetupWebhookWithManager,
 		v2securityeventspipelinegroups.SetupWebhookWithManager,
 		v2securityeventspipelines.SetupWebhookWithManager,
 		v2securityeventsrouting.SetupWebhookWithManager,
+		v2spansdataforwarding.SetupWebhookWithManager,
 		v2spansingestsources.SetupWebhookWithManager,
 		v2spanspipelinegroups.SetupWebhookWithManager,
 		v2spanspipelines.SetupWebhookWithManager,
 		v2spansrouting.SetupWebhookWithManager,
+		v2systemeventsdataforwarding.SetupWebhookWithManager,
 		v2systemeventsingestsources.SetupWebhookWithManager,
 		v2systemeventspipelinegroups.SetupWebhookWithManager,
 		v2systemeventspipelines.SetupWebhookWithManager,
 		v2systemeventsrouting.SetupWebhookWithManager,
+		v2usereventsdataforwarding.SetupWebhookWithManager,
 		v2usereventsingestsources.SetupWebhookWithManager,
 		v2usereventspipelinegroups.SetupWebhookWithManager,
 		v2usereventspipelines.SetupWebhookWithManager,
 		v2usereventsrouting.SetupWebhookWithManager,
+		v2usersessionsdataforwarding.SetupWebhookWithManager,
 		v2usersessionsingestsources.SetupWebhookWithManager,
 		v2usersessionspipelinegroups.SetupWebhookWithManager,
 		v2usersessionspipelines.SetupWebhookWithManager,
@@ -1632,6 +1706,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		availability.SetupWebhookWithManager,
 		groupdetection.SetupWebhookWithManager,
 		groupdetectionflags.SetupWebhookWithManager,
+		groupingrules.SetupWebhookWithManager,
 		groupmonitoring.SetupWebhookWithManager,
 		grouprum.SetupWebhookWithManager,
 		groupsimpledetection.SetupWebhookWithManager,
@@ -1687,12 +1762,13 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		eventsspan.SetupWebhookWithManager,
 		availabilitysynthetic.SetupWebhookWithManager,
 		location.SetupWebhookWithManager,
+		primarygrailtags.SetupWebhookWithManager,
 		settingstoken.SetupWebhookWithManager,
 		startfilters.SetupWebhookWithManager,
 		notificationtrello.SetupWebhookWithManager,
 		servicesmetrics.SetupWebhookWithManager,
 		servicesopentel.SetupWebhookWithManager,
-		windows.SetupWebhookWithManager,
+		windowsupdate.SetupWebhookWithManager,
 		basedsamplingurl.SetupWebhookWithManager,
 		analyticsusability.SetupWebhookWithManager,
 		actionmetrics.SetupWebhookWithManager,

@@ -20,11 +20,11 @@ type ConnectionInitParameters struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Role Based Authentication
+	// No documentation available
 	RoleBasedAuth []RoleBasedAuthInitParameters `json:"roleBasedAuth,omitempty" tf:"role_based_auth,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Web Identity
+	// No documentation available
 	WebIdentity []WebIdentityInitParameters `json:"webIdentity,omitempty" tf:"web_identity,omitempty"`
 }
 
@@ -38,11 +38,11 @@ type ConnectionObservation struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Role Based Authentication
+	// No documentation available
 	RoleBasedAuth []RoleBasedAuthObservation `json:"roleBasedAuth,omitempty" tf:"role_based_auth,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Web Identity
+	// No documentation available
 	WebIdentity []WebIdentityObservation `json:"webIdentity,omitempty" tf:"web_identity,omitempty"`
 }
 
@@ -54,36 +54,36 @@ type ConnectionParameters struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Role Based Authentication
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	RoleBasedAuth []RoleBasedAuthParameters `json:"roleBasedAuth,omitempty" tf:"role_based_auth,omitempty"`
 
 	// (Block List, Max: 1) No documentation available (see below for nested schema)
-	// Configuration required for authenticating via AWS Web Identity
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	WebIdentity []WebIdentityParameters `json:"webIdentity,omitempty" tf:"web_identity,omitempty"`
 }
 
 type RoleBasedAuthInitParameters struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	// +listType=set
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type RoleBasedAuthObservation struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	// +listType=set
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type RoleBasedAuthParameters struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.biz.carbon`, `DA`, `NONE`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
@@ -91,24 +91,24 @@ type RoleBasedAuthParameters struct {
 
 type WebIdentityInitParameters struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
 	// +listType=set
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type WebIdentityObservation struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
 	// +listType=set
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type WebIdentityParameters struct {
 
-	// (Set of String) Dynatrace integrations that can use this connection. Possible values: APP:dynatrace.biz.carbon, DA, NONE, SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
-	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`, `APP:dynatrace.biz.carbon`
+	// (Set of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.bo, SVC:com.dynatrace.da, SVC:com.dynatrace.grail, SVC:com.dynatrace.openpipeline
+	// Dynatrace integrations that can use this connection. Possible values: `APP:dynatrace.aws.connector`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Consumers []*string `json:"consumers" tf:"consumers,omitempty"`

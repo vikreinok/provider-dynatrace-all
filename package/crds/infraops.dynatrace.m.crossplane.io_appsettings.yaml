@@ -68,11 +68,6 @@ spec:
                       (Number) Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
                       Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
                     type: number
-                  invexDqlSortLimit:
-                    description: |-
-                      side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-                      Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-                    type: number
                   showMonitoringCandidates:
                     description: |-
                       (Boolean) When set to true, the app will display monitoring candidates in the Hosts table
@@ -106,11 +101,6 @@ spec:
                     description: |-
                       (Number) Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
                       Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
-                    type: number
-                  invexDqlSortLimit:
-                    description: |-
-                      side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-                      Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
                     type: number
                   showMonitoringCandidates:
                     description: |-
@@ -182,6 +172,15 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
+            - message: spec.forProvider.interfaceSaturationThreshold is a required
+                parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.interfaceSaturationThreshold)
+                || (has(self.initProvider) && has(self.initProvider.interfaceSaturationThreshold))'
+            - message: spec.forProvider.invexDqlQueryLimit is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.invexDqlQueryLimit)
+                || (has(self.initProvider) && has(self.initProvider.invexDqlQueryLimit))'
             - message: spec.forProvider.showMonitoringCandidates is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.showMonitoringCandidates)
@@ -207,11 +206,6 @@ spec:
                     description: |-
                       (Number) Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
                       Limit the number of results returned from Grail for Host, Network device, and Extensions entities.
-                    type: number
-                  invexDqlSortLimit:
-                    description: |-
-                      side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
-                      Limit for server-side sorting in Host, Network device and Extensions inventories. Sorting is disabled when the row count exceeds the configured threshold.
                     type: number
                   showMonitoringCandidates:
                     description: |-

@@ -15,48 +15,48 @@ import (
 
 type DisplayUnitInitParameters struct {
 
-	// (String) Base Unit
-	// Base Unit
+	// (String) Unit the DQL query returns its result in. Source unit for conversion.
+	// Unit the DQL query returns its result in. Source unit for conversion.
 	Base *string `json:"base,omitempty" tf:"base,omitempty"`
 
-	// (Number) Decimals
-	// Decimals
+	// 4) used when formatting the displayed value.
+	// Number of decimal places (0-4) used when formatting the displayed value.
 	Decimals *float64 `json:"decimals,omitempty" tf:"decimals,omitempty"`
 
-	// (String) display as unit
-	// display as unit
+	// is.
+	// Unit to display the value in after conversion. Use Default to show the base unit as-is.
 	Display *string `json:"display,omitempty" tf:"display,omitempty"`
 }
 
 type DisplayUnitObservation struct {
 
-	// (String) Base Unit
-	// Base Unit
+	// (String) Unit the DQL query returns its result in. Source unit for conversion.
+	// Unit the DQL query returns its result in. Source unit for conversion.
 	Base *string `json:"base,omitempty" tf:"base,omitempty"`
 
-	// (Number) Decimals
-	// Decimals
+	// 4) used when formatting the displayed value.
+	// Number of decimal places (0-4) used when formatting the displayed value.
 	Decimals *float64 `json:"decimals,omitempty" tf:"decimals,omitempty"`
 
-	// (String) display as unit
-	// display as unit
+	// is.
+	// Unit to display the value in after conversion. Use Default to show the base unit as-is.
 	Display *string `json:"display,omitempty" tf:"display,omitempty"`
 }
 
 type DisplayUnitParameters struct {
 
-	// (String) Base Unit
-	// Base Unit
+	// (String) Unit the DQL query returns its result in. Source unit for conversion.
+	// Unit the DQL query returns its result in. Source unit for conversion.
 	// +kubebuilder:validation:Optional
 	Base *string `json:"base" tf:"base,omitempty"`
 
-	// (Number) Decimals
-	// Decimals
+	// 4) used when formatting the displayed value.
+	// Number of decimal places (0-4) used when formatting the displayed value.
 	// +kubebuilder:validation:Optional
 	Decimals *float64 `json:"decimals" tf:"decimals,omitempty"`
 
-	// (String) display as unit
-	// display as unit
+	// is.
+	// Unit to display the value in after conversion. Use Default to show the base unit as-is.
 	// +kubebuilder:validation:Optional
 	Display *string `json:"display" tf:"display,omitempty"`
 }
@@ -117,130 +117,130 @@ type LinksParameters struct {
 
 type ObjectiveInitParameters struct {
 
-	// (Boolean) Enable auto adaptive threshold
-	// Enable auto adaptive threshold
+	// (Boolean) Dynamically computes thresholds from 30 days of history.
+	// Dynamically computes thresholds from 30 days of history.
 	AutoAdaptiveThresholdEnabled *bool `json:"autoAdaptiveThresholdEnabled,omitempty" tf:"auto_adaptive_threshold_enabled,omitempty"`
 
-	// (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-	// Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+	// (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+	// Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
 	ComparisonOperator *string `json:"comparisonOperator,omitempty" tf:"comparison_operator,omitempty"`
 
-	// (String) Description
-	// no documentation available
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional short explanation of what this objective measures.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Max: 1) Display Unit (see below for nested schema)
-	// Display Unit
+	// (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+	// Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
 	DisplayUnit []DisplayUnitInitParameters `json:"displayUnit,omitempty" tf:"display_unit,omitempty"`
 
-	// (String) DQL query
-	// DQL query
+	// (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+	// DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
 	DqlQuery *string `json:"dqlQuery,omitempty" tf:"dql_query,omitempty"`
 
 	// (Block List, Max: 1) Fields for adding relevant links to this objective. (see below for nested schema)
 	// Fields for adding relevant links to this objective.
 	Links []LinksInitParameters `json:"links,omitempty" tf:"links,omitempty"`
 
-	// (String) Name
-	// Objective name
+	// (String) Unique display name for this guardian.
+	// Unique name within this guardian. Included in every emitted validation event as the objective identifier.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Objective type. Possible values: DQL, REFERENCE_SLO
-	// Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+	// (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+	// How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
 	ObjectiveType *string `json:"objectiveType,omitempty" tf:"objective_type,omitempty"`
 
 	// (String) Please enter the metric key of your desired SLO. SLO metric keys have to start with 'func:slo.'
 	// Please enter the metric key of your desired SLO. SLO metric keys have to start with 'func:slo.'
 	ReferenceSLO *string `json:"referenceSlo,omitempty" tf:"reference_slo,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+	// Optional Grail segments to scope the DQL query to specific data.
 	Segments []SegmentsInitParameters `json:"segments,omitempty" tf:"segments,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+	// Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
 	Target *float64 `json:"target,omitempty" tf:"target,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+	// Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
 	Warning *float64 `json:"warning,omitempty" tf:"warning,omitempty"`
 }
 
 type ObjectiveObservation struct {
 
-	// (Boolean) Enable auto adaptive threshold
-	// Enable auto adaptive threshold
+	// (Boolean) Dynamically computes thresholds from 30 days of history.
+	// Dynamically computes thresholds from 30 days of history.
 	AutoAdaptiveThresholdEnabled *bool `json:"autoAdaptiveThresholdEnabled,omitempty" tf:"auto_adaptive_threshold_enabled,omitempty"`
 
-	// (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-	// Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+	// (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+	// Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
 	ComparisonOperator *string `json:"comparisonOperator,omitempty" tf:"comparison_operator,omitempty"`
 
-	// (String) Description
-	// no documentation available
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional short explanation of what this objective measures.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Max: 1) Display Unit (see below for nested schema)
-	// Display Unit
+	// (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+	// Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
 	DisplayUnit []DisplayUnitObservation `json:"displayUnit,omitempty" tf:"display_unit,omitempty"`
 
-	// (String) DQL query
-	// DQL query
+	// (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+	// DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
 	DqlQuery *string `json:"dqlQuery,omitempty" tf:"dql_query,omitempty"`
 
 	// (Block List, Max: 1) Fields for adding relevant links to this objective. (see below for nested schema)
 	// Fields for adding relevant links to this objective.
 	Links []LinksObservation `json:"links,omitempty" tf:"links,omitempty"`
 
-	// (String) Name
-	// Objective name
+	// (String) Unique display name for this guardian.
+	// Unique name within this guardian. Included in every emitted validation event as the objective identifier.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Objective type. Possible values: DQL, REFERENCE_SLO
-	// Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+	// (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+	// How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
 	ObjectiveType *string `json:"objectiveType,omitempty" tf:"objective_type,omitempty"`
 
 	// (String) Please enter the metric key of your desired SLO. SLO metric keys have to start with 'func:slo.'
 	// Please enter the metric key of your desired SLO. SLO metric keys have to start with 'func:slo.'
 	ReferenceSLO *string `json:"referenceSlo,omitempty" tf:"reference_slo,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+	// Optional Grail segments to scope the DQL query to specific data.
 	Segments []SegmentsObservation `json:"segments,omitempty" tf:"segments,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+	// Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
 	Target *float64 `json:"target,omitempty" tf:"target,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+	// Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
 	Warning *float64 `json:"warning,omitempty" tf:"warning,omitempty"`
 }
 
 type ObjectiveParameters struct {
 
-	// (Boolean) Enable auto adaptive threshold
-	// Enable auto adaptive threshold
+	// (Boolean) Dynamically computes thresholds from 30 days of history.
+	// Dynamically computes thresholds from 30 days of history.
 	// +kubebuilder:validation:Optional
 	AutoAdaptiveThresholdEnabled *bool `json:"autoAdaptiveThresholdEnabled,omitempty" tf:"auto_adaptive_threshold_enabled,omitempty"`
 
-	// (String) Comparison operator. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
-	// Comparison operator. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
+	// (String) Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL
+	// Pass/fail direction: use ≥ when higher values are better, ≤ when lower values are better. Possible values: `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`
 	// +kubebuilder:validation:Optional
 	ComparisonOperator *string `json:"comparisonOperator" tf:"comparison_operator,omitempty"`
 
-	// (String) Description
-	// no documentation available
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional short explanation of what this objective measures.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Max: 1) Display Unit (see below for nested schema)
-	// Display Unit
+	// (Block List, Max: 1) Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI. (see below for nested schema)
+	// Optional unit conversion and decimal formatting applied when displaying the DQL result in the UI.
 	// +kubebuilder:validation:Optional
 	DisplayUnit []DisplayUnitParameters `json:"displayUnit,omitempty" tf:"display_unit,omitempty"`
 
-	// (String) DQL query
-	// DQL query
+	// (String) DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
+	// DQL query to execute. The first numeric result becomes the objective value. Supports $variable interpolation.
 	// +kubebuilder:validation:Optional
 	DqlQuery *string `json:"dqlQuery,omitempty" tf:"dql_query,omitempty"`
 
@@ -249,13 +249,13 @@ type ObjectiveParameters struct {
 	// +kubebuilder:validation:Optional
 	Links []LinksParameters `json:"links,omitempty" tf:"links,omitempty"`
 
-	// (String) Name
-	// Objective name
+	// (String) Unique display name for this guardian.
+	// Unique name within this guardian. Included in every emitted validation event as the objective identifier.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) Objective type. Possible values: DQL, REFERENCE_SLO
-	// Objective type. Possible values: `DQL`, `REFERENCE_SLO`
+	// (String) How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: DQL, REFERENCE_SLO
+	// How the objective value is computed: via a DQL query or an existing SLO metric. Possible values: `DQL`, `REFERENCE_SLO`
 	// +kubebuilder:validation:Optional
 	ObjectiveType *string `json:"objectiveType" tf:"objective_type,omitempty"`
 
@@ -264,18 +264,18 @@ type ObjectiveParameters struct {
 	// +kubebuilder:validation:Optional
 	ReferenceSLO *string `json:"referenceSlo,omitempty" tf:"reference_slo,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Optional Grail segments to scope the DQL query to specific data. (see below for nested schema)
+	// Optional Grail segments to scope the DQL query to specific data.
 	// +kubebuilder:validation:Optional
 	Segments []SegmentsParameters `json:"segments,omitempty" tf:"segments,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
+	// Hard pass/fail threshold. Missing this value yields FAIL. If unset with no warning, status is always INFO.
 	// +kubebuilder:validation:Optional
 	Target *float64 `json:"target,omitempty" tf:"target,omitempty"`
 
-	// (Number) no documentation available
-	// no documentation available
+	// (Number) Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
+	// Soft threshold. Results between warning and target yield WARNING. When set alone, yields PASS or WARNING.
 	// +kubebuilder:validation:Optional
 	Warning *float64 `json:"warning,omitempty" tf:"warning,omitempty"`
 }
@@ -301,20 +301,20 @@ type ObjectivesParameters struct {
 
 type ReliabilityGuardianInitParameters struct {
 
-	// (String) Description
-	// Description
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional explanation of this guardian's purpose and scope.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (String) If set to null/'BIZ_EVENT' validation events stored as bizevents in Grail. If set to 'SDLC_EVENT' validation events stored as SDLC events. Possible values: BIZ_EVENT, SDLC_EVENT
 	// If set to null/'BIZ_EVENT' validation events stored as bizevents in Grail. If set to 'SDLC_EVENT' validation events stored as SDLC events. Possible values: `BIZ_EVENT`, `SDLC_EVENT`
 	EventKind *string `json:"eventKind,omitempty" tf:"event_kind,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) Unique display name for this guardian.
+	// Unique display name for this guardian.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-	// Objectives
+	// (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+	// The validation criteria evaluated each time this guardian is executed.
 	Objectives []ObjectivesInitParameters `json:"objectives,omitempty" tf:"objectives,omitempty"`
 
 	// (Set of String) Define key/value pairs that further describe this guardian.
@@ -329,8 +329,8 @@ type ReliabilityGuardianInitParameters struct {
 
 type ReliabilityGuardianObservation struct {
 
-	// (String) Description
-	// Description
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional explanation of this guardian's purpose and scope.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (String) If set to null/'BIZ_EVENT' validation events stored as bizevents in Grail. If set to 'SDLC_EVENT' validation events stored as SDLC events. Possible values: BIZ_EVENT, SDLC_EVENT
@@ -340,12 +340,12 @@ type ReliabilityGuardianObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) Unique display name for this guardian.
+	// Unique display name for this guardian.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-	// Objectives
+	// (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+	// The validation criteria evaluated each time this guardian is executed.
 	Objectives []ObjectivesObservation `json:"objectives,omitempty" tf:"objectives,omitempty"`
 
 	// (Set of String) Define key/value pairs that further describe this guardian.
@@ -360,8 +360,8 @@ type ReliabilityGuardianObservation struct {
 
 type ReliabilityGuardianParameters struct {
 
-	// (String) Description
-	// Description
+	// (String) Optional explanation of this guardian's purpose and scope.
+	// Optional explanation of this guardian's purpose and scope.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -370,13 +370,13 @@ type ReliabilityGuardianParameters struct {
 	// +kubebuilder:validation:Optional
 	EventKind *string `json:"eventKind,omitempty" tf:"event_kind,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) Unique display name for this guardian.
+	// Unique display name for this guardian.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Objectives (see below for nested schema)
-	// Objectives
+	// (Block List, Min: 1, Max: 1) The validation criteria evaluated each time this guardian is executed. (see below for nested schema)
+	// The validation criteria evaluated each time this guardian is executed.
 	// +kubebuilder:validation:Optional
 	Objectives []ObjectivesParameters `json:"objectives,omitempty" tf:"objectives,omitempty"`
 
@@ -414,34 +414,34 @@ type ReliabilityGuardianVariablesParameters struct {
 type SegmentInitParameters struct {
 
 	// (String) The ID of this resource.
-	// Segment ID
+	// Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-	// Segment Variables
+	// Variables to parameterize the segment filter.
 	Variables []VariablesInitParameters `json:"variables,omitempty" tf:"variables,omitempty"`
 }
 
 type SegmentObservation struct {
 
 	// (String) The ID of this resource.
-	// Segment ID
+	// Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-	// Segment Variables
+	// Variables to parameterize the segment filter.
 	Variables []VariablesObservation `json:"variables,omitempty" tf:"variables,omitempty"`
 }
 
 type SegmentParameters struct {
 
 	// (String) The ID of this resource.
-	// Segment ID
+	// Dynatrace Grail segment ID that scopes the DQL query to data within the segment.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
 
 	// (Block List, Max: 1) Define variables for dynamically defining DQL queries (see below for nested schema)
-	// Segment Variables
+	// Variables to parameterize the segment filter.
 	// +kubebuilder:validation:Optional
 	Variables []VariablesParameters `json:"variables,omitempty" tf:"variables,omitempty"`
 }
@@ -467,35 +467,35 @@ type SegmentsParameters struct {
 
 type VariableInitParameters struct {
 
-	// (String) Name
-	// Variable Name
+	// (String) Unique display name for this guardian.
+	// Name of the variable within the segment definition.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (List of String) Variable Values
-	// Variable Values
+	// value filter expansion.
+	// One or more values for the variable, enabling multi-value filter expansion.
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
 
 type VariableObservation struct {
 
-	// (String) Name
-	// Variable Name
+	// (String) Unique display name for this guardian.
+	// Name of the variable within the segment definition.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (List of String) Variable Values
-	// Variable Values
+	// value filter expansion.
+	// One or more values for the variable, enabling multi-value filter expansion.
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
 
 type VariableParameters struct {
 
-	// (String) Name
-	// Variable Name
+	// (String) Unique display name for this guardian.
+	// Name of the variable within the segment definition.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (List of String) Variable Values
-	// Variable Values
+	// value filter expansion.
+	// One or more values for the variable, enabling multi-value filter expansion.
 	// +kubebuilder:validation:Optional
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
@@ -521,35 +521,35 @@ type VariablesParameters struct {
 
 type VariablesVariableInitParameters struct {
 
-	// (String) Value
-	// Value
+	// (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+	// Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
 	Definition *string `json:"definition,omitempty" tf:"definition,omitempty"`
 
-	// (String) Name
-	// no documentation available
+	// (String) Unique display name for this guardian.
+	// Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type VariablesVariableObservation struct {
 
-	// (String) Value
-	// Value
+	// (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+	// Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
 	Definition *string `json:"definition,omitempty" tf:"definition,omitempty"`
 
-	// (String) Name
-	// no documentation available
+	// (String) Unique display name for this guardian.
+	// Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type VariablesVariableParameters struct {
 
-	// (String) Value
-	// Value
+	// (String) Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
+	// Default value substituted for $name in DQL queries. Can be overridden at runtime via execution context.
 	// +kubebuilder:validation:Optional
 	Definition *string `json:"definition" tf:"definition,omitempty"`
 
-	// (String) Name
-	// no documentation available
+	// (String) Unique display name for this guardian.
+	// Alphanumeric/underscore identifier referenced in DQL queries as $name. Must be unique within the guardian.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 }

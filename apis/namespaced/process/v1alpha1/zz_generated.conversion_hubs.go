@@ -16,6 +16,9 @@ func (tr *GroupDetection) Hub() {}
 func (tr *GroupDetectionFlags) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *GroupingRules) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *GroupMonitoring) Hub() {}
 
 // Hub marks this type as a conversion hub.

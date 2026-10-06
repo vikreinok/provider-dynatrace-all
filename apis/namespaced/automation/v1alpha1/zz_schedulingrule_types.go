@@ -259,7 +259,7 @@ type RecurrenceParameters struct {
 	// (String) Possible values are WORKING (Work days), HOLIDAYS (Holidays) and OFF (Weekends + Holidays)
 	// Possible values are `WORKING` (Work days), `HOLIDAYS` (Holidays) and `OFF` (Weekends + Holidays)
 	// +kubebuilder:validation:Optional
-	Workdays *string `json:"workdays" tf:"workdays,omitempty"`
+	Workdays *string `json:"workdays,omitempty" tf:"workdays,omitempty"`
 }
 
 type RelativeOffsetInitParameters struct {
@@ -303,7 +303,8 @@ type RelativeOffsetParameters struct {
 
 type SchedulingRuleInitParameters struct {
 
-	// (String)
+	// (String) The ID of the business calendar associated with the scheduling rule
+	// The ID of the business calendar associated with the scheduling rule
 	BusinessCalendar *string `json:"businessCalendar,omitempty" tf:"business_calendar,omitempty"`
 
 	// (String) An optional description for the scheduling rule
@@ -329,7 +330,8 @@ type SchedulingRuleInitParameters struct {
 
 type SchedulingRuleObservation struct {
 
-	// (String)
+	// (String) The ID of the business calendar associated with the scheduling rule
+	// The ID of the business calendar associated with the scheduling rule
 	BusinessCalendar *string `json:"businessCalendar,omitempty" tf:"business_calendar,omitempty"`
 
 	// (String) An optional description for the scheduling rule
@@ -358,7 +360,8 @@ type SchedulingRuleObservation struct {
 
 type SchedulingRuleParameters struct {
 
-	// (String)
+	// (String) The ID of the business calendar associated with the scheduling rule
+	// The ID of the business calendar associated with the scheduling rule
 	// +kubebuilder:validation:Optional
 	BusinessCalendar *string `json:"businessCalendar,omitempty" tf:"business_calendar,omitempty"`
 

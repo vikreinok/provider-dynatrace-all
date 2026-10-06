@@ -60,10 +60,11 @@ spec:
               forProvider:
                 properties:
                   applicationId:
-                    description: The scope of this setting
+                    description: The scope of this settings. If the settings should
+                      cover the whole environment, just don't specify any scope.
                     type: string
                   type:
-                    description: 'Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
+                    description: 'Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
                       `ONEAGENT`'
                     type: string
                   url:
@@ -88,10 +89,11 @@ spec:
                   autoscaler.
                 properties:
                   applicationId:
-                    description: The scope of this setting
+                    description: The scope of this settings. If the settings should
+                      cover the whole environment, just don't specify any scope.
                     type: string
                   type:
-                    description: 'Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
+                    description: 'Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
                       `ONEAGENT`'
                     type: string
                   url:
@@ -175,12 +177,13 @@ spec:
               atProvider:
                 properties:
                   applicationId:
-                    description: The scope of this setting
+                    description: The scope of this settings. If the settings should
+                      cover the whole environment, just don't specify any scope.
                     type: string
                   id:
                     type: string
                   type:
-                    description: 'Possible Values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
+                    description: 'Type. Possible values: `ACTIVEGATE`, `DEFAULT_CONFIG`,
                       `ONEAGENT`'
                     type: string
                   url:

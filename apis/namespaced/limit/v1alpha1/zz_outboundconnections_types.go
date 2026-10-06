@@ -53,15 +53,15 @@ type AllowedOutboundConnectionsParameters struct {
 
 type OutboundConnectionsInitParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	AllowedOutboundConnections []AllowedOutboundConnectionsInitParameters `json:"allowedOutboundConnections,omitempty" tf:"allowed_outbound_connections,omitempty"`
 }
 
 type OutboundConnectionsObservation struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	AllowedOutboundConnections []AllowedOutboundConnectionsObservation `json:"allowedOutboundConnections,omitempty" tf:"allowed_outbound_connections,omitempty"`
 
 	// (String) The ID of this resource.
@@ -70,8 +70,8 @@ type OutboundConnectionsObservation struct {
 
 type OutboundConnectionsParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	AllowedOutboundConnections []AllowedOutboundConnectionsParameters `json:"allowedOutboundConnections,omitempty" tf:"allowed_outbound_connections,omitempty"`
 }

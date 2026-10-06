@@ -60,8 +60,8 @@ spec:
                 properties:
                   dailyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -81,13 +81,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -109,8 +109,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -123,8 +123,8 @@ spec:
                     type: boolean
                   monthlyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -144,13 +144,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -177,8 +177,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -191,8 +191,8 @@ spec:
                     type: string
                   onceRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         recurrenceRange:
@@ -203,13 +203,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -217,13 +217,13 @@ spec:
                     type: array
                   recurrence:
                     description: |-
-                      (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-                      Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+                      (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+                      Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
                     type: string
                   weeklyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -243,13 +243,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -261,38 +261,38 @@ spec:
                             properties:
                               friday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               monday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               saturday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               sunday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               thursday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               tuesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               wednesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                             type: object
                           type: array
@@ -314,8 +314,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -337,8 +337,8 @@ spec:
                 properties:
                   dailyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -358,13 +358,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -386,8 +386,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -400,8 +400,8 @@ spec:
                     type: boolean
                   monthlyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -421,13 +421,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -454,8 +454,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -468,8 +468,8 @@ spec:
                     type: string
                   onceRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         recurrenceRange:
@@ -480,13 +480,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -494,13 +494,13 @@ spec:
                     type: array
                   recurrence:
                     description: |-
-                      (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-                      Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+                      (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+                      Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
                     type: string
                   weeklyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -520,13 +520,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -538,38 +538,38 @@ spec:
                             properties:
                               friday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               monday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               saturday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               sunday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               thursday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               tuesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               wednesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                             type: object
                           type: array
@@ -591,8 +591,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -677,8 +677,8 @@ spec:
                 properties:
                   dailyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -698,13 +698,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -726,8 +726,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -743,8 +743,8 @@ spec:
                     type: string
                   monthlyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -764,13 +764,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -797,8 +797,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array
@@ -811,8 +811,8 @@ spec:
                     type: string
                   onceRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         recurrenceRange:
@@ -823,13 +823,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -837,13 +837,13 @@ spec:
                     type: array
                   recurrence:
                     description: |-
-                      (String) Possible Values: MONTHLY, ONCE, DAILY, WEEKLY
-                      Possible Values: `MONTHLY`, `ONCE`, `DAILY`, `WEEKLY`
+                      (String) Recurrence. Possible values: DAILY, MONTHLY, ONCE, WEEKLY
+                      Recurrence. Possible values: `DAILY`, `MONTHLY`, `ONCE`, `WEEKLY`
                     type: string
                   weeklyRecurrence:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         every:
@@ -863,13 +863,13 @@ spec:
                             properties:
                               end:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                               start:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -881,38 +881,38 @@ spec:
                             properties:
                               friday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               monday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               saturday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               sunday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               thursday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               tuesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                               wednesday:
                                 description: |-
-                                  (Boolean) no documentation available
-                                  no documentation available
+                                  (Boolean) No documentation available
+                                  No documentation available
                                 type: boolean
                             type: object
                           type: array
@@ -934,8 +934,8 @@ spec:
                                 type: string
                               timeZone:
                                 description: |-
-                                  (String) Possible Values: GMT_06_00, GMT_12_00, GMT_10_00, GMT_07_00, GMT_00_00, GMT_11_00, GMT_03_00, GMT_01_00, GMT_05_00, GMT_09_00, GMT_02_00, GMT_04_00, GMT_08_00
-                                  Possible Values: `GMT_06_00`, `GMT_12_00`, `GMT_10_00`, `GMT_07_00`, `GMT_00_00`, `GMT_11_00`, `GMT_03_00`, `GMT_01_00`, `GMT_05_00`, `GMT_09_00`, `GMT_02_00`, `GMT_04_00`, `GMT_08_00`
+                                  01:00, GMT-02:00, GMT-03:00, GMT-04:00, GMT-05:00, GMT-06:00, GMT-07:00, GMT-08:00, GMT-09:00, GMT-10:00, GMT-11:00, GMT-12:00
+                                  Time zone. Possible values: `GMT+00:00`, `GMT+01:00`, `GMT+02:00`, `GMT+03:00`, `GMT+04:00`, `GMT+05:00`, `GMT+06:00`, `GMT+07:00`, `GMT+08:00`, `GMT+09:00`, `GMT+10:00`, `GMT+11:00`, `GMT+12:00`, `GMT-01:00`, `GMT-02:00`, `GMT-03:00`, `GMT-04:00`, `GMT-05:00`, `GMT-06:00`, `GMT-07:00`, `GMT-08:00`, `GMT-09:00`, `GMT-10:00`, `GMT-11:00`, `GMT-12:00`
                                 type: string
                             type: object
                           type: array

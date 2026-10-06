@@ -19,12 +19,12 @@ type ClientSecretInitParameters struct {
 	// Application (client) ID of your app registered in Microsoft Azure App registrations
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
 	// Client secret of your app registered in Microsoft Azure App registrations
 	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 
 	// (String) Directory (tenant) ID of Microsoft Entra ID
@@ -38,8 +38,8 @@ type ClientSecretObservation struct {
 	// Application (client) ID of your app registered in Microsoft Azure App registrations
 	ApplicationID *string `json:"applicationId,omitempty" tf:"application_id,omitempty"`
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 
 	// (String) Directory (tenant) ID of Microsoft Entra ID
@@ -54,13 +54,13 @@ type ClientSecretParameters struct {
 	// +kubebuilder:validation:Optional
 	ApplicationID *string `json:"applicationId" tf:"application_id,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
 	// Client secret of your app registered in Microsoft Azure App registrations
 	// +kubebuilder:validation:Optional
 	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
 	// +kubebuilder:validation:Optional
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 
@@ -72,12 +72,12 @@ type ClientSecretParameters struct {
 
 type ConnectionInitParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ClientSecret []ClientSecretInitParameters `json:"clientSecret,omitempty" tf:"client_secret,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	FederatedIdentityCredential []FederatedIdentityCredentialInitParameters `json:"federatedIdentityCredential,omitempty" tf:"federated_identity_credential,omitempty"`
 
 	// (String) The name of the connection
@@ -91,12 +91,12 @@ type ConnectionInitParameters struct {
 
 type ConnectionObservation struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ClientSecret []ClientSecretObservation `json:"clientSecret,omitempty" tf:"client_secret,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	FederatedIdentityCredential []FederatedIdentityCredentialObservation `json:"federatedIdentityCredential,omitempty" tf:"federated_identity_credential,omitempty"`
 
 	// (String) The ID of this resource.
@@ -113,13 +113,13 @@ type ConnectionObservation struct {
 
 type ConnectionParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ClientSecret []ClientSecretParameters `json:"clientSecret,omitempty" tf:"client_secret,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	FederatedIdentityCredential []FederatedIdentityCredentialParameters `json:"federatedIdentityCredential,omitempty" tf:"federated_identity_credential,omitempty"`
 
@@ -136,22 +136,22 @@ type ConnectionParameters struct {
 
 type FederatedIdentityCredentialInitParameters struct {
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type FederatedIdentityCredentialObservation struct {
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }
 
 type FederatedIdentityCredentialParameters struct {
 
-	// (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+	// (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+	// Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
 	// +kubebuilder:validation:Optional
 	Consumers []*string `json:"consumers,omitempty" tf:"consumers,omitempty"`
 }

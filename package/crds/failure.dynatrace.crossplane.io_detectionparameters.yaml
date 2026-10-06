@@ -89,20 +89,20 @@ spec:
                           x-kubernetes-list-type: set
                         http404NotFoundFailures:
                           description: |-
-                            (Boolean) Consider 404 HTTP response codes as failures
-                            Consider 404 HTTP response codes as failures
+                            side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+                            If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
                           type: boolean
                       type: object
                     type: array
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) A short description of this failure detection parameter set.
+                      A short description of this failure detection parameter set.
                     type: string
                   exceptionRules:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-                      Customize failure detection for specific exceptions and errors
+                      attribute-based conditions affect failure detection. (see below for nested schema)
+                      Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
                     items:
                       properties:
                         customErrorRules:
@@ -118,41 +118,44 @@ spec:
                                   properties:
                                     condition:
                                       description: |-
-                                        (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-                                        Request attribute condition
+                                        (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+                                        The condition that determines whether the request attribute value indicates a failure.
                                       items:
                                         properties:
                                           caseSensitive:
                                             description: |-
-                                              (Boolean) Case sensitive
-                                              Case sensitive
+                                              sensitive. Only applicable for string comparison types. Default: false.
+                                              If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
                                             type: boolean
                                           compareOperationType:
                                             description: |-
-                                              (String) Apply this comparison
-                                              Apply this comparison
+                                              (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+                                              * Integer types support `INTEGER_EQUALS` and related comparisons;
+                                              * Double types support `DOUBLE_EQUALS` and related comparisons.
                                             type: string
                                           doubleValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              point value to compare the request attribute against. Only applicable for double comparison types.
+                                              The floating-point value to compare the request attribute against. Only applicable for double comparison types.
                                             type: number
                                           intValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+                                              The integer value to compare the request attribute against. Only applicable for integer comparison types.
                                             type: number
                                           textValue:
                                             description: |-
-                                              (String) Value
-                                              Value
+                                              (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+                                              The text value to compare the request attribute against. Only applicable for string comparison types.
                                             type: string
                                         type: object
                                       type: array
                                     requestAttribute:
                                       description: |-
-                                        (String) Request attribute
-                                        Request attribute
+                                        (String) The ID of the request attribute to check. The request attribute must already be defined.
+                                        The ID of the request attribute to check. The request attribute must already be defined.
                                       type: string
                                   type: object
                                 type: array
@@ -185,18 +188,18 @@ spec:
                           type: array
                         ignoreAllExceptions:
                           description: |-
-                            (Boolean) Ignore all exceptions
-                            Ignore all exceptions
+                            (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+                            If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
                           type: boolean
                         ignoreSpanFailureDetection:
                           description: |-
-                            (Boolean) Ignore span failure detection
-                            Ignore span failure detection
+                            (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+                            If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
                           type: boolean
                         ignoredExceptions:
                           description: |-
-                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
                           items:
                             properties:
                               customHandledException:
@@ -220,8 +223,8 @@ spec:
                           type: array
                         successForcingExceptions:
                           description: |-
-                            (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-                            Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+                            (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+                            Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
                           items:
                             properties:
                               customHandledException:
@@ -247,36 +250,36 @@ spec:
                     type: array
                   httpResponseCodes:
                     description: |-
-                      (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-                      HTTP response codes
+                      side or client-side errors. (see below for nested schema)
+                      HTTP response code settings that control which response codes are treated as server-side or client-side errors.
                     items:
                       properties:
                         clientSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate client side errors
-                            HTTP response codes which indicate client side errors
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+                            A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
                           type: string
                         failOnMissingResponseCodeClientSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as client side error
-                            Treat missing HTTP response code as client side error
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         failOnMissingResponseCodeServerSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as server side errors
-                            Treat missing HTTP response code as server side errors
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         serverSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate an error on the server side
-                            HTTP response codes which indicate an error on the server side
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+                            A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
                           type: string
                       type: object
                     type: array
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) The display name of this failure detection parameter set.
+                      The display name of this failure detection parameter set.
                     type: string
                 type: object
               initProvider:
@@ -308,20 +311,20 @@ spec:
                           x-kubernetes-list-type: set
                         http404NotFoundFailures:
                           description: |-
-                            (Boolean) Consider 404 HTTP response codes as failures
-                            Consider 404 HTTP response codes as failures
+                            side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+                            If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
                           type: boolean
                       type: object
                     type: array
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) A short description of this failure detection parameter set.
+                      A short description of this failure detection parameter set.
                     type: string
                   exceptionRules:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-                      Customize failure detection for specific exceptions and errors
+                      attribute-based conditions affect failure detection. (see below for nested schema)
+                      Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
                     items:
                       properties:
                         customErrorRules:
@@ -337,41 +340,44 @@ spec:
                                   properties:
                                     condition:
                                       description: |-
-                                        (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-                                        Request attribute condition
+                                        (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+                                        The condition that determines whether the request attribute value indicates a failure.
                                       items:
                                         properties:
                                           caseSensitive:
                                             description: |-
-                                              (Boolean) Case sensitive
-                                              Case sensitive
+                                              sensitive. Only applicable for string comparison types. Default: false.
+                                              If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
                                             type: boolean
                                           compareOperationType:
                                             description: |-
-                                              (String) Apply this comparison
-                                              Apply this comparison
+                                              (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+                                              * Integer types support `INTEGER_EQUALS` and related comparisons;
+                                              * Double types support `DOUBLE_EQUALS` and related comparisons.
                                             type: string
                                           doubleValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              point value to compare the request attribute against. Only applicable for double comparison types.
+                                              The floating-point value to compare the request attribute against. Only applicable for double comparison types.
                                             type: number
                                           intValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+                                              The integer value to compare the request attribute against. Only applicable for integer comparison types.
                                             type: number
                                           textValue:
                                             description: |-
-                                              (String) Value
-                                              Value
+                                              (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+                                              The text value to compare the request attribute against. Only applicable for string comparison types.
                                             type: string
                                         type: object
                                       type: array
                                     requestAttribute:
                                       description: |-
-                                        (String) Request attribute
-                                        Request attribute
+                                        (String) The ID of the request attribute to check. The request attribute must already be defined.
+                                        The ID of the request attribute to check. The request attribute must already be defined.
                                       type: string
                                   type: object
                                 type: array
@@ -404,18 +410,18 @@ spec:
                           type: array
                         ignoreAllExceptions:
                           description: |-
-                            (Boolean) Ignore all exceptions
-                            Ignore all exceptions
+                            (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+                            If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
                           type: boolean
                         ignoreSpanFailureDetection:
                           description: |-
-                            (Boolean) Ignore span failure detection
-                            Ignore span failure detection
+                            (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+                            If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
                           type: boolean
                         ignoredExceptions:
                           description: |-
-                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
                           items:
                             properties:
                               customHandledException:
@@ -439,8 +445,8 @@ spec:
                           type: array
                         successForcingExceptions:
                           description: |-
-                            (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-                            Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+                            (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+                            Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
                           items:
                             properties:
                               customHandledException:
@@ -466,36 +472,36 @@ spec:
                     type: array
                   httpResponseCodes:
                     description: |-
-                      (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-                      HTTP response codes
+                      side or client-side errors. (see below for nested schema)
+                      HTTP response code settings that control which response codes are treated as server-side or client-side errors.
                     items:
                       properties:
                         clientSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate client side errors
-                            HTTP response codes which indicate client side errors
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+                            A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
                           type: string
                         failOnMissingResponseCodeClientSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as client side error
-                            Treat missing HTTP response code as client side error
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         failOnMissingResponseCodeServerSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as server side errors
-                            Treat missing HTTP response code as server side errors
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         serverSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate an error on the server side
-                            HTTP response codes which indicate an error on the server side
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+                            A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
                           type: string
                       type: object
                     type: array
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) The display name of this failure detection parameter set.
+                      The display name of this failure detection parameter set.
                     type: string
                 type: object
               managementPolicies:
@@ -622,20 +628,20 @@ spec:
                           x-kubernetes-list-type: set
                         http404NotFoundFailures:
                           description: |-
-                            (Boolean) Consider 404 HTTP response codes as failures
-                            Consider 404 HTTP response codes as failures
+                            side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+                            If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
                           type: boolean
                       type: object
                     type: array
                   description:
                     description: |-
-                      (String) Description
-                      Description
+                      (String) A short description of this failure detection parameter set.
+                      A short description of this failure detection parameter set.
                     type: string
                   exceptionRules:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-                      Customize failure detection for specific exceptions and errors
+                      attribute-based conditions affect failure detection. (see below for nested schema)
+                      Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
                     items:
                       properties:
                         customErrorRules:
@@ -651,41 +657,44 @@ spec:
                                   properties:
                                     condition:
                                       description: |-
-                                        (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-                                        Request attribute condition
+                                        (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+                                        The condition that determines whether the request attribute value indicates a failure.
                                       items:
                                         properties:
                                           caseSensitive:
                                             description: |-
-                                              (Boolean) Case sensitive
-                                              Case sensitive
+                                              sensitive. Only applicable for string comparison types. Default: false.
+                                              If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
                                             type: boolean
                                           compareOperationType:
                                             description: |-
-                                              (String) Apply this comparison
-                                              Apply this comparison
+                                              (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              The type of comparison to apply. Available types depend on the data type of the request attribute:
+                                              * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+                                              * Integer types support `INTEGER_EQUALS` and related comparisons;
+                                              * Double types support `DOUBLE_EQUALS` and related comparisons.
                                             type: string
                                           doubleValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              point value to compare the request attribute against. Only applicable for double comparison types.
+                                              The floating-point value to compare the request attribute against. Only applicable for double comparison types.
                                             type: number
                                           intValue:
                                             description: |-
-                                              (Number) Value
-                                              Value
+                                              (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+                                              The integer value to compare the request attribute against. Only applicable for integer comparison types.
                                             type: number
                                           textValue:
                                             description: |-
-                                              (String) Value
-                                              Value
+                                              (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+                                              The text value to compare the request attribute against. Only applicable for string comparison types.
                                             type: string
                                         type: object
                                       type: array
                                     requestAttribute:
                                       description: |-
-                                        (String) Request attribute
-                                        Request attribute
+                                        (String) The ID of the request attribute to check. The request attribute must already be defined.
+                                        The ID of the request attribute to check. The request attribute must already be defined.
                                       type: string
                                   type: object
                                 type: array
@@ -718,18 +727,18 @@ spec:
                           type: array
                         ignoreAllExceptions:
                           description: |-
-                            (Boolean) Ignore all exceptions
-                            Ignore all exceptions
+                            (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+                            If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
                           type: boolean
                         ignoreSpanFailureDetection:
                           description: |-
-                            (Boolean) Ignore span failure detection
-                            Ignore span failure detection
+                            (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+                            If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
                           type: boolean
                         ignoredExceptions:
                           description: |-
-                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+                            party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+                            Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
                           items:
                             properties:
                               customHandledException:
@@ -753,8 +762,8 @@ spec:
                           type: array
                         successForcingExceptions:
                           description: |-
-                            (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-                            Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+                            (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+                            Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
                           items:
                             properties:
                               customHandledException:
@@ -780,29 +789,29 @@ spec:
                     type: array
                   httpResponseCodes:
                     description: |-
-                      (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-                      HTTP response codes
+                      side or client-side errors. (see below for nested schema)
+                      HTTP response code settings that control which response codes are treated as server-side or client-side errors.
                     items:
                       properties:
                         clientSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate client side errors
-                            HTTP response codes which indicate client side errors
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+                            A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
                           type: string
                         failOnMissingResponseCodeClientSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as client side error
-                            Treat missing HTTP response code as client side error
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         failOnMissingResponseCodeServerSide:
                           description: |-
-                            (Boolean) Treat missing HTTP response code as server side errors
-                            Treat missing HTTP response code as server side errors
+                            and-forget call, a timeout, or an error. Default: false.
+                            If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
                           type: boolean
                         serverSideErrors:
                           description: |-
-                            (String) HTTP response codes which indicate an error on the server side
-                            HTTP response codes which indicate an error on the server side
+                            side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+                            A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
                           type: string
                       type: object
                     type: array
@@ -811,8 +820,8 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Name
-                      Name
+                      (String) The display name of this failure detection parameter set.
+                      The display name of this failure detection parameter set.
                     type: string
                 type: object
               conditions:

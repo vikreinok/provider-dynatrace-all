@@ -89,7 +89,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:
@@ -110,7 +110,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:
@@ -149,7 +149,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:
@@ -170,7 +170,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:
@@ -293,7 +293,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:
@@ -314,7 +314,7 @@ spec:
                                 description: Field name validation should be case-insensitive
                                 type: boolean
                               fieldDataType:
-                                description: 'Datatype. Possible Values: `BOOLEAN`,
+                                description: 'Datatype. Possible values: `BOOLEAN`,
                                   `NUMBER`, `STRING`'
                                 type: string
                               fieldName:

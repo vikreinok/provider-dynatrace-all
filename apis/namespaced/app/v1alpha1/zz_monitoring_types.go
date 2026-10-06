@@ -19,12 +19,12 @@ type AppMonitoringAppMonitoringInitParameters struct {
 	// App ID
 	AppID *string `json:"appId,omitempty" tf:"app_id,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, useDefault, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+	// (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+	// App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
 	CustomLogLevel *string `json:"customLogLevel,omitempty" tf:"custom_log_level,omitempty"`
 
-	// (String) Possible Values: off, on, useDefault
-	// Possible Values: `off`, `on`, `useDefault`
+	// (String) App specific function traces. Possible values: off, on, useDefault
+	// App specific function traces. Possible values: `off`, `on`, `useDefault`
 	CustomTraceLevel *string `json:"customTraceLevel,omitempty" tf:"custom_trace_level,omitempty"`
 }
 
@@ -34,12 +34,12 @@ type AppMonitoringAppMonitoringObservation struct {
 	// App ID
 	AppID *string `json:"appId,omitempty" tf:"app_id,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, useDefault, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+	// (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+	// App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
 	CustomLogLevel *string `json:"customLogLevel,omitempty" tf:"custom_log_level,omitempty"`
 
-	// (String) Possible Values: off, on, useDefault
-	// Possible Values: `off`, `on`, `useDefault`
+	// (String) App specific function traces. Possible values: off, on, useDefault
+	// App specific function traces. Possible values: `off`, `on`, `useDefault`
 	CustomTraceLevel *string `json:"customTraceLevel,omitempty" tf:"custom_trace_level,omitempty"`
 }
 
@@ -50,13 +50,13 @@ type AppMonitoringAppMonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	AppID *string `json:"appId" tf:"app_id,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, useDefault, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+	// (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+	// App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
 	// +kubebuilder:validation:Optional
 	CustomLogLevel *string `json:"customLogLevel" tf:"custom_log_level,omitempty"`
 
-	// (String) Possible Values: off, on, useDefault
-	// Possible Values: `off`, `on`, `useDefault`
+	// (String) App specific function traces. Possible values: off, on, useDefault
+	// App specific function traces. Possible values: `off`, `on`, `useDefault`
 	// +kubebuilder:validation:Optional
 	CustomTraceLevel *string `json:"customTraceLevel,omitempty" tf:"custom_trace_level,omitempty"`
 }
@@ -86,12 +86,12 @@ type MonitoringInitParameters struct {
 	// You can override the default monitoring setting for each app separately
 	AppMonitoring []AppMonitoringInitParameters `json:"appMonitoring,omitempty" tf:"app_monitoring,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `warn`
+	// (String) Default log level. Possible values: debug, error, info, off, warn
+	// Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
 	DefaultLogLevel *string `json:"defaultLogLevel,omitempty" tf:"default_log_level,omitempty"`
 
-	// (String) Possible Values: off, on
-	// Possible Values: `off`, `on`
+	// (String) App function traces. Possible values: off, on
+	// App function traces. Possible values: `off`, `on`
 	DefaultTraceLevel *string `json:"defaultTraceLevel,omitempty" tf:"default_trace_level,omitempty"`
 }
 
@@ -101,12 +101,12 @@ type MonitoringObservation struct {
 	// You can override the default monitoring setting for each app separately
 	AppMonitoring []AppMonitoringObservation `json:"appMonitoring,omitempty" tf:"app_monitoring,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `warn`
+	// (String) Default log level. Possible values: debug, error, info, off, warn
+	// Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
 	DefaultLogLevel *string `json:"defaultLogLevel,omitempty" tf:"default_log_level,omitempty"`
 
-	// (String) Possible Values: off, on
-	// Possible Values: `off`, `on`
+	// (String) App function traces. Possible values: off, on
+	// App function traces. Possible values: `off`, `on`
 	DefaultTraceLevel *string `json:"defaultTraceLevel,omitempty" tf:"default_trace_level,omitempty"`
 
 	// (String) The ID of this resource.
@@ -120,13 +120,13 @@ type MonitoringParameters struct {
 	// +kubebuilder:validation:Optional
 	AppMonitoring []AppMonitoringParameters `json:"appMonitoring,omitempty" tf:"app_monitoring,omitempty"`
 
-	// (String) Possible Values: debug, error, info, off, warn
-	// Possible Values: `debug`, `error`, `info`, `off`, `warn`
+	// (String) Default log level. Possible values: debug, error, info, off, warn
+	// Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
 	// +kubebuilder:validation:Optional
 	DefaultLogLevel *string `json:"defaultLogLevel,omitempty" tf:"default_log_level,omitempty"`
 
-	// (String) Possible Values: off, on
-	// Possible Values: `off`, `on`
+	// (String) App function traces. Possible values: off, on
+	// App function traces. Possible values: `off`, `on`
 	// +kubebuilder:validation:Optional
 	DefaultTraceLevel *string `json:"defaultTraceLevel,omitempty" tf:"default_trace_level,omitempty"`
 }
@@ -168,6 +168,7 @@ type Monitoring struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.defaultLogLevel) || (has(self.initProvider) && has(self.initProvider.defaultLogLevel))",message="spec.forProvider.defaultLogLevel is a required parameter"
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.defaultTraceLevel) || (has(self.initProvider) && has(self.initProvider.defaultTraceLevel))",message="spec.forProvider.defaultTraceLevel is a required parameter"
 	Spec   MonitoringSpec   `json:"spec"`
 	Status MonitoringStatus `json:"status,omitempty"`
 }

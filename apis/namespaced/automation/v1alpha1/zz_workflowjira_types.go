@@ -31,8 +31,8 @@ type WorkflowJiraInitParameters struct {
 	// Token for the selected authentication type
 	TokenSecretRef *v2.LocalSecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
 
-	// (String) Possible Values: Basic, Cloud_token, Pat
-	// Possible Values: `Basic`, `Cloud_token`, `Pat`
+	// token, pat
+	// Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String) URL of the Jira server
@@ -57,8 +57,8 @@ type WorkflowJiraObservation struct {
 	// The name of the Jira connection
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Possible Values: Basic, Cloud_token, Pat
-	// Possible Values: `Basic`, `Cloud_token`, `Pat`
+	// token, pat
+	// Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String) URL of the Jira server
@@ -92,8 +92,8 @@ type WorkflowJiraParameters struct {
 	// +kubebuilder:validation:Optional
 	TokenSecretRef *v2.LocalSecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
 
-	// (String) Possible Values: Basic, Cloud_token, Pat
-	// Possible Values: `Basic`, `Cloud_token`, `Pat`
+	// token, pat
+	// Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 

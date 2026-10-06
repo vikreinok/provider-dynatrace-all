@@ -11,3 +11,6 @@ func (tr *Availability) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Location) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrimaryGrailTags) Hub() {}

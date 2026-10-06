@@ -115,10 +115,20 @@ spec:
                             (Boolean) Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
                           type: boolean
+                        fullSessionReplayOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay Experience
+                            Enable New Session Replay Experience
+                          type: boolean
                         onCrash:
                           description: |-
                             (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
+                          type: boolean
+                        onCrashOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay on Crashes Experience
+                            Enable New Session Replay on Crashes Experience
                           type: boolean
                       type: object
                     type: array
@@ -193,10 +203,20 @@ spec:
                             (Boolean) Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
                           type: boolean
+                        fullSessionReplayOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay Experience
+                            Enable New Session Replay Experience
+                          type: boolean
                         onCrash:
                           description: |-
                             (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
+                          type: boolean
+                        onCrashOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay on Crashes Experience
+                            Enable New Session Replay on Crashes Experience
                           type: boolean
                       type: object
                     type: array
@@ -333,10 +353,20 @@ spec:
                             (Boolean) Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
                           type: boolean
+                        fullSessionReplayOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay Experience
+                            Enable New Session Replay Experience
+                          type: boolean
                         onCrash:
                           description: |-
                             (Boolean) Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the prerequisites for Session Replay.
                             Capture screen recordings that replay the user actions preceding all detected crashes. Before enabling, Dynatrace checks your system against the [prerequisites for Session Replay](https://dt-url.net/t23s0ppi).
+                          type: boolean
+                        onCrashOnGrail:
+                          description: |-
+                            (Boolean) Enable New Session Replay on Crashes Experience
+                            Enable New Session Replay on Crashes Experience
                           type: boolean
                       type: object
                     type: array

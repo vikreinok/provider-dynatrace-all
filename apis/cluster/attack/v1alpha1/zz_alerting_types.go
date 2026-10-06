@@ -19,8 +19,8 @@ type AlertingInitParameters struct {
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Set of String) Attack State
-	// Attack State
+	// (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+	// Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
 	// +listType=set
 	EnabledAttackMitigations []*string `json:"enabledAttackMitigations,omitempty" tf:"enabled_attack_mitigations,omitempty"`
 
@@ -35,8 +35,8 @@ type AlertingObservation struct {
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Set of String) Attack State
-	// Attack State
+	// (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+	// Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
 	// +listType=set
 	EnabledAttackMitigations []*string `json:"enabledAttackMitigations,omitempty" tf:"enabled_attack_mitigations,omitempty"`
 
@@ -55,8 +55,8 @@ type AlertingParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Set of String) Attack State
-	// Attack State
+	// (Set of String) Attack State. Possible values: BLOCKED_WITH_EXCEPTION, NONE_ALLOWLISTED, NONE_BLOCKING_DISABLED
+	// Attack State. Possible values: `BLOCKED_WITH_EXCEPTION`, `NONE_ALLOWLISTED`, `NONE_BLOCKING_DISABLED`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	EnabledAttackMitigations []*string `json:"enabledAttackMitigations,omitempty" tf:"enabled_attack_mitigations,omitempty"`

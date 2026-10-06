@@ -15,48 +15,48 @@ import (
 
 type ConditionInitParameters struct {
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type ConditionObservation struct {
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type ConditionParameters struct {
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	// +kubebuilder:validation:Optional
 	Operator *string `json:"operator" tf:"operator,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value" tf:"value,omitempty"`
 }
@@ -101,8 +101,8 @@ type DimensionFilterParameters struct {
 
 type EntityFilterInitParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Conditions []ConditionsInitParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
 	// (String) Dimension key
@@ -112,8 +112,8 @@ type EntityFilterInitParameters struct {
 
 type EntityFilterObservation struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	Conditions []ConditionsObservation `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
 	// (String) Dimension key
@@ -123,8 +123,8 @@ type EntityFilterObservation struct {
 
 type EntityFilterParameters struct {
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Conditions []ConditionsParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
@@ -144,12 +144,12 @@ type EventTemplateInitParameters struct {
 	// The description of the event to trigger.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-	// Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+	// (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+	// The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
 	EventType *string `json:"eventType,omitempty" tf:"event_type,omitempty"`
 
-	// value properties to be attached to the triggered event. (see below for nested schema)
-	// Set of additional key-value properties to be attached to the triggered event.
+	// value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+	// Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
 	Metadata []MetadataInitParameters `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
 	// (String) The title of the event to trigger.
@@ -167,12 +167,12 @@ type EventTemplateObservation struct {
 	// The description of the event to trigger.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-	// Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+	// (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+	// The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
 	EventType *string `json:"eventType,omitempty" tf:"event_type,omitempty"`
 
-	// value properties to be attached to the triggered event. (see below for nested schema)
-	// Set of additional key-value properties to be attached to the triggered event.
+	// value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+	// Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
 	Metadata []MetadataObservation `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
 	// (String) The title of the event to trigger.
@@ -192,13 +192,13 @@ type EventTemplateParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description" tf:"description,omitempty"`
 
-	// (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-	// Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+	// (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+	// The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
 	// +kubebuilder:validation:Optional
 	EventType *string `json:"eventType" tf:"event_type,omitempty"`
 
-	// value properties to be attached to the triggered event. (see below for nested schema)
-	// Set of additional key-value properties to be attached to the triggered event.
+	// value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+	// Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
 	// +kubebuilder:validation:Optional
 	Metadata []MetadataParameters `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
@@ -321,8 +321,8 @@ type FilterInitParameters struct {
 	// Dimension value
 	DimensionValue *string `json:"dimensionValue,omitempty" tf:"dimension_value,omitempty"`
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 }
 
@@ -336,8 +336,8 @@ type FilterObservation struct {
 	// Dimension value
 	DimensionValue *string `json:"dimensionValue,omitempty" tf:"dimension_value,omitempty"`
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 }
 
@@ -353,8 +353,8 @@ type FilterParameters struct {
 	// +kubebuilder:validation:Optional
 	DimensionValue *string `json:"dimensionValue" tf:"dimension_value,omitempty"`
 
-	// (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-	// Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+	// (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+	// Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
 	// +kubebuilder:validation:Optional
 	Operator *string `json:"operator,omitempty" tf:"operator,omitempty"`
 }
@@ -365,8 +365,8 @@ type MetadataInitParameters struct {
 	// Type 'dt.' for key hints.
 	MetadataKey *string `json:"metadataKey,omitempty" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	MetadataValue *string `json:"metadataValue,omitempty" tf:"metadata_value,omitempty"`
 }
 
@@ -376,8 +376,8 @@ type MetadataObservation struct {
 	// Type 'dt.' for key hints.
 	MetadataKey *string `json:"metadataKey,omitempty" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	MetadataValue *string `json:"metadataValue,omitempty" tf:"metadata_value,omitempty"`
 }
 
@@ -388,16 +388,16 @@ type MetadataParameters struct {
 	// +kubebuilder:validation:Optional
 	MetadataKey *string `json:"metadataKey" tf:"metadata_key,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) No documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	MetadataValue *string `json:"metadataValue" tf:"metadata_value,omitempty"`
 }
 
 type ModelPropertiesInitParameters struct {
 
-	// (String) Possible Values: ABOVE, BELOW, OUTSIDE
-	// Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+	// (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+	// Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
 	AlertCondition *string `json:"alertCondition,omitempty" tf:"alert_condition,omitempty"`
 
 	// (Boolean) The ability to set an alert on missing data in a metric. When enabled, missing data samples will be treated as violating samples defined in the advanced model properties. When disabled, missing data is not treated as a violation but will still contribute to dealerting. We recommend disabling alerting on missing data for sparse timeseries to avoid false alerts. To learn more, visit anomaly detection configuration.
@@ -424,8 +424,8 @@ type ModelPropertiesInitParameters struct {
 	// Controls the width of the confidence band and larger values lead to a less sensitive model
 	Tolerance *float64 `json:"tolerance,omitempty" tf:"tolerance,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// minute samples within the evaluation window that must violate to trigger an event.
@@ -435,8 +435,8 @@ type ModelPropertiesInitParameters struct {
 
 type ModelPropertiesObservation struct {
 
-	// (String) Possible Values: ABOVE, BELOW, OUTSIDE
-	// Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+	// (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+	// Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
 	AlertCondition *string `json:"alertCondition,omitempty" tf:"alert_condition,omitempty"`
 
 	// (Boolean) The ability to set an alert on missing data in a metric. When enabled, missing data samples will be treated as violating samples defined in the advanced model properties. When disabled, missing data is not treated as a violation but will still contribute to dealerting. We recommend disabling alerting on missing data for sparse timeseries to avoid false alerts. To learn more, visit anomaly detection configuration.
@@ -463,8 +463,8 @@ type ModelPropertiesObservation struct {
 	// Controls the width of the confidence band and larger values lead to a less sensitive model
 	Tolerance *float64 `json:"tolerance,omitempty" tf:"tolerance,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// minute samples within the evaluation window that must violate to trigger an event.
@@ -474,8 +474,8 @@ type ModelPropertiesObservation struct {
 
 type ModelPropertiesParameters struct {
 
-	// (String) Possible Values: ABOVE, BELOW, OUTSIDE
-	// Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+	// (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+	// Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
 	// +kubebuilder:validation:Optional
 	AlertCondition *string `json:"alertCondition" tf:"alert_condition,omitempty"`
 
@@ -509,8 +509,8 @@ type ModelPropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	Tolerance *float64 `json:"tolerance,omitempty" tf:"tolerance,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 
@@ -522,8 +522,8 @@ type ModelPropertiesParameters struct {
 
 type QueryDefinitionInitParameters struct {
 
-	// (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-	// Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+	// (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+	// Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
 	Aggregation *string `json:"aggregation,omitempty" tf:"aggregation,omitempty"`
 
 	// (Block List, Max: 1) Dimension filter (see below for nested schema)
@@ -550,15 +550,15 @@ type QueryDefinitionInitParameters struct {
 	// Minute offset of sliding evaluation window for metrics with latency
 	QueryOffset *float64 `json:"queryOffset,omitempty" tf:"query_offset,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type QueryDefinitionObservation struct {
 
-	// (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-	// Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+	// (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+	// Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
 	Aggregation *string `json:"aggregation,omitempty" tf:"aggregation,omitempty"`
 
 	// (Block List, Max: 1) Dimension filter (see below for nested schema)
@@ -585,15 +585,15 @@ type QueryDefinitionObservation struct {
 	// Minute offset of sliding evaluation window for metrics with latency
 	QueryOffset *float64 `json:"queryOffset,omitempty" tf:"query_offset,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type QueryDefinitionParameters struct {
 
-	// (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-	// Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+	// (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+	// Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
 	// +kubebuilder:validation:Optional
 	Aggregation *string `json:"aggregation,omitempty" tf:"aggregation,omitempty"`
 
@@ -627,8 +627,8 @@ type QueryDefinitionParameters struct {
 	// +kubebuilder:validation:Optional
 	QueryOffset *float64 `json:"queryOffset,omitempty" tf:"query_offset,omitempty"`
 
-	// (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-	// Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+	// key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+	// Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }

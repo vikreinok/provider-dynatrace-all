@@ -77,13 +77,13 @@ spec:
                                 type: string
                               customLogLevel:
                                 description: |-
-                                  (String) Possible Values: debug, error, info, off, useDefault, warn
-                                  Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+                                  (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+                                  App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
                                 type: string
                               customTraceLevel:
                                 description: |-
-                                  (String) Possible Values: off, on, useDefault
-                                  Possible Values: `off`, `on`, `useDefault`
+                                  (String) App specific function traces. Possible values: off, on, useDefault
+                                  App specific function traces. Possible values: `off`, `on`, `useDefault`
                                 type: string
                             type: object
                           type: array
@@ -91,13 +91,13 @@ spec:
                     type: array
                   defaultLogLevel:
                     description: |-
-                      (String) Possible Values: debug, error, info, off, warn
-                      Possible Values: `debug`, `error`, `info`, `off`, `warn`
+                      (String) Default log level. Possible values: debug, error, info, off, warn
+                      Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
                     type: string
                   defaultTraceLevel:
                     description: |-
-                      (String) Possible Values: off, on
-                      Possible Values: `off`, `on`
+                      (String) App function traces. Possible values: off, on
+                      App function traces. Possible values: `off`, `on`
                     type: string
                 type: object
               initProvider:
@@ -132,13 +132,13 @@ spec:
                                 type: string
                               customLogLevel:
                                 description: |-
-                                  (String) Possible Values: debug, error, info, off, useDefault, warn
-                                  Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+                                  (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+                                  App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
                                 type: string
                               customTraceLevel:
                                 description: |-
-                                  (String) Possible Values: off, on, useDefault
-                                  Possible Values: `off`, `on`, `useDefault`
+                                  (String) App specific function traces. Possible values: off, on, useDefault
+                                  App specific function traces. Possible values: `off`, `on`, `useDefault`
                                 type: string
                             type: object
                           type: array
@@ -146,13 +146,13 @@ spec:
                     type: array
                   defaultLogLevel:
                     description: |-
-                      (String) Possible Values: debug, error, info, off, warn
-                      Possible Values: `debug`, `error`, `info`, `off`, `warn`
+                      (String) Default log level. Possible values: debug, error, info, off, warn
+                      Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
                     type: string
                   defaultTraceLevel:
                     description: |-
-                      (String) Possible Values: off, on
-                      Possible Values: `off`, `on`
+                      (String) App function traces. Possible values: off, on
+                      App function traces. Possible values: `off`, `on`
                     type: string
                 type: object
               managementPolicies:
@@ -218,6 +218,10 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.defaultLogLevel)
                 || (has(self.initProvider) && has(self.initProvider.defaultLogLevel))'
+            - message: spec.forProvider.defaultTraceLevel is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.defaultTraceLevel)
+                || (has(self.initProvider) && has(self.initProvider.defaultTraceLevel))'
           status:
             description: MonitoringStatus defines the observed state of Monitoring.
             properties:
@@ -242,13 +246,13 @@ spec:
                                 type: string
                               customLogLevel:
                                 description: |-
-                                  (String) Possible Values: debug, error, info, off, useDefault, warn
-                                  Possible Values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
+                                  (String) App specific log level. Possible values: debug, error, info, off, useDefault, warn
+                                  App specific log level. Possible values: `debug`, `error`, `info`, `off`, `useDefault`, `warn`
                                 type: string
                               customTraceLevel:
                                 description: |-
-                                  (String) Possible Values: off, on, useDefault
-                                  Possible Values: `off`, `on`, `useDefault`
+                                  (String) App specific function traces. Possible values: off, on, useDefault
+                                  App specific function traces. Possible values: `off`, `on`, `useDefault`
                                 type: string
                             type: object
                           type: array
@@ -256,13 +260,13 @@ spec:
                     type: array
                   defaultLogLevel:
                     description: |-
-                      (String) Possible Values: debug, error, info, off, warn
-                      Possible Values: `debug`, `error`, `info`, `off`, `warn`
+                      (String) Default log level. Possible values: debug, error, info, off, warn
+                      Default log level. Possible values: `debug`, `error`, `info`, `off`, `warn`
                     type: string
                   defaultTraceLevel:
                     description: |-
-                      (String) Possible Values: off, on
-                      Possible Values: `off`, `on`
+                      (String) App function traces. Possible values: off, on
+                      App function traces. Possible values: `off`, `on`
                     type: string
                   id:
                     description: (String) The ID of this resource.

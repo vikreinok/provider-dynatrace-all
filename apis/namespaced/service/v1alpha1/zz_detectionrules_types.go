@@ -66,7 +66,7 @@ type DetectionRulesParameters struct {
 
 type RuleInitParameters struct {
 
-	// Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+	// Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 	//
 	// All attribute values contribute to the final service ID.
 	// +listType=set
@@ -77,7 +77,7 @@ type RuleInitParameters struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Rule name
@@ -91,7 +91,7 @@ type RuleInitParameters struct {
 
 type RuleObservation struct {
 
-	// Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+	// Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 	//
 	// All attribute values contribute to the final service ID.
 	// +listType=set
@@ -102,7 +102,7 @@ type RuleObservation struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Rule name
@@ -116,7 +116,7 @@ type RuleObservation struct {
 
 type RuleParameters struct {
 
-	// Define resource attributes that should not be part of the name but are required to detect the service, e.g. service.namespace or k8s.workload.kind.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
+	// Add resource attribute keys (e.g. service.namespace or k8s.workload.kind) that also detect unique services but are not included in the displayed service name.. Attributes specified here are required to apply the rule. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
 	//
 	// All attribute values contribute to the final service ID.
 	// +kubebuilder:validation:Optional
@@ -129,7 +129,7 @@ type RuleParameters struct {
 	// +kubebuilder:validation:Optional
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 

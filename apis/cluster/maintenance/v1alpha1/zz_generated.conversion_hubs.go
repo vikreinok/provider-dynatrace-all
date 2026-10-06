@@ -11,3 +11,6 @@ func (tr *Maintenance) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Window) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Windows) Hub() {}

@@ -72,20 +72,39 @@ spec:
                 type: string
               forProvider:
                 properties:
-                  insertAfter:
+                  externalApproval:
                     description: |-
-                      (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                    type: string
+                      (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+                      Accept external approvals can enable Slack users to directly respond to approval request.
+                    type: boolean
                   name:
                     description: |-
-                      (String) The name of the Slack connection
-                      The name of the Slack connection
+                      (String) Provide a unique and clearly identifiable connection name to your Slack App.
+                      Provide a unique and clearly identifiable connection name to your Slack App.
                     type: string
+                  signingSecretSecretRef:
+                    description: |-
+                      (String, Sensitive) The signing secret obtained from the Slack App Management UI.
+                      The signing secret obtained from the Slack App Management UI.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   tokenSecretRef:
                     description: |-
-                      (String, Sensitive) The bot token obtained from the Slack App Management UI
-                      The bot token obtained from the Slack App Management UI
+                      (String, Sensitive) The bot token obtained from the Slack App Management UI.
+                      The bot token obtained from the Slack App Management UI.
                     properties:
                       key:
                         description: The key to select.
@@ -115,20 +134,39 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
-                  insertAfter:
+                  externalApproval:
                     description: |-
-                      (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                    type: string
+                      (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+                      Accept external approvals can enable Slack users to directly respond to approval request.
+                    type: boolean
                   name:
                     description: |-
-                      (String) The name of the Slack connection
-                      The name of the Slack connection
+                      (String) Provide a unique and clearly identifiable connection name to your Slack App.
+                      Provide a unique and clearly identifiable connection name to your Slack App.
                     type: string
+                  signingSecretSecretRef:
+                    description: |-
+                      (String, Sensitive) The signing secret obtained from the Slack App Management UI.
+                      The signing secret obtained from the Slack App Management UI.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   tokenSecretRef:
                     description: |-
-                      (String, Sensitive) The bot token obtained from the Slack App Management UI
-                      The bot token obtained from the Slack App Management UI
+                      (String, Sensitive) The bot token obtained from the Slack App Management UI.
+                      The bot token obtained from the Slack App Management UI.
                     properties:
                       key:
                         description: The key to select.
@@ -246,18 +284,18 @@ spec:
             properties:
               atProvider:
                 properties:
+                  externalApproval:
+                    description: |-
+                      (Boolean) Accept external approvals can enable Slack users to directly respond to approval request.
+                      Accept external approvals can enable Slack users to directly respond to approval request.
+                    type: boolean
                   id:
                     description: (String) The ID of this resource.
                     type: string
-                  insertAfter:
-                    description: |-
-                      (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                      Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-                    type: string
                   name:
                     description: |-
-                      (String) The name of the Slack connection
-                      The name of the Slack connection
+                      (String) Provide a unique and clearly identifiable connection name to your Slack App.
+                      Provide a unique and clearly identifiable connection name to your Slack App.
                     type: string
                 type: object
               conditions:

@@ -71,7 +71,7 @@ type RuleInitParameters struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Specify attribute placeholders in curly braces, e.g. {http.route} or {rpc.method}.. Attribute value placeholders should be specified in curly braces, e.g. {http.route}, {rpc.method}. All attributes used in the placeholder are required for the rule to apply. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
@@ -79,7 +79,7 @@ type RuleInitParameters struct {
 	// If the resolved endpoint name on a given span is empty, the request will be ignored.
 	EndpointNameTemplate *string `json:"endpointNameTemplate,omitempty" tf:"endpoint_name_template,omitempty"`
 
-	// If condition matches. Possible Values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
+	// If condition matches. Possible values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
 	IfConditionMatches *string `json:"ifConditionMatches,omitempty" tf:"if_condition_matches,omitempty"`
 
 	// Rule name
@@ -93,7 +93,7 @@ type RuleObservation struct {
 	// If empty, the condition will always match.
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Specify attribute placeholders in curly braces, e.g. {http.route} or {rpc.method}.. Attribute value placeholders should be specified in curly braces, e.g. {http.route}, {rpc.method}. All attributes used in the placeholder are required for the rule to apply. If any of them is missing, the rule will not be applied and ruleset evaluation continues.
@@ -101,7 +101,7 @@ type RuleObservation struct {
 	// If the resolved endpoint name on a given span is empty, the request will be ignored.
 	EndpointNameTemplate *string `json:"endpointNameTemplate,omitempty" tf:"endpoint_name_template,omitempty"`
 
-	// If condition matches. Possible Values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
+	// If condition matches. Possible values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
 	IfConditionMatches *string `json:"ifConditionMatches,omitempty" tf:"if_condition_matches,omitempty"`
 
 	// Rule name
@@ -116,7 +116,7 @@ type RuleParameters struct {
 	// +kubebuilder:validation:Optional
 	Condition *string `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// no documentation available
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -126,7 +126,7 @@ type RuleParameters struct {
 	// +kubebuilder:validation:Optional
 	EndpointNameTemplate *string `json:"endpointNameTemplate,omitempty" tf:"endpoint_name_template,omitempty"`
 
-	// If condition matches. Possible Values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
+	// If condition matches. Possible values: `DETECT_REQUEST_ON_ENDPOINT`, `SUPPRESS_REQUEST`
 	// +kubebuilder:validation:Optional
 	IfConditionMatches *string `json:"ifConditionMatches" tf:"if_condition_matches,omitempty"`
 

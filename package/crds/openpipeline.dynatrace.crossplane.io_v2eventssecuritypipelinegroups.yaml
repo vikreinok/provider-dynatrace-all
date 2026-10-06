@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: V2EventsSecurityPipelinegroups is the Schema for the V2EventsSecurityPipelinegroupss
-          API. <no value>
+          API. The resource
         properties:
           apiVersion:
             description: |-
@@ -75,45 +75,52 @@ spec:
               forProvider:
                 properties:
                   composition:
-                    description: Composition
+                    description: |-
+                      (Block List, Max: 1) Composition (see below for nested schema)
+                      Composition
                     items:
                       properties:
                         pipelineGroupComposition:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
                           items:
                             properties:
                               isPipelinePlaceholder:
-                                description: Placeholder for the wrapped pipeline
+                                description: |-
+                                  (Boolean) Placeholder for the wrapped pipeline
+                                  Placeholder for the wrapped pipeline
                                 type: boolean
                               pipelineId:
-                                description: Pipeline ID
+                                description: |-
+                                  (String) Pipeline ID
+                                  Pipeline ID
                                 type: string
                               stages:
-                                description: stage configuration for this pipelines
+                                description: |-
+                                  (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
+                                  stage configuration for this pipelines
                                 items:
                                   properties:
                                     exclude:
-                                      description: 'exclude stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
-                                      description: 'include stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     type:
-                                      description: 'Stage configuration type. Possible
-                                        values: `exclude`, `include`, `includeAll`'
+                                      description: |-
+                                        (String) Stage configuration type. Possible values: exclude, include, includeAll
+                                        Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                                       type: string
                                   type: object
                                 type: array
@@ -122,39 +129,44 @@ spec:
                       type: object
                     type: array
                   displayName:
-                    description: Display name
+                    description: |-
+                      (String) Display name
+                      Display name
                     type: string
                   memberPipelines:
-                    description: Pipelines wrapped by this group
+                    description: |-
+                      (Set of String) Pipelines wrapped by this group
+                      Pipelines wrapped by this group
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   memberStages:
-                    description: stage configuration of the member pipelines
+                    description: |-
+                      (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
+                      stage configuration of the member pipelines
                     items:
                       properties:
                         exclude:
-                          description: 'exclude stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
-                          description: 'include stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         type:
-                          description: 'Stage configuration type. Possible values:
-                            `exclude`, `include`, `includeAll`'
+                          description: |-
+                            (String) Stage configuration type. Possible values: exclude, include, includeAll
+                            Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                           type: string
                       type: object
                     type: array
@@ -173,45 +185,52 @@ spec:
                   autoscaler.
                 properties:
                   composition:
-                    description: Composition
+                    description: |-
+                      (Block List, Max: 1) Composition (see below for nested schema)
+                      Composition
                     items:
                       properties:
                         pipelineGroupComposition:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
                           items:
                             properties:
                               isPipelinePlaceholder:
-                                description: Placeholder for the wrapped pipeline
+                                description: |-
+                                  (Boolean) Placeholder for the wrapped pipeline
+                                  Placeholder for the wrapped pipeline
                                 type: boolean
                               pipelineId:
-                                description: Pipeline ID
+                                description: |-
+                                  (String) Pipeline ID
+                                  Pipeline ID
                                 type: string
                               stages:
-                                description: stage configuration for this pipelines
+                                description: |-
+                                  (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
+                                  stage configuration for this pipelines
                                 items:
                                   properties:
                                     exclude:
-                                      description: 'exclude stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
-                                      description: 'include stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     type:
-                                      description: 'Stage configuration type. Possible
-                                        values: `exclude`, `include`, `includeAll`'
+                                      description: |-
+                                        (String) Stage configuration type. Possible values: exclude, include, includeAll
+                                        Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                                       type: string
                                   type: object
                                 type: array
@@ -220,39 +239,44 @@ spec:
                       type: object
                     type: array
                   displayName:
-                    description: Display name
+                    description: |-
+                      (String) Display name
+                      Display name
                     type: string
                   memberPipelines:
-                    description: Pipelines wrapped by this group
+                    description: |-
+                      (Set of String) Pipelines wrapped by this group
+                      Pipelines wrapped by this group
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   memberStages:
-                    description: stage configuration of the member pipelines
+                    description: |-
+                      (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
+                      stage configuration of the member pipelines
                     items:
                       properties:
                         exclude:
-                          description: 'exclude stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
-                          description: 'include stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         type:
-                          description: 'Stage configuration type. Possible values:
-                            `exclude`, `include`, `includeAll`'
+                          description: |-
+                            (String) Stage configuration type. Possible values: exclude, include, includeAll
+                            Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                           type: string
                       type: object
                     type: array
@@ -359,45 +383,52 @@ spec:
               atProvider:
                 properties:
                   composition:
-                    description: Composition
+                    description: |-
+                      (Block List, Max: 1) Composition (see below for nested schema)
+                      Composition
                     items:
                       properties:
                         pipelineGroupComposition:
+                          description: '(Block List, Min: 1) (see below for nested
+                            schema)'
                           items:
                             properties:
                               isPipelinePlaceholder:
-                                description: Placeholder for the wrapped pipeline
+                                description: |-
+                                  (Boolean) Placeholder for the wrapped pipeline
+                                  Placeholder for the wrapped pipeline
                                 type: boolean
                               pipelineId:
-                                description: Pipeline ID
+                                description: |-
+                                  (String) Pipeline ID
+                                  Pipeline ID
                                 type: string
                               stages:
-                                description: stage configuration for this pipelines
+                                description: |-
+                                  (Block List, Max: 1) stage configuration for this pipelines (see below for nested schema)
+                                  stage configuration for this pipelines
                                 items:
                                   properties:
                                     exclude:
-                                      description: 'exclude stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
-                                      description: 'include stages. Possible values:
-                                        `costAllocation`, `dataExtraction`, `davis`,
-                                        `metricExtraction`, `processing`, `productAllocation`,
-                                        `securityContext`, `smartscapeEdgeExtraction`,
-                                        `smartscapeNodeExtraction`, `storage`'
+                                      description: |-
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     type:
-                                      description: 'Stage configuration type. Possible
-                                        values: `exclude`, `include`, `includeAll`'
+                                      description: |-
+                                        (String) Stage configuration type. Possible values: exclude, include, includeAll
+                                        Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                                       type: string
                                   type: object
                                 type: array
@@ -406,41 +437,47 @@ spec:
                       type: object
                     type: array
                   displayName:
-                    description: Display name
+                    description: |-
+                      (String) Display name
+                      Display name
                     type: string
                   id:
+                    description: (String) The ID of this resource.
                     type: string
                   memberPipelines:
-                    description: Pipelines wrapped by this group
+                    description: |-
+                      (Set of String) Pipelines wrapped by this group
+                      Pipelines wrapped by this group
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   memberStages:
-                    description: stage configuration of the member pipelines
+                    description: |-
+                      (Block List, Min: 1, Max: 1) stage configuration of the member pipelines (see below for nested schema)
+                      stage configuration of the member pipelines
                     items:
                       properties:
                         exclude:
-                          description: 'exclude stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
-                          description: 'include stages. Possible values: `costAllocation`,
-                            `dataExtraction`, `davis`, `metricExtraction`, `processing`,
-                            `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`,
-                            `smartscapeNodeExtraction`, `storage`'
+                          description: |-
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         type:
-                          description: 'Stage configuration type. Possible values:
-                            `exclude`, `include`, `includeAll`'
+                          description: |-
+                            (String) Stage configuration type. Possible values: exclude, include, includeAll
+                            Stage configuration type. Possible values: `exclude`, `include`, `includeAll`
                           type: string
                       type: object
                     type: array

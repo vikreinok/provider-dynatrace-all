@@ -216,12 +216,12 @@ func (s *apiService) Lookup(ctx context.Context, entityType, entityName string) 
 	if err != nil {
 		return "", nil, 0, err
 	}
-	if s.platformToken != "" {
-		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.platformToken))
-	} else if s.apiToken != "" {
+	if s.apiToken != "" {
 		req.Header.Set("Authorization", fmt.Sprintf("Api-Token %s", s.apiToken))
+	} else if s.platformToken != "" {
+		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.platformToken))
 	} else {
-		return "", nil, 0, errors.New("neither platform_token nor dt_api_token is set in credentials")
+		return "", nil, 0, errors.New("neither dt_api_token nor platform_token is set in credentials")
 	}
 
 	resp, err := s.client.Do(req)

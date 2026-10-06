@@ -75,8 +75,8 @@ spec:
                 properties:
                   conditions:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-                      Conditions
+                      (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+                      A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
                     items:
                       properties:
                         condition:
@@ -86,61 +86,67 @@ spec:
                             properties:
                               attribute:
                                 description: |-
-                                  (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-                                  Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+                                  (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+                                  The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
                                 type: string
                               predicate:
                                 description: |-
-                                  (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-                                  Condition to check the attribute against
+                                  (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+                                  The predicate that tests the value of the attribute.
+
+                                  The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
                                 items:
                                   properties:
                                     caseSensitive:
                                       description: |-
-                                        (Boolean) Case sensitive
-                                        Case sensitive
+                                        sensitive. Default: false.
+                                        If `true`, the string comparison is case-sensitive. Default: `false`.
                                       type: boolean
                                     managementZones:
                                       description: |-
-                                        (Set of String) Management zones
-                                        Management zones
+                                        (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+                                        A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     predicateType:
                                       description: |-
-                                        (String) Predicate type
-                                        Predicate type
+                                        (String) The type of predicate to apply. Available types depend on the condition attribute:
+                                        The type of predicate to apply. Available types depend on the condition attribute:
+                                        * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+                                        * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+                                        * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+                                        * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
                                       type: string
                                     serviceType:
                                       description: |-
-                                        (Set of String) Service types
-                                        Service types
+                                        (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+                                        A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tagKeys:
                                       description: |-
-                                        (Set of String) Tag keys
-                                        Tag keys
+                                        (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+                                        A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tags:
                                       description: |-
-                                        (Set of String) Tags (exact match)
-                                        Tags (exact match)
+                                        (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+                                        A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     textValues:
                                       description: |-
-                                        (Set of String) Names
-                                        Names
+                                        (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+                                        A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
                                       items:
                                         type: string
                                       type: array
@@ -153,8 +159,8 @@ spec:
                     type: array
                   description:
                     description: |-
-                      (String) Rule description
-                      Rule description
+                      (String) A short description of this failure detection rule.
+                      A short description of this failure detection rule.
                     type: string
                   enabled:
                     description: |-
@@ -168,13 +174,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Rule name
-                      Rule name
+                      (String) The display name of this failure detection rule.
+                      The display name of this failure detection rule.
                     type: string
                   parameterId:
                     description: |-
-                      (String) Failure detection parameters
-                      Failure detection parameters
+                      (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+                      The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
                     type: string
                 type: object
               initProvider:
@@ -192,8 +198,8 @@ spec:
                 properties:
                   conditions:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-                      Conditions
+                      (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+                      A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
                     items:
                       properties:
                         condition:
@@ -203,61 +209,67 @@ spec:
                             properties:
                               attribute:
                                 description: |-
-                                  (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-                                  Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+                                  (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+                                  The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
                                 type: string
                               predicate:
                                 description: |-
-                                  (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-                                  Condition to check the attribute against
+                                  (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+                                  The predicate that tests the value of the attribute.
+
+                                  The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
                                 items:
                                   properties:
                                     caseSensitive:
                                       description: |-
-                                        (Boolean) Case sensitive
-                                        Case sensitive
+                                        sensitive. Default: false.
+                                        If `true`, the string comparison is case-sensitive. Default: `false`.
                                       type: boolean
                                     managementZones:
                                       description: |-
-                                        (Set of String) Management zones
-                                        Management zones
+                                        (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+                                        A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     predicateType:
                                       description: |-
-                                        (String) Predicate type
-                                        Predicate type
+                                        (String) The type of predicate to apply. Available types depend on the condition attribute:
+                                        The type of predicate to apply. Available types depend on the condition attribute:
+                                        * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+                                        * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+                                        * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+                                        * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
                                       type: string
                                     serviceType:
                                       description: |-
-                                        (Set of String) Service types
-                                        Service types
+                                        (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+                                        A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tagKeys:
                                       description: |-
-                                        (Set of String) Tag keys
-                                        Tag keys
+                                        (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+                                        A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tags:
                                       description: |-
-                                        (Set of String) Tags (exact match)
-                                        Tags (exact match)
+                                        (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+                                        A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     textValues:
                                       description: |-
-                                        (Set of String) Names
-                                        Names
+                                        (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+                                        A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
                                       items:
                                         type: string
                                       type: array
@@ -270,8 +282,8 @@ spec:
                     type: array
                   description:
                     description: |-
-                      (String) Rule description
-                      Rule description
+                      (String) A short description of this failure detection rule.
+                      A short description of this failure detection rule.
                     type: string
                   enabled:
                     description: |-
@@ -285,13 +297,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Rule name
-                      Rule name
+                      (String) The display name of this failure detection rule.
+                      The display name of this failure detection rule.
                     type: string
                   parameterId:
                     description: |-
-                      (String) Failure detection parameters
-                      Failure detection parameters
+                      (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+                      The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
                     type: string
                 type: object
               managementPolicies:
@@ -404,8 +416,8 @@ spec:
                 properties:
                   conditions:
                     description: |-
-                      (Block List, Min: 1, Max: 1) Conditions (see below for nested schema)
-                      Conditions
+                      (Block List, Min: 1, Max: 1) A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service. (see below for nested schema)
+                      A list of conditions for this rule. All conditions must be fulfilled for the rule to match a service.
                     items:
                       properties:
                         condition:
@@ -415,61 +427,67 @@ spec:
                             properties:
                               attribute:
                                 description: |-
-                                  (String) Possible Values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
-                                  Possible Values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
+                                  (String) The attribute to be checked. Possible values: PG_NAME, PG_TAG, SERVICE_MANAGEMENT_ZONE, SERVICE_NAME, SERVICE_TAG, SERVICE_TYPE
+                                  The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
                                 type: string
                               predicate:
                                 description: |-
-                                  (Block List, Min: 1, Max: 1) Condition to check the attribute against (see below for nested schema)
-                                  Condition to check the attribute against
+                                  (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
+                                  The predicate that tests the value of the attribute.
+
+                                  The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf).
                                 items:
                                   properties:
                                     caseSensitive:
                                       description: |-
-                                        (Boolean) Case sensitive
-                                        Case sensitive
+                                        sensitive. Default: false.
+                                        If `true`, the string comparison is case-sensitive. Default: `false`.
                                       type: boolean
                                     managementZones:
                                       description: |-
-                                        (Set of String) Management zones
-                                        Management zones
+                                        (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type MANAGEMENT_ZONES_CONTAINS_ALL.
+                                        A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     predicateType:
                                       description: |-
-                                        (String) Predicate type
-                                        Predicate type
+                                        (String) The type of predicate to apply. Available types depend on the condition attribute:
+                                        The type of predicate to apply. Available types depend on the condition attribute:
+                                        * `SERVICE_NAME` and `PG_NAME` support `STRING_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`;
+                                        * `SERVICE_TYPE` supports `SERVICE_TYPE_EQUALS`;
+                                        * `SERVICE_MANAGEMENT_ZONE` supports `MANAGEMENT_ZONES_CONTAINS_ALL`;
+                                        * `SERVICE_TAG` and `PG_TAG` support `TAG_EQUALS` and `TAG_KEY_EQUALS`.
                                       type: string
                                     serviceType:
                                       description: |-
-                                        (Set of String) Service types
-                                        Service types
+                                        (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type SERVICE_TYPE_EQUALS. Possible values: CICS, CICSInteraction, CustomApplication, Database, EnterpriseServiceBus, External, IMS, IMSInteraction, Messaging, Method, Mobile, Process, QueueInteraction, QueueListener, RMI, RemoteCall, SaasVendor, WebRequest, WebService, WebSite, zOSConnect
+                                        A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tagKeys:
                                       description: |-
-                                        (Set of String) Tag keys
-                                        Tag keys
+                                        (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type TAG_KEY_EQUALS.
+                                        A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     tags:
                                       description: |-
-                                        (Set of String) Tags (exact match)
-                                        Tags (exact match)
+                                        (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type TAG_EQUALS.
+                                        A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     textValues:
                                       description: |-
-                                        (Set of String) Names
-                                        Names
+                                        (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
+                                        A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
                                       items:
                                         type: string
                                       type: array
@@ -482,8 +500,8 @@ spec:
                     type: array
                   description:
                     description: |-
-                      (String) Rule description
-                      Rule description
+                      (String) A short description of this failure detection rule.
+                      A short description of this failure detection rule.
                     type: string
                   enabled:
                     description: |-
@@ -500,13 +518,13 @@ spec:
                     type: string
                   name:
                     description: |-
-                      (String) Rule name
-                      Rule name
+                      (String) The display name of this failure detection rule.
+                      The display name of this failure detection rule.
                     type: string
                   parameterId:
                     description: |-
-                      (String) Failure detection parameters
-                      Failure detection parameters
+                      (String) The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
+                      The ID of the failure detection parameter set to apply when this rule matches. The parameter set must already exist.
                     type: string
                 type: object
               conditions:

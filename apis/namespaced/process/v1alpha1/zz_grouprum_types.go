@@ -23,8 +23,8 @@ type GroupRumInitParameters struct {
 	// * deliver the monitoring code
 	Enable *bool `json:"enable,omitempty" tf:"enable,omitempty"`
 
-	// PROCESS_GROUP-XXXXXXXXXXXXXXXX
-	// The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ProcessGroupID *string `json:"processGroupId,omitempty" tf:"process_group_id,omitempty"`
 }
 
@@ -41,8 +41,8 @@ type GroupRumObservation struct {
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// PROCESS_GROUP-XXXXXXXXXXXXXXXX
-	// The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	ProcessGroupID *string `json:"processGroupId,omitempty" tf:"process_group_id,omitempty"`
 }
 
@@ -57,8 +57,8 @@ type GroupRumParameters struct {
 	// +kubebuilder:validation:Optional
 	Enable *bool `json:"enable,omitempty" tf:"enable,omitempty"`
 
-	// PROCESS_GROUP-XXXXXXXXXXXXXXXX
-	// The scope of this setting - PROCESS_GROUP-XXXXXXXXXXXXXXXX
+	// (String) The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
+	// The scope of this settings. If the settings should cover the whole environment, just don't specify any scope.
 	// +kubebuilder:validation:Optional
 	ProcessGroupID *string `json:"processGroupId,omitempty" tf:"process_group_id,omitempty"`
 }

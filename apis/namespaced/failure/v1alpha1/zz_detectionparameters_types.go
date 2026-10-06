@@ -20,8 +20,8 @@ type BrokenLinksInitParameters struct {
 	// +listType=set
 	BrokenLinkDomains []*string `json:"brokenLinkDomains,omitempty" tf:"broken_link_domains,omitempty"`
 
-	// (Boolean) Consider 404 HTTP response codes as failures
-	// Consider 404 HTTP response codes as failures
+	// side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+	// If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
 	HTTP404NotFoundFailures *bool `json:"http404NotFoundFailures,omitempty" tf:"http_404_not_found_failures,omitempty"`
 }
 
@@ -32,8 +32,8 @@ type BrokenLinksObservation struct {
 	// +listType=set
 	BrokenLinkDomains []*string `json:"brokenLinkDomains,omitempty" tf:"broken_link_domains,omitempty"`
 
-	// (Boolean) Consider 404 HTTP response codes as failures
-	// Consider 404 HTTP response codes as failures
+	// side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+	// If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
 	HTTP404NotFoundFailures *bool `json:"http404NotFoundFailures,omitempty" tf:"http_404_not_found_failures,omitempty"`
 }
 
@@ -45,117 +45,126 @@ type BrokenLinksParameters struct {
 	// +listType=set
 	BrokenLinkDomains []*string `json:"brokenLinkDomains,omitempty" tf:"broken_link_domains,omitempty"`
 
-	// (Boolean) Consider 404 HTTP response codes as failures
-	// Consider 404 HTTP response codes as failures
+	// side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: false.
+	// If `true`, HTTP 404 response codes are treated as server-side service failures. Only applicable when 404 is not already in the list of failing server-side HTTP response codes. Default: `false`.
 	// +kubebuilder:validation:Optional
 	HTTP404NotFoundFailures *bool `json:"http404NotFoundFailures" tf:"http_404_not_found_failures,omitempty"`
 }
 
 type ConditionInitParameters struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Only applicable for string comparison types. Default: false.
+	// If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (String) Apply this comparison
-	// Apply this comparison
+	// (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+	// * Integer types support `INTEGER_EQUALS` and related comparisons;
+	// * Double types support `DOUBLE_EQUALS` and related comparisons.
 	CompareOperationType *string `json:"compareOperationType,omitempty" tf:"compare_operation_type,omitempty"`
 
-	// (Number) Value
-	// Value
+	// point value to compare the request attribute against. Only applicable for double comparison types.
+	// The floating-point value to compare the request attribute against. Only applicable for double comparison types.
 	DoubleValue *float64 `json:"doubleValue,omitempty" tf:"double_value,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+	// The integer value to compare the request attribute against. Only applicable for integer comparison types.
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (String) Value
-	// Value
+	// (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+	// The text value to compare the request attribute against. Only applicable for string comparison types.
 	TextValue *string `json:"textValue,omitempty" tf:"text_value,omitempty"`
 }
 
 type ConditionObservation struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Only applicable for string comparison types. Default: false.
+	// If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (String) Apply this comparison
-	// Apply this comparison
+	// (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+	// * Integer types support `INTEGER_EQUALS` and related comparisons;
+	// * Double types support `DOUBLE_EQUALS` and related comparisons.
 	CompareOperationType *string `json:"compareOperationType,omitempty" tf:"compare_operation_type,omitempty"`
 
-	// (Number) Value
-	// Value
+	// point value to compare the request attribute against. Only applicable for double comparison types.
+	// The floating-point value to compare the request attribute against. Only applicable for double comparison types.
 	DoubleValue *float64 `json:"doubleValue,omitempty" tf:"double_value,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+	// The integer value to compare the request attribute against. Only applicable for integer comparison types.
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (String) Value
-	// Value
+	// (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+	// The text value to compare the request attribute against. Only applicable for string comparison types.
 	TextValue *string `json:"textValue,omitempty" tf:"text_value,omitempty"`
 }
 
 type ConditionParameters struct {
 
-	// (Boolean) Case sensitive
-	// Case sensitive
+	// sensitive. Only applicable for string comparison types. Default: false.
+	// If `true`, the comparison is case-sensitive. Only applicable for string comparison types. Default: `false`.
 	// +kubebuilder:validation:Optional
 	CaseSensitive *bool `json:"caseSensitive,omitempty" tf:"case_sensitive,omitempty"`
 
-	// (String) Apply this comparison
-	// Apply this comparison
+	// (String) The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// The type of comparison to apply. Available types depend on the data type of the request attribute:
+	// * String types support `STRING_EXISTS`, `STRING_EQUALS`, `NOT_STRING_EQUALS`, `STARTS_WITH`, `NOT_STARTS_WITH`, `CONTAINS`, `NOT_CONTAINS`, `ENDS_WITH`, `NOT_ENDS_WITH`.
+	// * Integer types support `INTEGER_EQUALS` and related comparisons;
+	// * Double types support `DOUBLE_EQUALS` and related comparisons.
 	// +kubebuilder:validation:Optional
 	CompareOperationType *string `json:"compareOperationType" tf:"compare_operation_type,omitempty"`
 
-	// (Number) Value
-	// Value
+	// point value to compare the request attribute against. Only applicable for double comparison types.
+	// The floating-point value to compare the request attribute against. Only applicable for double comparison types.
 	// +kubebuilder:validation:Optional
 	DoubleValue *float64 `json:"doubleValue,omitempty" tf:"double_value,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the request attribute against. Only applicable for integer comparison types.
+	// The integer value to compare the request attribute against. Only applicable for integer comparison types.
 	// +kubebuilder:validation:Optional
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (String) Value
-	// Value
+	// (String) The text value to compare the request attribute against. Only applicable for string comparison types.
+	// The text value to compare the request attribute against. Only applicable for string comparison types.
 	// +kubebuilder:validation:Optional
 	TextValue *string `json:"textValue,omitempty" tf:"text_value,omitempty"`
 }
 
 type CustomErrorRuleInitParameters struct {
 
-	// (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-	// Request attribute condition
+	// (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+	// The condition that determines whether the request attribute value indicates a failure.
 	Condition []ConditionInitParameters `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (String) Request attribute
-	// Request attribute
+	// (String) The ID of the request attribute to check. The request attribute must already be defined.
+	// The ID of the request attribute to check. The request attribute must already be defined.
 	RequestAttribute *string `json:"requestAttribute,omitempty" tf:"request_attribute,omitempty"`
 }
 
 type CustomErrorRuleObservation struct {
 
-	// (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-	// Request attribute condition
+	// (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+	// The condition that determines whether the request attribute value indicates a failure.
 	Condition []ConditionObservation `json:"condition,omitempty" tf:"condition,omitempty"`
 
-	// (String) Request attribute
-	// Request attribute
+	// (String) The ID of the request attribute to check. The request attribute must already be defined.
+	// The ID of the request attribute to check. The request attribute must already be defined.
 	RequestAttribute *string `json:"requestAttribute,omitempty" tf:"request_attribute,omitempty"`
 }
 
 type CustomErrorRuleParameters struct {
 
-	// (Block List, Min: 1, Max: 1) Request attribute condition (see below for nested schema)
-	// Request attribute condition
+	// (Block List, Min: 1, Max: 1) The condition that determines whether the request attribute value indicates a failure. (see below for nested schema)
+	// The condition that determines whether the request attribute value indicates a failure.
 	// +kubebuilder:validation:Optional
 	Condition []ConditionParameters `json:"condition" tf:"condition,omitempty"`
 
-	// (String) Request attribute
-	// Request attribute
+	// (String) The ID of the request attribute to check. The request attribute must already be defined.
+	// The ID of the request attribute to check. The request attribute must already be defined.
 	// +kubebuilder:validation:Optional
 	RequestAttribute *string `json:"requestAttribute" tf:"request_attribute,omitempty"`
 }
@@ -239,20 +248,20 @@ type DetectionParametersInitParameters struct {
 	// HTTP 404 response codes are thrown when a web server can't find a certain page. 404s are classified as broken links on the client side and therefore aren't considered to be service failures. By enabling this setting, you can have 404s treated as server-side service failures.
 	BrokenLinks []BrokenLinksInitParameters `json:"brokenLinks,omitempty" tf:"broken_links,omitempty"`
 
-	// (String) Description
-	// Description
+	// (String) A short description of this failure detection parameter set.
+	// A short description of this failure detection parameter set.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-	// Customize failure detection for specific exceptions and errors
+	// attribute-based conditions affect failure detection. (see below for nested schema)
+	// Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
 	ExceptionRules []ExceptionRulesInitParameters `json:"exceptionRules,omitempty" tf:"exception_rules,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-	// HTTP response codes
+	// side or client-side errors. (see below for nested schema)
+	// HTTP response code settings that control which response codes are treated as server-side or client-side errors.
 	HTTPResponseCodes []HTTPResponseCodesInitParameters `json:"httpResponseCodes,omitempty" tf:"http_response_codes,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) The display name of this failure detection parameter set.
+	// The display name of this failure detection parameter set.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
@@ -262,23 +271,23 @@ type DetectionParametersObservation struct {
 	// HTTP 404 response codes are thrown when a web server can't find a certain page. 404s are classified as broken links on the client side and therefore aren't considered to be service failures. By enabling this setting, you can have 404s treated as server-side service failures.
 	BrokenLinks []BrokenLinksObservation `json:"brokenLinks,omitempty" tf:"broken_links,omitempty"`
 
-	// (String) Description
-	// Description
+	// (String) A short description of this failure detection parameter set.
+	// A short description of this failure detection parameter set.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-	// Customize failure detection for specific exceptions and errors
+	// attribute-based conditions affect failure detection. (see below for nested schema)
+	// Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
 	ExceptionRules []ExceptionRulesObservation `json:"exceptionRules,omitempty" tf:"exception_rules,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-	// HTTP response codes
+	// side or client-side errors. (see below for nested schema)
+	// HTTP response code settings that control which response codes are treated as server-side or client-side errors.
 	HTTPResponseCodes []HTTPResponseCodesObservation `json:"httpResponseCodes,omitempty" tf:"http_response_codes,omitempty"`
 
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) The display name of this failure detection parameter set.
+	// The display name of this failure detection parameter set.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
@@ -289,23 +298,23 @@ type DetectionParametersParameters struct {
 	// +kubebuilder:validation:Optional
 	BrokenLinks []BrokenLinksParameters `json:"brokenLinks,omitempty" tf:"broken_links,omitempty"`
 
-	// (String) Description
-	// Description
+	// (String) A short description of this failure detection parameter set.
+	// A short description of this failure detection parameter set.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) Customize failure detection for specific exceptions and errors (see below for nested schema)
-	// Customize failure detection for specific exceptions and errors
+	// attribute-based conditions affect failure detection. (see below for nested schema)
+	// Exception and custom error rules that determine how specific exceptions, handled errors, and request-attribute-based conditions affect failure detection.
 	// +kubebuilder:validation:Optional
 	ExceptionRules []ExceptionRulesParameters `json:"exceptionRules,omitempty" tf:"exception_rules,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) HTTP response codes (see below for nested schema)
-	// HTTP response codes
+	// side or client-side errors. (see below for nested schema)
+	// HTTP response code settings that control which response codes are treated as server-side or client-side errors.
 	// +kubebuilder:validation:Optional
 	HTTPResponseCodes []HTTPResponseCodesParameters `json:"httpResponseCodes,omitempty" tf:"http_response_codes,omitempty"`
 
-	// (String) Name
-	// Name
+	// (String) The display name of this failure detection parameter set.
+	// The display name of this failure detection parameter set.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
@@ -320,20 +329,20 @@ type ExceptionRulesInitParameters struct {
 	// There may be situations where your application code handles exceptions gracefully in a manner that these failures aren't detected by Dynatrace. Use this setting to define specific gracefully-handled exceptions that should be treated as service failures.
 	CustomHandledExceptions []CustomHandledExceptionsInitParameters `json:"customHandledExceptions,omitempty" tf:"custom_handled_exceptions,omitempty"`
 
-	// (Boolean) Ignore all exceptions
-	// Ignore all exceptions
+	// (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+	// If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
 	IgnoreAllExceptions *bool `json:"ignoreAllExceptions,omitempty" tf:"ignore_all_exceptions,omitempty"`
 
-	// (Boolean) Ignore span failure detection
-	// Ignore span failure detection
+	// (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+	// If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
 	IgnoreSpanFailureDetection *bool `json:"ignoreSpanFailureDetection,omitempty" tf:"ignore_span_failure_detection,omitempty"`
 
-	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
 	IgnoredExceptions []IgnoredExceptionsInitParameters `json:"ignoredExceptions,omitempty" tf:"ignored_exceptions,omitempty"`
 
-	// (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-	// Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+	// (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+	// Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
 	SuccessForcingExceptions []SuccessForcingExceptionsInitParameters `json:"successForcingExceptions,omitempty" tf:"success_forcing_exceptions,omitempty"`
 }
 
@@ -347,20 +356,20 @@ type ExceptionRulesObservation struct {
 	// There may be situations where your application code handles exceptions gracefully in a manner that these failures aren't detected by Dynatrace. Use this setting to define specific gracefully-handled exceptions that should be treated as service failures.
 	CustomHandledExceptions []CustomHandledExceptionsObservation `json:"customHandledExceptions,omitempty" tf:"custom_handled_exceptions,omitempty"`
 
-	// (Boolean) Ignore all exceptions
-	// Ignore all exceptions
+	// (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+	// If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
 	IgnoreAllExceptions *bool `json:"ignoreAllExceptions,omitempty" tf:"ignore_all_exceptions,omitempty"`
 
-	// (Boolean) Ignore span failure detection
-	// Ignore span failure detection
+	// (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+	// If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
 	IgnoreSpanFailureDetection *bool `json:"ignoreSpanFailureDetection,omitempty" tf:"ignore_span_failure_detection,omitempty"`
 
-	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
 	IgnoredExceptions []IgnoredExceptionsObservation `json:"ignoredExceptions,omitempty" tf:"ignored_exceptions,omitempty"`
 
-	// (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-	// Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+	// (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+	// Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
 	SuccessForcingExceptions []SuccessForcingExceptionsObservation `json:"successForcingExceptions,omitempty" tf:"success_forcing_exceptions,omitempty"`
 }
 
@@ -376,84 +385,84 @@ type ExceptionRulesParameters struct {
 	// +kubebuilder:validation:Optional
 	CustomHandledExceptions []CustomHandledExceptionsParameters `json:"customHandledExceptions,omitempty" tf:"custom_handled_exceptions,omitempty"`
 
-	// (Boolean) Ignore all exceptions
-	// Ignore all exceptions
+	// (Boolean) If true, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: false.
+	// If `true`, all exceptions are ignored for failure detection. Success forcing exceptions, ignored exceptions, and custom handled exceptions have no effect. Exceptions are still tracked and appear in distributed traces, but requests are not labeled as failed. Default: `false`.
 	// +kubebuilder:validation:Optional
 	IgnoreAllExceptions *bool `json:"ignoreAllExceptions" tf:"ignore_all_exceptions,omitempty"`
 
-	// (Boolean) Ignore span failure detection
-	// Ignore span failure detection
+	// (Boolean) If true, span failure detection is ignored. This is specific to OpenTelemetry. Default: false.
+	// If `true`, span failure detection is ignored. This is specific to OpenTelemetry. Default: `false`.
 	// +kubebuilder:validation:Optional
 	IgnoreSpanFailureDetection *bool `json:"ignoreSpanFailureDetection" tf:"ignore_span_failure_detection,omitempty"`
 
-	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
-	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests.. If an exception matching any of the defined patterns occurs in a request, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
+	// party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the entry node of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed. (see below for nested schema)
+	// Some exceptions that are thrown by legacy or 3rd-party code indicate a specific response, not an error. Use this setting to instruct Dynatrace to treat such exceptions as non-failed requests. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will not be considered as a failure. Other exceptions occurring at the same request might still mark the request as failed.
 	// +kubebuilder:validation:Optional
 	IgnoredExceptions []IgnoredExceptionsParameters `json:"ignoredExceptions,omitempty" tf:"ignored_exceptions,omitempty"`
 
-	// (Block List, Max: 1) Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
-	// Define exceptions which indicate that a service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation.. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
+	// (Block List, Max: 1) Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the entry node of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request. (see below for nested schema)
+	// Define exceptions which indicate that an entire service call should not be considered as failed. E.g. an exception indicating that the client aborted the operation. If an exception matching any of the defined patterns occurs on the __entry node__ of the service, it will be considered successful. Compared to ignored exceptions, the request will be considered successful even if other exceptions occur in the same request.
 	// +kubebuilder:validation:Optional
 	SuccessForcingExceptions []SuccessForcingExceptionsParameters `json:"successForcingExceptions,omitempty" tf:"success_forcing_exceptions,omitempty"`
 }
 
 type HTTPResponseCodesInitParameters struct {
 
-	// (String) HTTP response codes which indicate client side errors
-	// HTTP response codes which indicate client side errors
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+	// A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
 	ClientSideErrors *string `json:"clientSideErrors,omitempty" tf:"client_side_errors,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as client side error
-	// Treat missing HTTP response code as client side error
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	FailOnMissingResponseCodeClientSide *bool `json:"failOnMissingResponseCodeClientSide,omitempty" tf:"fail_on_missing_response_code_client_side,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as server side errors
-	// Treat missing HTTP response code as server side errors
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	FailOnMissingResponseCodeServerSide *bool `json:"failOnMissingResponseCodeServerSide,omitempty" tf:"fail_on_missing_response_code_server_side,omitempty"`
 
-	// (String) HTTP response codes which indicate an error on the server side
-	// HTTP response codes which indicate an error on the server side
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+	// A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
 	ServerSideErrors *string `json:"serverSideErrors,omitempty" tf:"server_side_errors,omitempty"`
 }
 
 type HTTPResponseCodesObservation struct {
 
-	// (String) HTTP response codes which indicate client side errors
-	// HTTP response codes which indicate client side errors
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+	// A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
 	ClientSideErrors *string `json:"clientSideErrors,omitempty" tf:"client_side_errors,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as client side error
-	// Treat missing HTTP response code as client side error
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	FailOnMissingResponseCodeClientSide *bool `json:"failOnMissingResponseCodeClientSide,omitempty" tf:"fail_on_missing_response_code_client_side,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as server side errors
-	// Treat missing HTTP response code as server side errors
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	FailOnMissingResponseCodeServerSide *bool `json:"failOnMissingResponseCodeServerSide,omitempty" tf:"fail_on_missing_response_code_server_side,omitempty"`
 
-	// (String) HTTP response codes which indicate an error on the server side
-	// HTTP response codes which indicate an error on the server side
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+	// A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
 	ServerSideErrors *string `json:"serverSideErrors,omitempty" tf:"server_side_errors,omitempty"`
 }
 
 type HTTPResponseCodesParameters struct {
 
-	// (String) HTTP response codes which indicate client side errors
-	// HTTP response codes which indicate client side errors
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 400-499, 503, 510-599). Default: 400-599.
+	// A list of HTTP response code ranges and individual values that are treated as client-side errors. The format is a comma-separated list of ranges and values (e.g., `400-499, 503, 510-599`). Default: `400-599`.
 	// +kubebuilder:validation:Optional
 	ClientSideErrors *string `json:"clientSideErrors" tf:"client_side_errors,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as client side error
-	// Treat missing HTTP response code as client side error
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the client side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	// +kubebuilder:validation:Optional
 	FailOnMissingResponseCodeClientSide *bool `json:"failOnMissingResponseCodeClientSide" tf:"fail_on_missing_response_code_client_side,omitempty"`
 
-	// (Boolean) Treat missing HTTP response code as server side errors
-	// Treat missing HTTP response code as server side errors
+	// and-forget call, a timeout, or an error. Default: false.
+	// If `true`, a missing HTTP response code on the server side is treated as a failure. Missing response codes can indicate a fire-and-forget call, a timeout, or an error. Default: `false`.
 	// +kubebuilder:validation:Optional
 	FailOnMissingResponseCodeServerSide *bool `json:"failOnMissingResponseCodeServerSide" tf:"fail_on_missing_response_code_server_side,omitempty"`
 
-	// (String) HTTP response codes which indicate an error on the server side
-	// HTTP response codes which indicate an error on the server side
+	// side errors. The format is a comma-separated list of ranges and values (e.g., 500-599, 402, 405-499). Default: 500-599.
+	// A list of HTTP response code ranges and individual values that are treated as server-side errors. The format is a comma-separated list of ranges and values (e.g., `500-599, 402, 405-499`). Default: `500-599`.
 	// +kubebuilder:validation:Optional
 	ServerSideErrors *string `json:"serverSideErrors" tf:"server_side_errors,omitempty"`
 }

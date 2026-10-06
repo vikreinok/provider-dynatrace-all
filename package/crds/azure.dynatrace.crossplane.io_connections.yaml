@@ -74,8 +74,8 @@ spec:
                 properties:
                   clientSecret:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         applicationId:
@@ -85,7 +85,7 @@ spec:
                           type: string
                         clientSecretSecretRef:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
                             Client secret of your app registered in Microsoft Azure App registrations
                           properties:
                             key:
@@ -104,8 +104,8 @@ spec:
                           type: object
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
                           items:
                             type: string
                           type: array
@@ -118,14 +118,14 @@ spec:
                     type: array
                   federatedIdentityCredential:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array
@@ -157,8 +157,8 @@ spec:
                 properties:
                   clientSecret:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         applicationId:
@@ -168,7 +168,7 @@ spec:
                           type: string
                         clientSecretSecretRef:
                           description: |-
-                            (Block List, Max: 1) no documentation available (see below for nested schema)
+                            (Block List, Max: 1) No documentation available (see below for nested schema)
                             Client secret of your app registered in Microsoft Azure App registrations
                           properties:
                             key:
@@ -187,8 +187,8 @@ spec:
                           type: object
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
                           items:
                             type: string
                           type: array
@@ -203,14 +203,14 @@ spec:
                     type: array
                   federatedIdentityCredential:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array
@@ -329,8 +329,8 @@ spec:
                 properties:
                   clientSecret:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         applicationId:
@@ -340,8 +340,8 @@ spec:
                           type: string
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Dynatrace integrations that can use this connection. Possible values: `DA`, `NONE`, `SVC:com.dynatrace.da`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Dynatrace integrations that can use this connection. Possible values: `SVC:com.dynatrace.da`
                           items:
                             type: string
                           type: array
@@ -354,14 +354,14 @@ spec:
                     type: array
                   federatedIdentityCredential:
                     description: |-
-                      (Block List, Max: 1) no documentation available (see below for nested schema)
-                      no documentation available
+                      (Block List, Max: 1) No documentation available (see below for nested schema)
+                      No documentation available
                     items:
                       properties:
                         consumers:
                           description: |-
-                            (List of String) Dynatrace integrations that can use this connection. Possible values: DA, NONE, SVC:com.dynatrace.da
-                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `DA`, `NONE`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.openpipeline`
+                            (List of String) Dynatrace integrations that can use this connection. Possible values: SVC:com.dynatrace.da
+                            Consumers that can use the connection. Possible values: `APP:dynatrace.microsoft.azure.connector`, `SVC:com.dynatrace.bo`, `SVC:com.dynatrace.da`, `SVC:com.dynatrace.grail`, `SVC:com.dynatrace.openpipeline`
                           items:
                             type: string
                           type: array

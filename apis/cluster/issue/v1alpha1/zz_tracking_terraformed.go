@@ -21,7 +21,7 @@ func (mg *Tracking) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Tracking
 func (tr *Tracking) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"token": "tokenSecretRef"}
+	return map[string]string{"password": "passwordSecretRef", "token": "tokenSecretRef"}
 }
 
 // GetObservation of this Tracking

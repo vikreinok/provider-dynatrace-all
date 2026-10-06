@@ -100,13 +100,13 @@ spec:
                           type: string
                         eventType:
                           description: |-
-                            (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-                            Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+                            (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+                            The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
                           type: string
                         metadata:
                           description: |-
-                            value properties to be attached to the triggered event. (see below for nested schema)
-                            Set of additional key-value properties to be attached to the triggered event.
+                            value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+                            Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
                           items:
                             properties:
                               metadataKey:
@@ -116,8 +116,8 @@ spec:
                                 type: string
                               metadataValue:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -141,8 +141,8 @@ spec:
                       properties:
                         alertCondition:
                           description: |-
-                            (String) Possible Values: ABOVE, BELOW, OUTSIDE
-                            Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+                            (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+                            Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
                           type: string
                         alertOnNoData:
                           description: |-
@@ -176,8 +176,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
                           type: string
                         violatingSamples:
                           description: |-
@@ -194,8 +194,8 @@ spec:
                       properties:
                         aggregation:
                           description: |-
-                            (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-                            Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+                            (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+                            Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
                           type: string
                         dimensionFilter:
                           description: |-
@@ -220,8 +220,8 @@ spec:
                                       type: string
                                     operator:
                                       description: |-
-                                        (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                        Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                        (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                        Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                       type: string
                                   type: object
                                 type: array
@@ -235,8 +235,8 @@ spec:
                             properties:
                               conditions:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     condition:
@@ -246,18 +246,18 @@ spec:
                                         properties:
                                           operator:
                                             description: |-
-                                              (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                              Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                              (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                              Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                             type: string
                                           type:
                                             description: |-
-                                              (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                                              Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+                                              key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                                              Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
                                             type: string
                                           value:
                                             description: |-
-                                              (String) no documentation available
-                                              no documentation available
+                                              (String) No documentation available
+                                              No documentation available
                                             type: string
                                         type: object
                                       type: array
@@ -292,8 +292,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
                           type: string
                       type: object
                     type: array
@@ -344,13 +344,13 @@ spec:
                           type: string
                         eventType:
                           description: |-
-                            (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-                            Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+                            (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+                            The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
                           type: string
                         metadata:
                           description: |-
-                            value properties to be attached to the triggered event. (see below for nested schema)
-                            Set of additional key-value properties to be attached to the triggered event.
+                            value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+                            Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
                           items:
                             properties:
                               metadataKey:
@@ -360,8 +360,8 @@ spec:
                                 type: string
                               metadataValue:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -385,8 +385,8 @@ spec:
                       properties:
                         alertCondition:
                           description: |-
-                            (String) Possible Values: ABOVE, BELOW, OUTSIDE
-                            Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+                            (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+                            Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
                           type: string
                         alertOnNoData:
                           description: |-
@@ -420,8 +420,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
                           type: string
                         violatingSamples:
                           description: |-
@@ -438,8 +438,8 @@ spec:
                       properties:
                         aggregation:
                           description: |-
-                            (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-                            Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+                            (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+                            Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
                           type: string
                         dimensionFilter:
                           description: |-
@@ -464,8 +464,8 @@ spec:
                                       type: string
                                     operator:
                                       description: |-
-                                        (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                        Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                        (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                        Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                       type: string
                                   type: object
                                 type: array
@@ -479,8 +479,8 @@ spec:
                             properties:
                               conditions:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     condition:
@@ -490,18 +490,18 @@ spec:
                                         properties:
                                           operator:
                                             description: |-
-                                              (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                              Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                              (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                              Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                             type: string
                                           type:
                                             description: |-
-                                              (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                                              Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+                                              key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                                              Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
                                             type: string
                                           value:
                                             description: |-
-                                              (String) no documentation available
-                                              no documentation available
+                                              (String) No documentation available
+                                              No documentation available
                                             type: string
                                         type: object
                                       type: array
@@ -536,8 +536,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
                           type: string
                       type: object
                     type: array
@@ -687,13 +687,13 @@ spec:
                           type: string
                         eventType:
                           description: |-
-                            (String) Possible Values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
-                            Possible Values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
+                            (String) The event type to trigger. Possible values: AVAILABILITY, CUSTOM_ALERT, CUSTOM_ANNOTATION, CUSTOM_CONFIGURATION, CUSTOM_DEPLOYMENT, ERROR, INFO, MARKED_FOR_TERMINATION, RESOURCE, SLOWDOWN, WARNING
+                            The event type to trigger. Possible values: `AVAILABILITY`, `CUSTOM_ALERT`, `CUSTOM_ANNOTATION`, `CUSTOM_CONFIGURATION`, `CUSTOM_DEPLOYMENT`, `ERROR`, `INFO`, `MARKED_FOR_TERMINATION`, `RESOURCE`, `SLOWDOWN`, `WARNING`
                           type: string
                         metadata:
                           description: |-
-                            value properties to be attached to the triggered event. (see below for nested schema)
-                            Set of additional key-value properties to be attached to the triggered event.
+                            value properties to be attached to the triggered event. You can retrieve the available property keys using the Events API v2. (see below for nested schema)
+                            Set of additional key-value properties to be attached to the triggered event. You can retrieve the available property keys using the [Events API v2](https://dt-url.net/9622g1w).
                           items:
                             properties:
                               metadataKey:
@@ -703,8 +703,8 @@ spec:
                                 type: string
                               metadataValue:
                                 description: |-
-                                  (String) no documentation available
-                                  no documentation available
+                                  (String) No documentation available
+                                  No documentation available
                                 type: string
                             type: object
                           type: array
@@ -731,8 +731,8 @@ spec:
                       properties:
                         alertCondition:
                           description: |-
-                            (String) Possible Values: ABOVE, BELOW, OUTSIDE
-                            Possible Values: `ABOVE`, `BELOW`, `OUTSIDE`
+                            (String) Alert condition. Possible values: ABOVE, BELOW, OUTSIDE
+                            Alert condition. Possible values: `ABOVE`, `BELOW`, `OUTSIDE`
                           type: string
                         alertOnNoData:
                           description: |-
@@ -766,8 +766,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Metric-key-based query definitions only support static thresholds. Possible values: `AUTO_ADAPTIVE_THRESHOLD`, `SEASONAL_BASELINE`, `STATIC_THRESHOLD`
                           type: string
                         violatingSamples:
                           description: |-
@@ -784,8 +784,8 @@ spec:
                       properties:
                         aggregation:
                           description: |-
-                            (String) Possible Values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
-                            Possible Values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
+                            (String) Possible values: AVG, COUNT, MAX, MEDIAN, MIN, PERCENTILE90, SUM, VALUE
+                            Possible values: `AVG`, `COUNT`, `MAX`, `MEDIAN`, `MIN`, `PERCENTILE90`, `SUM`, `VALUE`
                           type: string
                         dimensionFilter:
                           description: |-
@@ -810,8 +810,8 @@ spec:
                                       type: string
                                     operator:
                                       description: |-
-                                        (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                        Possible Values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                        (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                        Possible values: `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                       type: string
                                   type: object
                                 type: array
@@ -825,8 +825,8 @@ spec:
                             properties:
                               conditions:
                                 description: |-
-                                  (Block List, Max: 1) no documentation available (see below for nested schema)
-                                  no documentation available
+                                  (Block List, Max: 1) No documentation available (see below for nested schema)
+                                  No documentation available
                                 items:
                                   properties:
                                     condition:
@@ -836,18 +836,18 @@ spec:
                                         properties:
                                           operator:
                                             description: |-
-                                              (String) Possible Values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
-                                              Possible Values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
+                                              (String) Possible values: CONTAINS_CASE_SENSITIVE, DOES_NOT_CONTAIN_CASE_SENSITIVE, DOES_NOT_EQUAL, DOES_NOT_START_WITH, EQUALS, STARTS_WITH
+                                              Possible values: `CONTAINS_CASE_INSENSITIVE`, `CONTAINS_CASE_SENSITIVE`, `DOES_NOT_CONTAIN_CASE_INSENSITIVE`, `DOES_NOT_CONTAIN_CASE_SENSITIVE`, `DOES_NOT_EQUAL`, `DOES_NOT_START_WITH`, `EQUALS`, `STARTS_WITH`
                                             type: string
                                           type:
                                             description: |-
-                                              (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                                              Possible Values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
+                                              key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                                              Filter type. Possible values: `CUSTOM_DEVICE_GROUP_NAME`, `ENTITY_ID`, `HOST_GROUP_NAME`, `HOST_NAME`, `MANAGEMENT_ZONE`, `NAME`, `PROCESS_GROUP_ID`, `PROCESS_GROUP_NAME`, `TAG`
                                             type: string
                                           value:
                                             description: |-
-                                              (String) no documentation available
-                                              no documentation available
+                                              (String) No documentation available
+                                              No documentation available
                                             type: string
                                         type: object
                                       type: array
@@ -882,8 +882,8 @@ spec:
                           type: number
                         type:
                           description: |-
-                            (String) Possible Values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
-                            Possible Values: `METRIC_KEY`, `METRIC_SELECTOR`
+                            key-based query definitions only support static thresholds. Possible values: AUTO_ADAPTIVE_THRESHOLD, SEASONAL_BASELINE, STATIC_THRESHOLD
+                            Possible values: `METRIC_KEY`, `METRIC_SELECTOR`
                           type: string
                       type: object
                     type: array

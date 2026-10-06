@@ -72,6 +72,11 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  binaryDetectionMode:
+                    description: |-
+                      (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+                      Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+                    type: string
                   containerTimezoneHeuristicEnabled:
                     description: |-
                       (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
@@ -104,8 +109,8 @@ spec:
                     type: boolean
                   logScannerLinuxNfsEnabled:
                     description: |-
-                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
                     type: boolean
                   maxLgisPerEntityCount:
                     description: |-
@@ -120,7 +125,7 @@ spec:
                   monitorOwnLogsEnabled:
                     description: |-
                       (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
                     type: boolean
                   openLogFilesDetectionEnabled:
                     description: |-
@@ -161,6 +166,11 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  binaryDetectionMode:
+                    description: |-
+                      (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+                      Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+                    type: string
                   containerTimezoneHeuristicEnabled:
                     description: |-
                       (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
@@ -193,8 +203,8 @@ spec:
                     type: boolean
                   logScannerLinuxNfsEnabled:
                     description: |-
-                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
                     type: boolean
                   maxLgisPerEntityCount:
                     description: |-
@@ -209,7 +219,7 @@ spec:
                   monitorOwnLogsEnabled:
                     description: |-
                       (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
                     type: boolean
                   openLogFilesDetectionEnabled:
                     description: |-
@@ -391,6 +401,11 @@ spec:
             properties:
               atProvider:
                 properties:
+                  binaryDetectionMode:
+                    description: |-
+                      (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: BinaryPerLogFile, BinaryPerLogSource
+                      Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
+                    type: string
                   containerTimezoneHeuristicEnabled:
                     description: |-
                       (Boolean) Enables automatic detection of timezone in container's logs if it is not explicitly defined in content or configured.
@@ -426,8 +441,8 @@ spec:
                     type: boolean
                   logScannerLinuxNfsEnabled:
                     description: |-
-                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
-                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For other OSes it's always enabled.
+                      (Boolean) Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
+                      Allows detection of logs written to mounted network storage drives. Applies only to Linux hosts. For Windows operating system it's always enabled.
                     type: boolean
                   maxLgisPerEntityCount:
                     description: |-
@@ -442,7 +457,7 @@ spec:
                   monitorOwnLogsEnabled:
                     description: |-
                       (Boolean) Enabling this option may affect your licensing costs. For more details, see documentation.
-                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/4l02yi8).
+                      Enabling this option may affect your licensing costs. For more details, see [documentation](https://dt-url.net/7v02z76).
                     type: boolean
                   openLogFilesDetectionEnabled:
                     description: |-

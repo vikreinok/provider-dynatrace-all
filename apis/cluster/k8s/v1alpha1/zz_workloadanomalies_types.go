@@ -415,7 +415,46 @@ type HighMemoryUsageParameters struct {
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 }
 
+type JobFailureEventsConfigurationInitParameters struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type JobFailureEventsConfigurationObservation struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type JobFailureEventsConfigurationParameters struct {
+
+	// (Number) within the last
+	// within the last
+	// +kubebuilder:validation:Optional
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	// +kubebuilder:validation:Optional
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes" tf:"sample_period_in_minutes,omitempty"`
+}
+
 type JobFailureEventsInitParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []JobFailureEventsConfigurationInitParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -424,12 +463,21 @@ type JobFailureEventsInitParameters struct {
 
 type JobFailureEventsObservation struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []JobFailureEventsConfigurationObservation `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type JobFailureEventsParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	// +kubebuilder:validation:Optional
+	Configuration []JobFailureEventsConfigurationParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -507,7 +555,46 @@ type NotAllPodsReadyParameters struct {
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 }
 
+type OomKillsConfigurationInitParameters struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type OomKillsConfigurationObservation struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type OomKillsConfigurationParameters struct {
+
+	// (Number) within the last
+	// within the last
+	// +kubebuilder:validation:Optional
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	// +kubebuilder:validation:Optional
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes" tf:"sample_period_in_minutes,omitempty"`
+}
+
 type OomKillsInitParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []OomKillsConfigurationInitParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -516,12 +603,21 @@ type OomKillsInitParameters struct {
 
 type OomKillsObservation struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []OomKillsConfigurationObservation `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type OomKillsParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	// +kubebuilder:validation:Optional
+	Configuration []OomKillsConfigurationParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -612,7 +708,46 @@ type PendingPodsParameters struct {
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 }
 
+type PodBackoffEventsConfigurationInitParameters struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodBackoffEventsConfigurationObservation struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodBackoffEventsConfigurationParameters struct {
+
+	// (Number) within the last
+	// within the last
+	// +kubebuilder:validation:Optional
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	// +kubebuilder:validation:Optional
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes" tf:"sample_period_in_minutes,omitempty"`
+}
+
 type PodBackoffEventsInitParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodBackoffEventsConfigurationInitParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -621,6 +756,10 @@ type PodBackoffEventsInitParameters struct {
 
 type PodBackoffEventsObservation struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodBackoffEventsConfigurationObservation `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -628,13 +767,57 @@ type PodBackoffEventsObservation struct {
 
 type PodBackoffEventsParameters struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	// +kubebuilder:validation:Optional
+	Configuration []PodBackoffEventsConfigurationParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 }
 
+type PodEvictionEventsConfigurationInitParameters struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodEvictionEventsConfigurationObservation struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodEvictionEventsConfigurationParameters struct {
+
+	// (Number) within the last
+	// within the last
+	// +kubebuilder:validation:Optional
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	// +kubebuilder:validation:Optional
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes" tf:"sample_period_in_minutes,omitempty"`
+}
+
 type PodEvictionEventsInitParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodEvictionEventsConfigurationInitParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -643,6 +826,10 @@ type PodEvictionEventsInitParameters struct {
 
 type PodEvictionEventsObservation struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodEvictionEventsConfigurationObservation `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -650,13 +837,57 @@ type PodEvictionEventsObservation struct {
 
 type PodEvictionEventsParameters struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	// +kubebuilder:validation:Optional
+	Configuration []PodEvictionEventsConfigurationParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 }
 
+type PodPreemptionEventsConfigurationInitParameters struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodPreemptionEventsConfigurationObservation struct {
+
+	// (Number) within the last
+	// within the last
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes,omitempty" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes,omitempty" tf:"sample_period_in_minutes,omitempty"`
+}
+
+type PodPreemptionEventsConfigurationParameters struct {
+
+	// (Number) within the last
+	// within the last
+	// +kubebuilder:validation:Optional
+	ObservationPeriodInMinutes *float64 `json:"observationPeriodInMinutes" tf:"observation_period_in_minutes,omitempty"`
+
+	// (Number) per minute, for any
+	// events occurred within any
+	// +kubebuilder:validation:Optional
+	SamplePeriodInMinutes *float64 `json:"samplePeriodInMinutes" tf:"sample_period_in_minutes,omitempty"`
+}
+
 type PodPreemptionEventsInitParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodPreemptionEventsConfigurationInitParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -665,12 +896,21 @@ type PodPreemptionEventsInitParameters struct {
 
 type PodPreemptionEventsObservation struct {
 
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	Configuration []PodPreemptionEventsConfigurationObservation `json:"configuration,omitempty" tf:"configuration,omitempty"`
+
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type PodPreemptionEventsParameters struct {
+
+	// (Block List, Max: 1) Alert if (see below for nested schema)
+	// Alert if
+	// +kubebuilder:validation:Optional
+	Configuration []PodPreemptionEventsConfigurationParameters `json:"configuration,omitempty" tf:"configuration,omitempty"`
 
 	// (Boolean) This setting is enabled (true) or disabled (false)
 	// This setting is enabled (`true`) or disabled (`false`)
@@ -750,197 +990,197 @@ type PodStuckInTerminatingParameters struct {
 
 type WorkloadAnomaliesInitParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ContainerRestarts []ContainerRestartsInitParameters `json:"containerRestarts,omitempty" tf:"container_restarts,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	DeploymentStuck []DeploymentStuckInitParameters `json:"deploymentStuck,omitempty" tf:"deployment_stuck,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighCPUThrottling []HighCPUThrottlingInitParameters `json:"highCpuThrottling,omitempty" tf:"high_cpu_throttling,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighCPUUsage []HighCPUUsageInitParameters `json:"highCpuUsage,omitempty" tf:"high_cpu_usage,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighMemoryUsage []HighMemoryUsageInitParameters `json:"highMemoryUsage,omitempty" tf:"high_memory_usage,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	JobFailureEvents []JobFailureEventsInitParameters `json:"jobFailureEvents,omitempty" tf:"job_failure_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	NotAllPodsReady []NotAllPodsReadyInitParameters `json:"notAllPodsReady,omitempty" tf:"not_all_pods_ready,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	OomKills []OomKillsInitParameters `json:"oomKills,omitempty" tf:"oom_kills,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PendingPods []PendingPodsInitParameters `json:"pendingPods,omitempty" tf:"pending_pods,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodBackoffEvents []PodBackoffEventsInitParameters `json:"podBackoffEvents,omitempty" tf:"pod_backoff_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodEvictionEvents []PodEvictionEventsInitParameters `json:"podEvictionEvents,omitempty" tf:"pod_eviction_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodPreemptionEvents []PodPreemptionEventsInitParameters `json:"podPreemptionEvents,omitempty" tf:"pod_preemption_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodStuckInTerminating []PodStuckInTerminatingInitParameters `json:"podStuckInTerminating,omitempty" tf:"pod_stuck_in_terminating,omitempty"`
 
 	// (String) The scope of this setting (CLOUD_APPLICATION_NAMESPACE, KUBERNETES_CLUSTER). Omit this property if you want to cover the whole environment.
 	// The scope of this setting (CLOUD_APPLICATION_NAMESPACE, KUBERNETES_CLUSTER). Omit this property if you want to cover the whole environment.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	WorkloadWithoutReadyPods []WorkloadWithoutReadyPodsInitParameters `json:"workloadWithoutReadyPods,omitempty" tf:"workload_without_ready_pods,omitempty"`
 }
 
 type WorkloadAnomaliesObservation struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	ContainerRestarts []ContainerRestartsObservation `json:"containerRestarts,omitempty" tf:"container_restarts,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	DeploymentStuck []DeploymentStuckObservation `json:"deploymentStuck,omitempty" tf:"deployment_stuck,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighCPUThrottling []HighCPUThrottlingObservation `json:"highCpuThrottling,omitempty" tf:"high_cpu_throttling,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighCPUUsage []HighCPUUsageObservation `json:"highCpuUsage,omitempty" tf:"high_cpu_usage,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	HighMemoryUsage []HighMemoryUsageObservation `json:"highMemoryUsage,omitempty" tf:"high_memory_usage,omitempty"`
 
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	JobFailureEvents []JobFailureEventsObservation `json:"jobFailureEvents,omitempty" tf:"job_failure_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	NotAllPodsReady []NotAllPodsReadyObservation `json:"notAllPodsReady,omitempty" tf:"not_all_pods_ready,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	OomKills []OomKillsObservation `json:"oomKills,omitempty" tf:"oom_kills,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PendingPods []PendingPodsObservation `json:"pendingPods,omitempty" tf:"pending_pods,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodBackoffEvents []PodBackoffEventsObservation `json:"podBackoffEvents,omitempty" tf:"pod_backoff_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodEvictionEvents []PodEvictionEventsObservation `json:"podEvictionEvents,omitempty" tf:"pod_eviction_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodPreemptionEvents []PodPreemptionEventsObservation `json:"podPreemptionEvents,omitempty" tf:"pod_preemption_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	PodStuckInTerminating []PodStuckInTerminatingObservation `json:"podStuckInTerminating,omitempty" tf:"pod_stuck_in_terminating,omitempty"`
 
 	// (String) The scope of this setting (CLOUD_APPLICATION_NAMESPACE, KUBERNETES_CLUSTER). Omit this property if you want to cover the whole environment.
 	// The scope of this setting (CLOUD_APPLICATION_NAMESPACE, KUBERNETES_CLUSTER). Omit this property if you want to cover the whole environment.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	WorkloadWithoutReadyPods []WorkloadWithoutReadyPodsObservation `json:"workloadWithoutReadyPods,omitempty" tf:"workload_without_ready_pods,omitempty"`
 }
 
 type WorkloadAnomaliesParameters struct {
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	ContainerRestarts []ContainerRestartsParameters `json:"containerRestarts,omitempty" tf:"container_restarts,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	DeploymentStuck []DeploymentStuckParameters `json:"deploymentStuck,omitempty" tf:"deployment_stuck,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	HighCPUThrottling []HighCPUThrottlingParameters `json:"highCpuThrottling,omitempty" tf:"high_cpu_throttling,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	HighCPUUsage []HighCPUUsageParameters `json:"highCpuUsage,omitempty" tf:"high_cpu_usage,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	HighMemoryUsage []HighMemoryUsageParameters `json:"highMemoryUsage,omitempty" tf:"high_memory_usage,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	JobFailureEvents []JobFailureEventsParameters `json:"jobFailureEvents,omitempty" tf:"job_failure_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	NotAllPodsReady []NotAllPodsReadyParameters `json:"notAllPodsReady,omitempty" tf:"not_all_pods_ready,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	OomKills []OomKillsParameters `json:"oomKills,omitempty" tf:"oom_kills,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	PendingPods []PendingPodsParameters `json:"pendingPods,omitempty" tf:"pending_pods,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	PodBackoffEvents []PodBackoffEventsParameters `json:"podBackoffEvents,omitempty" tf:"pod_backoff_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	PodEvictionEvents []PodEvictionEventsParameters `json:"podEvictionEvents,omitempty" tf:"pod_eviction_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	PodPreemptionEvents []PodPreemptionEventsParameters `json:"podPreemptionEvents,omitempty" tf:"pod_preemption_events,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	PodStuckInTerminating []PodStuckInTerminatingParameters `json:"podStuckInTerminating,omitempty" tf:"pod_stuck_in_terminating,omitempty"`
 
@@ -949,8 +1189,8 @@ type WorkloadAnomaliesParameters struct {
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (Block List, Min: 1, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Min: 1, Max: 1) No documentation available (see below for nested schema)
+	// No documentation available
 	// +kubebuilder:validation:Optional
 	WorkloadWithoutReadyPods []WorkloadWithoutReadyPodsParameters `json:"workloadWithoutReadyPods,omitempty" tf:"workload_without_ready_pods,omitempty"`
 }

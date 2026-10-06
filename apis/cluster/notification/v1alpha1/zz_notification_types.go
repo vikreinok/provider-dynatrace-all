@@ -43,9 +43,9 @@ type AnsibleTowerInitParameters struct {
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The password for the Ansible Tower account
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -85,10 +85,6 @@ type AnsibleTowerObservation struct {
 	// (String) The name of the notification configuration
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) The password for the Ansible Tower account
-	// The password for the Ansible Tower account
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -136,10 +132,10 @@ type AnsibleTowerParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The password for the Ansible Tower account
 	// +kubebuilder:validation:Optional
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -418,9 +414,9 @@ type JiraInitParameters struct {
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The password for the Jira profile
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String) The project key of the Jira issue to be created by this notification
 	// The project key of the Jira issue to be created by this notification
@@ -464,10 +460,6 @@ type JiraObservation struct {
 	// (String) The name of the notification configuration
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) The password for the Ansible Tower account
-	// The password for the Jira profile
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
 
 	// (String) The project key of the Jira issue to be created by this notification
 	// The project key of the Jira issue to be created by this notification
@@ -517,10 +509,10 @@ type JiraParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The password for the Jira profile
 	// +kubebuilder:validation:Optional
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String) The project key of the Jira issue to be created by this notification
 	// The project key of the Jira issue to be created by this notification
@@ -718,9 +710,9 @@ type NotificationParameters struct {
 
 type OpsGenieInitParameters struct {
 
-	// (String) The API key to access OpsGenie
+	// (String, Sensitive) The API key to access OpsGenie
 	// The API key to access OpsGenie
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
+	APIKeySecretRef *v2.SecretKeySelector `json:"apiKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
@@ -749,10 +741,6 @@ type OpsGenieInitParameters struct {
 
 type OpsGenieObservation struct {
 
-	// (String) The API key to access OpsGenie
-	// The API key to access OpsGenie
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
-
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
 	Active *bool `json:"active,omitempty" tf:"active,omitempty"`
@@ -780,10 +768,10 @@ type OpsGenieObservation struct {
 
 type OpsGenieParameters struct {
 
-	// (String) The API key to access OpsGenie
+	// (String, Sensitive) The API key to access OpsGenie
 	// The API key to access OpsGenie
 	// +kubebuilder:validation:Optional
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
+	APIKeySecretRef *v2.SecretKeySelector `json:"apiKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
@@ -834,9 +822,9 @@ type PagerDutyInitParameters struct {
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The API key to access PagerDuty
+	// (String, Sensitive) The API key to access PagerDuty
 	// The API key to access PagerDuty
-	ServiceAPIKey *string `json:"serviceApiKey,omitempty" tf:"service_api_key,omitempty"`
+	ServiceAPIKeySecretRef *v2.SecretKeySelector `json:"serviceApiKeySecretRef,omitempty" tf:"-"`
 
 	// (String) The name of the service
 	// The name of the service
@@ -864,10 +852,6 @@ type PagerDutyObservation struct {
 	// (String) The name of the notification configuration
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) The API key to access PagerDuty
-	// The API key to access PagerDuty
-	ServiceAPIKey *string `json:"serviceApiKey,omitempty" tf:"service_api_key,omitempty"`
 
 	// (String) The name of the service
 	// The name of the service
@@ -900,10 +884,10 @@ type PagerDutyParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The API key to access PagerDuty
+	// (String, Sensitive) The API key to access PagerDuty
 	// The API key to access PagerDuty
 	// +kubebuilder:validation:Optional
-	ServiceAPIKey *string `json:"serviceApiKey,omitempty" tf:"service_api_key,omitempty"`
+	ServiceAPIKeySecretRef *v2.SecretKeySelector `json:"serviceApiKeySecretRef,omitempty" tf:"-"`
 
 	// (String) The name of the service
 	// The name of the service
@@ -938,9 +922,9 @@ type ServiceNowInitParameters struct {
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The username to the ServiceNow account
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Send events into ServiceNow ITOM (true)
 	// Send events into ServiceNow ITOM (`true`)
@@ -984,10 +968,6 @@ type ServiceNowObservation struct {
 	// (String) The name of the notification configuration
 	// The name of the notification configuration
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) The password for the Ansible Tower account
-	// The username to the ServiceNow account
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
 
 	// (Boolean) Send events into ServiceNow ITOM (true)
 	// Send events into ServiceNow ITOM (`true`)
@@ -1037,10 +1017,10 @@ type ServiceNowParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The password for the Ansible Tower account
+	// (String, Sensitive) The password for the Ansible Tower account
 	// The username to the ServiceNow account
 	// +kubebuilder:validation:Optional
-	Password *string `json:"password,omitempty" tf:"password,omitempty"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Send events into ServiceNow ITOM (true)
 	// Send events into ServiceNow ITOM (`true`)
@@ -1092,7 +1072,7 @@ type SlackInitParameters struct {
 
 	// (String) The URL of the Jira API endpoint
 	// The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
-	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+	URLSecretRef *v2.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -1120,10 +1100,6 @@ type SlackObservation struct {
 	// formatted string.  * {ProblemID}: The display number of the reported problem.  * {ProblemImpact}: The impact level of the problem. Possible values are APPLICATION, SERVICE, and INFRASTRUCTURE.  * {ProblemSeverity}: The severity level of the problem. Possible values are AVAILABILITY, ERROR, PERFORMANCE, RESOURCE_CONTENTION, and CUSTOM_ALERT.  * {ProblemTitle}: A short description of the problem.  * {ProblemURL}: The URL of the problem within Dynatrace.  * {State}: The state of the problem. Possible values are OPEN and RESOLVED.  * {Tags}: The list of tags that are defined for all impacted entities, separated by commas
 	// The content of the message.  You can use the following placeholders:  * `{ImpactedEntity}`: The entity impacted by the problem or *X* impacted entities.  * `{PID}`: The ID of the reported problem.  * `{ProblemDetailsText}`: All problem event details, including root cause, as a text-formatted string.  * `{ProblemID}`: The display number of the reported problem.  * `{ProblemImpact}`: The [impact level](https://www.dynatrace.com/support/help/shortlink/impact-analysis) of the problem. Possible values are `APPLICATION`, `SERVICE`, and `INFRASTRUCTURE`.  * `{ProblemSeverity}`: The [severity level](https://www.dynatrace.com/support/help/shortlink/event-types) of the problem. Possible values are `AVAILABILITY`, `ERROR`, `PERFORMANCE`, `RESOURCE_CONTENTION`, and `CUSTOM_ALERT`.  * `{ProblemTitle}`: A short description of the problem.  * `{ProblemURL}`: The URL of the problem within Dynatrace.  * `{State}`: The state of the problem. Possible values are `OPEN` and `RESOLVED`.  * `{Tags}`: The list of tags that are defined for all impacted entities, separated by commas
 	Title *string `json:"title,omitempty" tf:"title,omitempty"`
-
-	// (String) The URL of the Jira API endpoint
-	// The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
-	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -1160,7 +1136,7 @@ type SlackParameters struct {
 	// (String) The URL of the Jira API endpoint
 	// The URL of the Slack WebHook.  This is confidential information, therefore GET requests return this field with the `null` value, and it is optional for PUT requests
 	// +kubebuilder:validation:Optional
-	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+	URLSecretRef *v2.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
 
 	// (String) allows for configuring properties that are not explicitly supported by the current version of this provider
 	// allows for configuring properties that are not explicitly supported by the current version of this provider
@@ -1182,9 +1158,9 @@ type TrelloInitParameters struct {
 	// The application key for the Trello account
 	ApplicationKey *string `json:"applicationKey,omitempty" tf:"application_key,omitempty"`
 
-	// (String) The application token for the Trello account
+	// (String, Sensitive) The application token for the Trello account
 	// The application token for the Trello account
-	AuthorizationToken *string `json:"authorizationToken,omitempty" tf:"authorization_token,omitempty"`
+	AuthorizationTokenSecretRef *v2.SecretKeySelector `json:"authorizationTokenSecretRef,omitempty" tf:"-"`
 
 	// (String) The Trello board to which the card should be assigned
 	// The Trello board to which the card should be assigned
@@ -1228,10 +1204,6 @@ type TrelloObservation struct {
 	// (String) The application key for the Trello account
 	// The application key for the Trello account
 	ApplicationKey *string `json:"applicationKey,omitempty" tf:"application_key,omitempty"`
-
-	// (String) The application token for the Trello account
-	// The application token for the Trello account
-	AuthorizationToken *string `json:"authorizationToken,omitempty" tf:"authorization_token,omitempty"`
 
 	// (String) The Trello board to which the card should be assigned
 	// The Trello board to which the card should be assigned
@@ -1279,10 +1251,10 @@ type TrelloParameters struct {
 	// +kubebuilder:validation:Optional
 	ApplicationKey *string `json:"applicationKey" tf:"application_key,omitempty"`
 
-	// (String) The application token for the Trello account
+	// (String, Sensitive) The application token for the Trello account
 	// The application token for the Trello account
 	// +kubebuilder:validation:Optional
-	AuthorizationToken *string `json:"authorizationToken,omitempty" tf:"authorization_token,omitempty"`
+	AuthorizationTokenSecretRef *v2.SecretKeySelector `json:"authorizationTokenSecretRef,omitempty" tf:"-"`
 
 	// (String) The Trello board to which the card should be assigned
 	// The Trello board to which the card should be assigned
@@ -1322,9 +1294,9 @@ type TrelloParameters struct {
 
 type VictorOpsInitParameters struct {
 
-	// (String) The API key to access OpsGenie
+	// (String, Sensitive) The API key to access OpsGenie
 	// The API key for the target VictorOps account
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
+	APIKeySecretRef *v2.SecretKeySelector `json:"apiKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
@@ -1353,10 +1325,6 @@ type VictorOpsInitParameters struct {
 
 type VictorOpsObservation struct {
 
-	// (String) The API key to access OpsGenie
-	// The API key for the target VictorOps account
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
-
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
 	Active *bool `json:"active,omitempty" tf:"active,omitempty"`
@@ -1384,10 +1352,10 @@ type VictorOpsObservation struct {
 
 type VictorOpsParameters struct {
 
-	// (String) The API key to access OpsGenie
+	// (String, Sensitive) The API key to access OpsGenie
 	// The API key for the target VictorOps account
 	// +kubebuilder:validation:Optional
-	APIKey *string `json:"apiKey,omitempty" tf:"api_key,omitempty"`
+	APIKeySecretRef *v2.SecretKeySelector `json:"apiKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) The configuration is enabled (true) or disabled (false)
 	// The configuration is enabled (`true`) or disabled (`false`)
