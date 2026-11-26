@@ -68,20 +68,8 @@ kubectl apply --server-side -f package/crds/openpipeline.dynatrace.crossplane.io
 kubectl apply --server-side -f package/crds/openpipeline.dynatrace.crossplane.io_v2spanspipelinegroups.yaml
 kubectl apply --server-side -f package/crds/openpipeline.dynatrace.crossplane.io_v2logsroutings.yaml
 kubectl apply --server-side -f package/crds/openpipeline.dynatrace.crossplane.io_v2spansroutings.yaml
+kubectl apply --server-side -f package/crds/openpipeline.dynatrace.crossplane.io_v2logspipelines.yaml
 
-# 2. Apply Namespaced-Scoped CRDs
-kubectl apply --server-side -f package/crds/iam.dynatrace.m.crossplane.io_groups.yaml
-kubectl apply --server-side -f package/crds/iam.dynatrace.m.crossplane.io_policies.yaml
-kubectl apply --server-side -f package/crds/iam.dynatrace.m.crossplane.io_policyboundaries.yaml
-kubectl apply --server-side -f package/crds/iam.dynatrace.m.crossplane.io_policybindingsv2s.yaml
-kubectl apply --server-side -f package/crds/management.dynatrace.m.crossplane.io_zonev2s.yaml
-kubectl apply --server-side -f package/crds/alerting.dynatrace.m.crossplane.io_alertings.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2logspipelines.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2spanspipelines.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2logspipelinegroups.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2spanspipelinegroups.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2logsroutings.yaml
-kubectl apply --server-side -f package/crds/openpipeline.dynatrace.m.crossplane.io_v2spansroutings.yaml
 
 # 3. Apply core ProviderConfig CRDs
 kubectl apply --server-side -f package/crds/dynatrace.crossplane.io_providerconfigs.yaml
