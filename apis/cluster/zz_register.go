@@ -44,7 +44,6 @@ import (
 	v1alpha1data "github.com/vikreinok/provider-dynatrace-all/apis/cluster/data/v1alpha1"
 	v1alpha1database "github.com/vikreinok/provider-dynatrace-all/apis/cluster/database/v1alpha1"
 	v1alpha1davis "github.com/vikreinok/provider-dynatrace-all/apis/cluster/davis/v1alpha1"
-	v1alpha1db "github.com/vikreinok/provider-dynatrace-all/apis/cluster/db/v1alpha1"
 	v1alpha1ddu "github.com/vikreinok/provider-dynatrace-all/apis/cluster/ddu/v1alpha1"
 	v1alpha1declarative "github.com/vikreinok/provider-dynatrace-all/apis/cluster/declarative/v1alpha1"
 	v1alpha1default "github.com/vikreinok/provider-dynatrace-all/apis/cluster/default/v1alpha1"
@@ -188,7 +187,6 @@ func init() {
 		v1alpha1data.SchemeBuilder.AddToScheme,
 		v1alpha1database.SchemeBuilder.AddToScheme,
 		v1alpha1davis.SchemeBuilder.AddToScheme,
-		v1alpha1db.SchemeBuilder.AddToScheme,
 		v1alpha1ddu.SchemeBuilder.AddToScheme,
 		v1alpha1declarative.SchemeBuilder.AddToScheme,
 		v1alpha1default.SchemeBuilder.AddToScheme,

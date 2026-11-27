@@ -577,8 +577,8 @@ type TagInitParameters struct {
 	// The key of the tag
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
-	// (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-	// The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+	// (String) The source of the tag, possible values: USER
+	// The source of the tag, possible values: `USER`
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
 	// (String) The value of the tag
@@ -598,8 +598,8 @@ type TagObservation struct {
 	// The key of the tag
 	Key *string `json:"key,omitempty" tf:"key,omitempty"`
 
-	// (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-	// The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+	// (String) The source of the tag, possible values: USER
+	// The source of the tag, possible values: `USER`
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
 	// (String) The value of the tag
@@ -621,8 +621,8 @@ type TagParameters struct {
 	// +kubebuilder:validation:Optional
 	Key *string `json:"key" tf:"key,omitempty"`
 
-	// (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-	// The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+	// (String) The source of the tag, possible values: USER
+	// The source of the tag, possible values: `USER`
 	// +kubebuilder:validation:Optional
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 

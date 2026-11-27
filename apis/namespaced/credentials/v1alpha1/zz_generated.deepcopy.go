@@ -663,6 +663,11 @@ func (in *ExternalInitParameters) DeepCopyInto(out *ExternalInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.LocationForSynchronizationID != nil {
+		in, out := &in.LocationForSynchronizationID, &out.LocationForSynchronizationID
+		*out = new(string)
+		**out = **in
+	}
 	if in.PasswordSecretName != nil {
 		in, out := &in.PasswordSecretName, &out.PasswordSecretName
 		*out = new(string)
@@ -774,6 +779,11 @@ func (in *ExternalObservation) DeepCopyInto(out *ExternalObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.LocationForSynchronizationID != nil {
+		in, out := &in.LocationForSynchronizationID, &out.LocationForSynchronizationID
+		*out = new(string)
+		**out = **in
+	}
 	if in.PasswordSecretName != nil {
 		in, out := &in.PasswordSecretName, &out.PasswordSecretName
 		*out = new(string)
@@ -882,6 +892,11 @@ func (in *ExternalParameters) DeepCopyInto(out *ExternalParameters) {
 	}
 	if in.FolderName != nil {
 		in, out := &in.FolderName, &out.FolderName
+		*out = new(string)
+		**out = **in
+	}
+	if in.LocationForSynchronizationID != nil {
+		in, out := &in.LocationForSynchronizationID, &out.LocationForSynchronizationID
 		*out = new(string)
 		**out = **in
 	}

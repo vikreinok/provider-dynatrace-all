@@ -7,42 +7,6 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
-func (tr *BusinessEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *DavisEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *DavisProblems) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *Events) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *Logs) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *Metrics) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *SdlcEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *SecurityEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *Spans) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *SystemEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *UserEvents) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *UserSessions) Hub() {}
-
-// Hub marks this type as a conversion hub.
 func (tr *V2BizeventsDataforwarding) Hub() {}
 
 // Hub marks this type as a conversion hub.

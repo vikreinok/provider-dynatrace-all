@@ -82,13 +82,13 @@ type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionParameters str
 
 type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionStagesInitParameters struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
@@ -99,13 +99,13 @@ type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionStagesInitPara
 
 type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionStagesObservation struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
@@ -116,14 +116,14 @@ type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionStagesObservat
 
 type V2EventsSdlcPipelinegroupsCompositionPipelineGroupCompositionStagesParameters struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
@@ -156,13 +156,13 @@ type V2EventsSdlcPipelinegroupsInitParameters struct {
 
 type V2EventsSdlcPipelinegroupsMemberStagesInitParameters struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
@@ -173,13 +173,13 @@ type V2EventsSdlcPipelinegroupsMemberStagesInitParameters struct {
 
 type V2EventsSdlcPipelinegroupsMemberStagesObservation struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`
 
@@ -190,14 +190,14 @@ type V2EventsSdlcPipelinegroupsMemberStagesObservation struct {
 
 type V2EventsSdlcPipelinegroupsMemberStagesParameters struct {
 
-	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Exclude []*string `json:"exclude,omitempty" tf:"exclude,omitempty"`
 
-	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+	// (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+	// include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Include []*string `json:"include,omitempty" tf:"include,omitempty"`

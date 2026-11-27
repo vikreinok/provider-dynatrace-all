@@ -102,16 +102,16 @@ spec:
                                   properties:
                                     exclude:
                                       description: |-
-                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
                                       description: |-
-                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
@@ -226,16 +226,16 @@ spec:
                       properties:
                         exclude:
                           description: |-
-                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
                           description: |-
-                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
@@ -290,16 +290,16 @@ spec:
                                   properties:
                                     exclude:
                                       description: |-
-                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
                                       description: |-
-                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
@@ -414,16 +414,16 @@ spec:
                       properties:
                         exclude:
                           description: |-
-                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
                           description: |-
-                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
@@ -566,16 +566,16 @@ spec:
                                   properties:
                                     exclude:
                                       description: |-
-                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
                                       x-kubernetes-list-type: set
                                     include:
                                       description: |-
-                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                                        (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                                        include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                                       items:
                                         type: string
                                       type: array
@@ -615,16 +615,16 @@ spec:
                       properties:
                         exclude:
                           description: |-
-                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) exclude stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            exclude stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         include:
                           description: |-
-                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
-                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
+                            (Set of String) include stages. Possible values: costAllocation, dataExtraction, davis, metricExtraction, processing, productAllocation, security, securityContext, smartscapeEdgeExtraction, smartscapeNodeExtraction, storage
+                            include stages. Possible values: `costAllocation`, `dataExtraction`, `davis`, `metricExtraction`, `processing`, `productAllocation`, `security`, `securityContext`, `smartscapeEdgeExtraction`, `smartscapeNodeExtraction`, `storage`
                           items:
                             type: string
                           type: array

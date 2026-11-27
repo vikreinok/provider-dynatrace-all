@@ -8,24 +8,6 @@ package v1alpha1
 
 import resource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 
-// GetItems of this MetricsAllowallList.
-func (l *MetricsAllowallList) GetItems() []resource.Managed {
-	items := make([]resource.Managed, len(l.Items))
-	for i := range l.Items {
-		items[i] = &l.Items[i]
-	}
-	return items
-}
-
-// GetItems of this MetricsAllowlistList.
-func (l *MetricsAllowlistList) GetItems() []resource.Managed {
-	items := make([]resource.Managed, len(l.Items))
-	for i := range l.Items {
-		items[i] = &l.Items[i]
-	}
-	return items
-}
-
 // GetItems of this SecurityContextList.
 func (l *SecurityContextList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

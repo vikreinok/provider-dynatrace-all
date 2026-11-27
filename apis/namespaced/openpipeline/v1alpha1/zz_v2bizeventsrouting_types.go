@@ -16,23 +16,23 @@ import (
 type RoutingEntriesInitParameters struct {
 
 	// (Block List, Min: 1) (see below for nested schema)
-	RoutingEntry []RoutingEntriesRoutingEntryInitParameters `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
+	RoutingEntry []RoutingEntryInitParameters `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
 }
 
 type RoutingEntriesObservation struct {
 
 	// (Block List, Min: 1) (see below for nested schema)
-	RoutingEntry []RoutingEntriesRoutingEntryObservation `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
+	RoutingEntry []RoutingEntryObservation `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
 }
 
 type RoutingEntriesParameters struct {
 
 	// (Block List, Min: 1) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	RoutingEntry []RoutingEntriesRoutingEntryParameters `json:"routingEntry" tf:"routing_entry,omitempty"`
+	RoutingEntry []RoutingEntryParameters `json:"routingEntry" tf:"routing_entry,omitempty"`
 }
 
-type RoutingEntriesRoutingEntryInitParameters struct {
+type RoutingEntryInitParameters struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID
@@ -59,7 +59,7 @@ type RoutingEntriesRoutingEntryInitParameters struct {
 	PipelineType *string `json:"pipelineType,omitempty" tf:"pipeline_type,omitempty"`
 }
 
-type RoutingEntriesRoutingEntryObservation struct {
+type RoutingEntryObservation struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID
@@ -86,7 +86,7 @@ type RoutingEntriesRoutingEntryObservation struct {
 	PipelineType *string `json:"pipelineType,omitempty" tf:"pipeline_type,omitempty"`
 }
 
-type RoutingEntriesRoutingEntryParameters struct {
+type RoutingEntryParameters struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID

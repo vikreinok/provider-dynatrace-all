@@ -341,8 +341,8 @@ spec:
                                 type: string
                               source:
                                 description: |-
-                                  (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-                                  The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+                                  (String) The source of the tag, possible values: USER
+                                  The source of the tag, possible values: `USER`
                                 type: string
                               value:
                                 description: |-
@@ -641,8 +641,8 @@ spec:
                                 type: string
                               source:
                                 description: |-
-                                  (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-                                  The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+                                  (String) The source of the tag, possible values: USER
+                                  The source of the tag, possible values: `USER`
                                 type: string
                               value:
                                 description: |-
@@ -1039,8 +1039,8 @@ spec:
                                 type: string
                               source:
                                 description: |-
-                                  (String) The source of the tag, possible values: AUTO, RULE_BASED or USER
-                                  The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
+                                  (String) The source of the tag, possible values: USER
+                                  The source of the tag, possible values: `USER`
                                 type: string
                               value:
                                 description: |-

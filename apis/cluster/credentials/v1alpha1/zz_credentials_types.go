@@ -334,6 +334,10 @@ type ExternalInitParameters struct {
 	// The name of the folder where the credentials are stored in CyberArk Vault; the default folder name is `Root`.
 	FolderName *string `json:"folderName,omitempty" tf:"folder_name,omitempty"`
 
+	// (String) Id of a location used by the synchronizing monitor
+	// Id of a location used by the synchronizing monitor
+	LocationForSynchronizationID *string `json:"locationForSynchronizationId,omitempty" tf:"location_for_synchronization_id,omitempty"`
+
 	// (String) No documentation available
 	// No documentation available
 	PasswordSecretName *string `json:"passwordSecretName,omitempty" tf:"password_secret_name,omitempty"`
@@ -409,6 +413,10 @@ type ExternalObservation struct {
 	// (String) The name of the folder where the credentials are stored in CyberArk Vault; the default folder name is Root.
 	// The name of the folder where the credentials are stored in CyberArk Vault; the default folder name is `Root`.
 	FolderName *string `json:"folderName,omitempty" tf:"folder_name,omitempty"`
+
+	// (String) Id of a location used by the synchronizing monitor
+	// Id of a location used by the synchronizing monitor
+	LocationForSynchronizationID *string `json:"locationForSynchronizationId,omitempty" tf:"location_for_synchronization_id,omitempty"`
 
 	// (String) No documentation available
 	// No documentation available
@@ -492,6 +500,11 @@ type ExternalParameters struct {
 	// The name of the folder where the credentials are stored in CyberArk Vault; the default folder name is `Root`.
 	// +kubebuilder:validation:Optional
 	FolderName *string `json:"folderName,omitempty" tf:"folder_name,omitempty"`
+
+	// (String) Id of a location used by the synchronizing monitor
+	// Id of a location used by the synchronizing monitor
+	// +kubebuilder:validation:Optional
+	LocationForSynchronizationID *string `json:"locationForSynchronizationId,omitempty" tf:"location_for_synchronization_id,omitempty"`
 
 	// (String) No documentation available
 	// No documentation available

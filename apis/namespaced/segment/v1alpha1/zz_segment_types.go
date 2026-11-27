@@ -15,30 +15,30 @@ import (
 
 type IncludesInitParameters struct {
 
-	// TODO: No documentation available
+	// Data to include in the segment. To include entities, prefer `_all_entities` with `dt.smartscape.*` fields over legacy `dt.entity.*` attributes
 	Items []ItemsInitParameters `json:"items,omitempty" tf:"items,omitempty"`
 }
 
 type IncludesObservation struct {
 
-	// TODO: No documentation available
+	// Data to include in the segment. To include entities, prefer `_all_entities` with `dt.smartscape.*` fields over legacy `dt.entity.*` attributes
 	Items []ItemsObservation `json:"items,omitempty" tf:"items,omitempty"`
 }
 
 type IncludesParameters struct {
 
-	// TODO: No documentation available
+	// Data to include in the segment. To include entities, prefer `_all_entities` with `dt.smartscape.*` fields over legacy `dt.entity.*` attributes
 	// +kubebuilder:validation:Optional
 	Items []ItemsParameters `json:"items,omitempty" tf:"items,omitempty"`
 }
 
 type ItemsInitParameters struct {
 
-	// [Experimental] The tables that the entity-filter will be applied to`
+	// [Experimental] The tables that the entity-filter will be applied to
 	// +listType=set
 	ApplyTo []*string `json:"applyTo,omitempty" tf:"apply_to,omitempty"`
 
-	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects
+	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects, or '_all_entities' to apply it to all entities
 	DataObject *string `json:"dataObject,omitempty" tf:"data_object,omitempty"`
 
 	// Data will be filtered by this value
@@ -50,11 +50,11 @@ type ItemsInitParameters struct {
 
 type ItemsObservation struct {
 
-	// [Experimental] The tables that the entity-filter will be applied to`
+	// [Experimental] The tables that the entity-filter will be applied to
 	// +listType=set
 	ApplyTo []*string `json:"applyTo,omitempty" tf:"apply_to,omitempty"`
 
-	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects
+	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects, or '_all_entities' to apply it to all entities
 	DataObject *string `json:"dataObject,omitempty" tf:"data_object,omitempty"`
 
 	// Data will be filtered by this value
@@ -66,12 +66,12 @@ type ItemsObservation struct {
 
 type ItemsParameters struct {
 
-	// [Experimental] The tables that the entity-filter will be applied to`
+	// [Experimental] The tables that the entity-filter will be applied to
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ApplyTo []*string `json:"applyTo,omitempty" tf:"apply_to,omitempty"`
 
-	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects
+	// The data object that the filter will be applied to. Use '_all_data_object' to apply it to all dataObjects, or '_all_entities' to apply it to all entities
 	// +kubebuilder:validation:Optional
 	DataObject *string `json:"dataObject" tf:"data_object,omitempty"`
 

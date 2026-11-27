@@ -15,42 +15,52 @@ import (
 
 type ConditionsConditionInitParameters struct {
 
-	// (String) Take the value of this attribute
-	// Take the value of this attribute
+	// (String) The detected attribute that should be compared with the specified operation.
+	// The detected attribute that should be compared with the specified operation.
 	Attribute *string `json:"attribute,omitempty" tf:"attribute,omitempty"`
 
-	// (String) Apply this operation
-	// Apply this operation
+	// operation identifiers. The available subset depends on the selected attribute.
+	// The type of comparison operation that should be applied to the detected attribute.. When using this field over the Settings API, it is stored as a string and must use one of the fixed compare-operation identifiers. The available subset depends on the selected `attribute`.
+	//
+	// - `Exists`, `NotExists`
+	// - `BoolIsTrue`, `BoolIsFalse`
+	// - `TagEquals`, `TagKeyEquals`
+	// - `StringEquals`, `NotStringEquals`, `StringStartsWith`, `NotStringStartsWith`, `StringEndsWith`, `NotStringEndsWith`, `StringContains`, `NotStringContains`
+	// - `FrameworkEquals`, `NotFrameworkEquals`
+	// - `IpInRange`, `NotIpInRange`
+	// - `IntEquals`, `NotIntEquals`, `IntGreaterThan`, `IntLessThan`
 	CompareOperationType *string `json:"compareOperationType,omitempty" tf:"compare_operation_type,omitempty"`
 
-	// (Set of String) Technology
-	// Technology
+	// (Set of String) The technology that should be compared with the detected attribute.
+	// The technology that should be compared with the detected attribute.
+	//
+	// Select one or more technologies. The condition matches if the detected attribute value equals (for `FrameworkEquals`) or does not equal (for `NotFrameworkEquals`) at least one of the selected technologies. Possible values: `AXIS`, `CXF`, `HESSIAN`, `JAX_WS_RI`, `JBOSS`, `JERSEY`, `PROGRESS`, `RESTEASY`, `RESTLET`, `SPRING`, `TIBCO`, `WEBLOGIC`, `WEBMETHODS`, `WEBSPHERE`, `WINK`
 	// +listType=set
 	Framework []*string `json:"framework,omitempty" tf:"framework,omitempty"`
 
-	// (String) From
-	// From
+	// (String) The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for IpInRange) or less than this value (for NotIpInRange).
+	// The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for `IpInRange`) or less than this value (for `NotIpInRange`).
 	IPRangeFrom *string `json:"ipRangeFrom,omitempty" tf:"ip_range_from,omitempty"`
 
-	// (String) To
-	// To
+	// (String) The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for IpInRange) or greater than this value (for NotIpInRange).
+	// The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for `IpInRange`) or greater than this value (for `NotIpInRange`).
 	IPRangeTo *string `json:"ipRangeTo,omitempty" tf:"ip_range_to,omitempty"`
 
 	// (Boolean) Ignore case sensitivity for texts.
 	// Ignore case sensitivity for texts.
 	IgnoreCase *bool `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the detected attribute with.
+	// The integer value to compare the detected attribute with.
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (Set of Number) Values
-	// Values
+	// (Set of Number) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +listType=set
 	IntValues []*float64 `json:"intValues,omitempty" tf:"int_values,omitempty"`
 
-	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match
-	// If multiple values are specified, at least one of them must match for the condition to match
+	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +listType=set
 	TagValues []*string `json:"tagValues,omitempty" tf:"tag_values,omitempty"`
 
@@ -62,42 +72,52 @@ type ConditionsConditionInitParameters struct {
 
 type ConditionsConditionObservation struct {
 
-	// (String) Take the value of this attribute
-	// Take the value of this attribute
+	// (String) The detected attribute that should be compared with the specified operation.
+	// The detected attribute that should be compared with the specified operation.
 	Attribute *string `json:"attribute,omitempty" tf:"attribute,omitempty"`
 
-	// (String) Apply this operation
-	// Apply this operation
+	// operation identifiers. The available subset depends on the selected attribute.
+	// The type of comparison operation that should be applied to the detected attribute.. When using this field over the Settings API, it is stored as a string and must use one of the fixed compare-operation identifiers. The available subset depends on the selected `attribute`.
+	//
+	// - `Exists`, `NotExists`
+	// - `BoolIsTrue`, `BoolIsFalse`
+	// - `TagEquals`, `TagKeyEquals`
+	// - `StringEquals`, `NotStringEquals`, `StringStartsWith`, `NotStringStartsWith`, `StringEndsWith`, `NotStringEndsWith`, `StringContains`, `NotStringContains`
+	// - `FrameworkEquals`, `NotFrameworkEquals`
+	// - `IpInRange`, `NotIpInRange`
+	// - `IntEquals`, `NotIntEquals`, `IntGreaterThan`, `IntLessThan`
 	CompareOperationType *string `json:"compareOperationType,omitempty" tf:"compare_operation_type,omitempty"`
 
-	// (Set of String) Technology
-	// Technology
+	// (Set of String) The technology that should be compared with the detected attribute.
+	// The technology that should be compared with the detected attribute.
+	//
+	// Select one or more technologies. The condition matches if the detected attribute value equals (for `FrameworkEquals`) or does not equal (for `NotFrameworkEquals`) at least one of the selected technologies. Possible values: `AXIS`, `CXF`, `HESSIAN`, `JAX_WS_RI`, `JBOSS`, `JERSEY`, `PROGRESS`, `RESTEASY`, `RESTLET`, `SPRING`, `TIBCO`, `WEBLOGIC`, `WEBMETHODS`, `WEBSPHERE`, `WINK`
 	// +listType=set
 	Framework []*string `json:"framework,omitempty" tf:"framework,omitempty"`
 
-	// (String) From
-	// From
+	// (String) The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for IpInRange) or less than this value (for NotIpInRange).
+	// The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for `IpInRange`) or less than this value (for `NotIpInRange`).
 	IPRangeFrom *string `json:"ipRangeFrom,omitempty" tf:"ip_range_from,omitempty"`
 
-	// (String) To
-	// To
+	// (String) The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for IpInRange) or greater than this value (for NotIpInRange).
+	// The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for `IpInRange`) or greater than this value (for `NotIpInRange`).
 	IPRangeTo *string `json:"ipRangeTo,omitempty" tf:"ip_range_to,omitempty"`
 
 	// (Boolean) Ignore case sensitivity for texts.
 	// Ignore case sensitivity for texts.
 	IgnoreCase *bool `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the detected attribute with.
+	// The integer value to compare the detected attribute with.
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (Set of Number) Values
-	// Values
+	// (Set of Number) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +listType=set
 	IntValues []*float64 `json:"intValues,omitempty" tf:"int_values,omitempty"`
 
-	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match
-	// If multiple values are specified, at least one of them must match for the condition to match
+	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +listType=set
 	TagValues []*string `json:"tagValues,omitempty" tf:"tag_values,omitempty"`
 
@@ -109,29 +129,39 @@ type ConditionsConditionObservation struct {
 
 type ConditionsConditionParameters struct {
 
-	// (String) Take the value of this attribute
-	// Take the value of this attribute
+	// (String) The detected attribute that should be compared with the specified operation.
+	// The detected attribute that should be compared with the specified operation.
 	// +kubebuilder:validation:Optional
 	Attribute *string `json:"attribute" tf:"attribute,omitempty"`
 
-	// (String) Apply this operation
-	// Apply this operation
+	// operation identifiers. The available subset depends on the selected attribute.
+	// The type of comparison operation that should be applied to the detected attribute.. When using this field over the Settings API, it is stored as a string and must use one of the fixed compare-operation identifiers. The available subset depends on the selected `attribute`.
+	//
+	// - `Exists`, `NotExists`
+	// - `BoolIsTrue`, `BoolIsFalse`
+	// - `TagEquals`, `TagKeyEquals`
+	// - `StringEquals`, `NotStringEquals`, `StringStartsWith`, `NotStringStartsWith`, `StringEndsWith`, `NotStringEndsWith`, `StringContains`, `NotStringContains`
+	// - `FrameworkEquals`, `NotFrameworkEquals`
+	// - `IpInRange`, `NotIpInRange`
+	// - `IntEquals`, `NotIntEquals`, `IntGreaterThan`, `IntLessThan`
 	// +kubebuilder:validation:Optional
 	CompareOperationType *string `json:"compareOperationType" tf:"compare_operation_type,omitempty"`
 
-	// (Set of String) Technology
-	// Technology
+	// (Set of String) The technology that should be compared with the detected attribute.
+	// The technology that should be compared with the detected attribute.
+	//
+	// Select one or more technologies. The condition matches if the detected attribute value equals (for `FrameworkEquals`) or does not equal (for `NotFrameworkEquals`) at least one of the selected technologies. Possible values: `AXIS`, `CXF`, `HESSIAN`, `JAX_WS_RI`, `JBOSS`, `JERSEY`, `PROGRESS`, `RESTEASY`, `RESTLET`, `SPRING`, `TIBCO`, `WEBLOGIC`, `WEBMETHODS`, `WEBSPHERE`, `WINK`
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Framework []*string `json:"framework,omitempty" tf:"framework,omitempty"`
 
-	// (String) From
-	// From
+	// (String) The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for IpInRange) or less than this value (for NotIpInRange).
+	// The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for `IpInRange`) or less than this value (for `NotIpInRange`).
 	// +kubebuilder:validation:Optional
 	IPRangeFrom *string `json:"ipRangeFrom,omitempty" tf:"ip_range_from,omitempty"`
 
-	// (String) To
-	// To
+	// (String) The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for IpInRange) or greater than this value (for NotIpInRange).
+	// The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for `IpInRange`) or greater than this value (for `NotIpInRange`).
 	// +kubebuilder:validation:Optional
 	IPRangeTo *string `json:"ipRangeTo,omitempty" tf:"ip_range_to,omitempty"`
 
@@ -140,19 +170,19 @@ type ConditionsConditionParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreCase *bool `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
 
-	// (Number) Value
-	// Value
+	// (Number) The integer value to compare the detected attribute with.
+	// The integer value to compare the detected attribute with.
 	// +kubebuilder:validation:Optional
 	IntValue *float64 `json:"intValue,omitempty" tf:"int_value,omitempty"`
 
-	// (Set of Number) Values
-	// Values
+	// (Set of Number) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	IntValues []*float64 `json:"intValues,omitempty" tf:"int_values,omitempty"`
 
-	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match
-	// If multiple values are specified, at least one of them must match for the condition to match
+	// (Set of String) If multiple values are specified, at least one of them must match for the condition to match.
+	// If multiple values are specified, at least one of them must match for the condition to match.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	TagValues []*string `json:"tagValues,omitempty" tf:"tag_values,omitempty"`
@@ -345,43 +375,43 @@ type ExternalWebServiceParameters struct {
 
 type URLPathInitParameters struct {
 
-	// (Boolean) Transform this value before letting it contribute to the Service Id
-	// Transform this value before letting it contribute to the Service Id
+	// (Boolean) When enabled, the detected value contributes to the Service Id.
+	// When enabled, the detected value contributes to the Service Id.
 	EnableIDContributor *bool `json:"enableIdContributor,omitempty" tf:"enable_id_contributor,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one. (see below for nested schema)
+	// Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one.
 	ServiceIDContributor []URLPathServiceIDContributorInitParameters `json:"serviceIdContributor,omitempty" tf:"service_id_contributor,omitempty"`
 }
 
 type URLPathObservation struct {
 
-	// (Boolean) Transform this value before letting it contribute to the Service Id
-	// Transform this value before letting it contribute to the Service Id
+	// (Boolean) When enabled, the detected value contributes to the Service Id.
+	// When enabled, the detected value contributes to the Service Id.
 	EnableIDContributor *bool `json:"enableIdContributor,omitempty" tf:"enable_id_contributor,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one. (see below for nested schema)
+	// Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one.
 	ServiceIDContributor []URLPathServiceIDContributorObservation `json:"serviceIdContributor,omitempty" tf:"service_id_contributor,omitempty"`
 }
 
 type URLPathParameters struct {
 
-	// (Boolean) Transform this value before letting it contribute to the Service Id
-	// Transform this value before letting it contribute to the Service Id
+	// (Boolean) When enabled, the detected value contributes to the Service Id.
+	// When enabled, the detected value contributes to the Service Id.
 	// +kubebuilder:validation:Optional
 	EnableIDContributor *bool `json:"enableIdContributor" tf:"enable_id_contributor,omitempty"`
 
-	// (Block List, Max: 1) no documentation available (see below for nested schema)
-	// no documentation available
+	// (Block List, Max: 1) Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one. (see below for nested schema)
+	// Choose how to transform the detected value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one.
 	// +kubebuilder:validation:Optional
 	ServiceIDContributor []URLPathServiceIDContributorParameters `json:"serviceIdContributor,omitempty" tf:"service_id_contributor,omitempty"`
 }
 
 type URLPathServiceIDContributorInitParameters struct {
 
-	// (String) Possible Values: OriginalValue, OverrideValue, TransformValue
-	// Possible Values: `OriginalValue`, `OverrideValue`, `TransformValue`
+	// (String) Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: OriginalValue, OverrideValue, TransformValue
+	// Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: `OriginalValue`, `OverrideValue`, `TransformValue`
 	ContributionType *string `json:"contributionType,omitempty" tf:"contribution_type,omitempty"`
 
 	// (Block List, Max: 1) Choose how to transform a value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one. The resulting value contributes to the Service Id and can be found on the Service overview page under Properties and tags. (see below for nested schema)
@@ -395,8 +425,8 @@ type URLPathServiceIDContributorInitParameters struct {
 
 type URLPathServiceIDContributorObservation struct {
 
-	// (String) Possible Values: OriginalValue, OverrideValue, TransformValue
-	// Possible Values: `OriginalValue`, `OverrideValue`, `TransformValue`
+	// (String) Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: OriginalValue, OverrideValue, TransformValue
+	// Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: `OriginalValue`, `OverrideValue`, `TransformValue`
 	ContributionType *string `json:"contributionType,omitempty" tf:"contribution_type,omitempty"`
 
 	// (Block List, Max: 1) Choose how to transform a value before it contributes to the Service Id. Note that all of the Transformations are always applied. Transformations are applied in the order they are specified, and the output of the previous transformation is the input for the next one. The resulting value contributes to the Service Id and can be found on the Service overview page under Properties and tags. (see below for nested schema)
@@ -410,8 +440,8 @@ type URLPathServiceIDContributorObservation struct {
 
 type URLPathServiceIDContributorParameters struct {
 
-	// (String) Possible Values: OriginalValue, OverrideValue, TransformValue
-	// Possible Values: `OriginalValue`, `OverrideValue`, `TransformValue`
+	// (String) Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: OriginalValue, OverrideValue, TransformValue
+	// Defines whether the original value should be used or if a transformation set should be used to override a value or transform it. Possible values: `OriginalValue`, `OverrideValue`, `TransformValue`
 	// +kubebuilder:validation:Optional
 	ContributionType *string `json:"contributionType" tf:"contribution_type,omitempty"`
 
@@ -447,109 +477,109 @@ type URLPathServiceIDContributorTransformationsParameters struct {
 
 type URLPathServiceIDContributorTransformationsTransformationInitParameters struct {
 
-	// (Boolean) include hexadecimal numbers
-	// include hexadecimal numbers
+	// (Boolean) Whether to also remove hexadecimal numbers (sequences of at least minDigitCount hexadecimal digits preceded by '0x'). It is used only when the transformation type is REMOVE_NUMBERS.
+	// Whether to also remove hexadecimal numbers (sequences of at least `minDigitCount` hexadecimal digits preceded by '0x'). It is used only when the transformation type is `REMOVE_NUMBERS`.
 	IncludeHexNumbers *bool `json:"includeHexNumbers,omitempty" tf:"include_hex_numbers,omitempty"`
 
-	// (Number) min digit count
-	// min digit count
+	// (Number) The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is REMOVE_NUMBERS.
+	// The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is `REMOVE_NUMBERS`.
 	MinDigitCount *float64 `json:"minDigitCount,omitempty" tf:"min_digit_count,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
 
-	// (String) replacement
-	// replacement
+	// (String) The text that replaces the part between prefix and suffix. It is used only when the transformation type is REPLACE_BETWEEN.
+	// The text that replaces the part between `prefix` and `suffix`. It is used only when the transformation type is `REPLACE_BETWEEN`.
 	ReplacementValue *string `json:"replacementValue,omitempty" tf:"replacement_value,omitempty"`
 
 	// (Number) How many segments should be taken.
 	// How many segments should be taken.
 	SegmentCount *float64 `json:"segmentCount,omitempty" tf:"segment_count,omitempty"`
 
-	// (Number) select index
-	// select index
+	// based. It is used only when the transformation type is SPLIT_SELECT.
+	// The index of the element to keep after splitting. The index is zero-based. It is used only when the transformation type is `SPLIT_SELECT`.
 	SelectIndex *float64 `json:"selectIndex,omitempty" tf:"select_index,omitempty"`
 
-	// (String) split by
-	// split by
+	// (String) The delimiter used for splitting the text. It is used only when the transformation type is SPLIT_SELECT or TAKE_SEGMENTS.
+	// The delimiter used for splitting the text. It is used only when the transformation type is `SPLIT_SELECT` or `TAKE_SEGMENTS`.
 	SplitDelimiter *string `json:"splitDelimiter,omitempty" tf:"split_delimiter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	Suffix *string `json:"suffix,omitempty" tf:"suffix,omitempty"`
 
-	// (Boolean) take from end
-	// take from end
+	// (Boolean) Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is TAKE_SEGMENTS.
+	// Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is `TAKE_SEGMENTS`.
 	TakeFromEnd *bool `json:"takeFromEnd,omitempty" tf:"take_from_end,omitempty"`
 
-	// (String) Possible Values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
-	// Possible Values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
+	// (String) Defines what kind of transformation will be applied on the original value. Possible values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
+	// Defines what kind of transformation will be applied on the original value. Possible values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
 	TransformationType *string `json:"transformationType,omitempty" tf:"transformation_type,omitempty"`
 }
 
 type URLPathServiceIDContributorTransformationsTransformationObservation struct {
 
-	// (Boolean) include hexadecimal numbers
-	// include hexadecimal numbers
+	// (Boolean) Whether to also remove hexadecimal numbers (sequences of at least minDigitCount hexadecimal digits preceded by '0x'). It is used only when the transformation type is REMOVE_NUMBERS.
+	// Whether to also remove hexadecimal numbers (sequences of at least `minDigitCount` hexadecimal digits preceded by '0x'). It is used only when the transformation type is `REMOVE_NUMBERS`.
 	IncludeHexNumbers *bool `json:"includeHexNumbers,omitempty" tf:"include_hex_numbers,omitempty"`
 
-	// (Number) min digit count
-	// min digit count
+	// (Number) The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is REMOVE_NUMBERS.
+	// The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is `REMOVE_NUMBERS`.
 	MinDigitCount *float64 `json:"minDigitCount,omitempty" tf:"min_digit_count,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
 
-	// (String) replacement
-	// replacement
+	// (String) The text that replaces the part between prefix and suffix. It is used only when the transformation type is REPLACE_BETWEEN.
+	// The text that replaces the part between `prefix` and `suffix`. It is used only when the transformation type is `REPLACE_BETWEEN`.
 	ReplacementValue *string `json:"replacementValue,omitempty" tf:"replacement_value,omitempty"`
 
 	// (Number) How many segments should be taken.
 	// How many segments should be taken.
 	SegmentCount *float64 `json:"segmentCount,omitempty" tf:"segment_count,omitempty"`
 
-	// (Number) select index
-	// select index
+	// based. It is used only when the transformation type is SPLIT_SELECT.
+	// The index of the element to keep after splitting. The index is zero-based. It is used only when the transformation type is `SPLIT_SELECT`.
 	SelectIndex *float64 `json:"selectIndex,omitempty" tf:"select_index,omitempty"`
 
-	// (String) split by
-	// split by
+	// (String) The delimiter used for splitting the text. It is used only when the transformation type is SPLIT_SELECT or TAKE_SEGMENTS.
+	// The delimiter used for splitting the text. It is used only when the transformation type is `SPLIT_SELECT` or `TAKE_SEGMENTS`.
 	SplitDelimiter *string `json:"splitDelimiter,omitempty" tf:"split_delimiter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	Suffix *string `json:"suffix,omitempty" tf:"suffix,omitempty"`
 
-	// (Boolean) take from end
-	// take from end
+	// (Boolean) Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is TAKE_SEGMENTS.
+	// Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is `TAKE_SEGMENTS`.
 	TakeFromEnd *bool `json:"takeFromEnd,omitempty" tf:"take_from_end,omitempty"`
 
-	// (String) Possible Values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
-	// Possible Values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
+	// (String) Defines what kind of transformation will be applied on the original value. Possible values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
+	// Defines what kind of transformation will be applied on the original value. Possible values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
 	TransformationType *string `json:"transformationType,omitempty" tf:"transformation_type,omitempty"`
 }
 
 type URLPathServiceIDContributorTransformationsTransformationParameters struct {
 
-	// (Boolean) include hexadecimal numbers
-	// include hexadecimal numbers
+	// (Boolean) Whether to also remove hexadecimal numbers (sequences of at least minDigitCount hexadecimal digits preceded by '0x'). It is used only when the transformation type is REMOVE_NUMBERS.
+	// Whether to also remove hexadecimal numbers (sequences of at least `minDigitCount` hexadecimal digits preceded by '0x'). It is used only when the transformation type is `REMOVE_NUMBERS`.
 	// +kubebuilder:validation:Optional
 	IncludeHexNumbers *bool `json:"includeHexNumbers,omitempty" tf:"include_hex_numbers,omitempty"`
 
-	// (Number) min digit count
-	// min digit count
+	// (Number) The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is REMOVE_NUMBERS.
+	// The minimum number of digits that a numeric sequence must have to be removed. It is used only when the transformation type is `REMOVE_NUMBERS`.
 	// +kubebuilder:validation:Optional
 	MinDigitCount *float64 `json:"minDigitCount,omitempty" tf:"min_digit_count,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	// +kubebuilder:validation:Optional
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
 
-	// (String) replacement
-	// replacement
+	// (String) The text that replaces the part between prefix and suffix. It is used only when the transformation type is REPLACE_BETWEEN.
+	// The text that replaces the part between `prefix` and `suffix`. It is used only when the transformation type is `REPLACE_BETWEEN`.
 	// +kubebuilder:validation:Optional
 	ReplacementValue *string `json:"replacementValue,omitempty" tf:"replacement_value,omitempty"`
 
@@ -558,50 +588,50 @@ type URLPathServiceIDContributorTransformationsTransformationParameters struct {
 	// +kubebuilder:validation:Optional
 	SegmentCount *float64 `json:"segmentCount,omitempty" tf:"segment_count,omitempty"`
 
-	// (Number) select index
-	// select index
+	// based. It is used only when the transformation type is SPLIT_SELECT.
+	// The index of the element to keep after splitting. The index is zero-based. It is used only when the transformation type is `SPLIT_SELECT`.
 	// +kubebuilder:validation:Optional
 	SelectIndex *float64 `json:"selectIndex,omitempty" tf:"select_index,omitempty"`
 
-	// (String) split by
-	// split by
+	// (String) The delimiter used for splitting the text. It is used only when the transformation type is SPLIT_SELECT or TAKE_SEGMENTS.
+	// The delimiter used for splitting the text. It is used only when the transformation type is `SPLIT_SELECT` or `TAKE_SEGMENTS`.
 	// +kubebuilder:validation:Optional
 	SplitDelimiter *string `json:"splitDelimiter,omitempty" tf:"split_delimiter,omitempty"`
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
+	// The part of the text that serves as a reference point for the transformation. Its use depends on the transformation type.
 	// +kubebuilder:validation:Optional
 	Suffix *string `json:"suffix,omitempty" tf:"suffix,omitempty"`
 
-	// (Boolean) take from end
-	// take from end
+	// (Boolean) Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is TAKE_SEGMENTS.
+	// Whether to take segments from the end of the text instead of the beginning. It is used only when the transformation type is `TAKE_SEGMENTS`.
 	// +kubebuilder:validation:Optional
 	TakeFromEnd *bool `json:"takeFromEnd,omitempty" tf:"take_from_end,omitempty"`
 
-	// (String) Possible Values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
-	// Possible Values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
+	// (String) Defines what kind of transformation will be applied on the original value. Possible values: AFTER, BEFORE, BETWEEN, REMOVE_CREDIT_CARDS, REMOVE_IBANS, REMOVE_IPS, REMOVE_NUMBERS, REPLACE_BETWEEN, SPLIT_SELECT, TAKE_SEGMENTS
+	// Defines what kind of transformation will be applied on the original value. Possible values: `AFTER`, `BEFORE`, `BETWEEN`, `REMOVE_CREDIT_CARDS`, `REMOVE_IBANS`, `REMOVE_IPS`, `REMOVE_NUMBERS`, `REPLACE_BETWEEN`, `SPLIT_SELECT`, `TAKE_SEGMENTS`
 	// +kubebuilder:validation:Optional
 	TransformationType *string `json:"transformationType" tf:"transformation_type,omitempty"`
 }
 
 type URLPathServiceIDContributorValueOverrideInitParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The value to be used instead of the detected value.
+	// The value to be used instead of the detected value.
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type URLPathServiceIDContributorValueOverrideObservation struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The value to be used instead of the detected value.
+	// The value to be used instead of the detected value.
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type URLPathServiceIDContributorValueOverrideParameters struct {
 
-	// (String) no documentation available
-	// no documentation available
+	// (String) The value to be used instead of the detected value.
+	// The value to be used instead of the detected value.
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value" tf:"value,omitempty"`
 }

@@ -13,51 +13,7 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
-type V2DavisEventsRoutingInitParameters struct {
-
-	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
-	// Routing for pipelines
-	RoutingEntries []V2DavisEventsRoutingRoutingEntriesInitParameters `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
-}
-
-type V2DavisEventsRoutingObservation struct {
-
-	// (String) The ID of this resource.
-	ID *string `json:"id,omitempty" tf:"id,omitempty"`
-
-	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
-	// Routing for pipelines
-	RoutingEntries []V2DavisEventsRoutingRoutingEntriesObservation `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
-}
-
-type V2DavisEventsRoutingParameters struct {
-
-	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
-	// Routing for pipelines
-	// +kubebuilder:validation:Optional
-	RoutingEntries []V2DavisEventsRoutingRoutingEntriesParameters `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
-}
-
-type V2DavisEventsRoutingRoutingEntriesInitParameters struct {
-
-	// (Block List, Min: 1) (see below for nested schema)
-	RoutingEntry []V2DavisEventsRoutingRoutingEntriesRoutingEntryInitParameters `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
-}
-
-type V2DavisEventsRoutingRoutingEntriesObservation struct {
-
-	// (Block List, Min: 1) (see below for nested schema)
-	RoutingEntry []V2DavisEventsRoutingRoutingEntriesRoutingEntryObservation `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
-}
-
-type V2DavisEventsRoutingRoutingEntriesParameters struct {
-
-	// (Block List, Min: 1) (see below for nested schema)
-	// +kubebuilder:validation:Optional
-	RoutingEntry []V2DavisEventsRoutingRoutingEntriesRoutingEntryParameters `json:"routingEntry" tf:"routing_entry,omitempty"`
-}
-
-type V2DavisEventsRoutingRoutingEntriesRoutingEntryInitParameters struct {
+type RoutingEntriesRoutingEntryInitParameters struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID
@@ -84,7 +40,7 @@ type V2DavisEventsRoutingRoutingEntriesRoutingEntryInitParameters struct {
 	PipelineType *string `json:"pipelineType,omitempty" tf:"pipeline_type,omitempty"`
 }
 
-type V2DavisEventsRoutingRoutingEntriesRoutingEntryObservation struct {
+type RoutingEntriesRoutingEntryObservation struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID
@@ -111,7 +67,7 @@ type V2DavisEventsRoutingRoutingEntriesRoutingEntryObservation struct {
 	PipelineType *string `json:"pipelineType,omitempty" tf:"pipeline_type,omitempty"`
 }
 
-type V2DavisEventsRoutingRoutingEntriesRoutingEntryParameters struct {
+type RoutingEntriesRoutingEntryParameters struct {
 
 	// (String) Builtin Pipeline ID
 	// Builtin Pipeline ID
@@ -142,6 +98,50 @@ type V2DavisEventsRoutingRoutingEntriesRoutingEntryParameters struct {
 	// Pipeline Type. Possible values: `builtin`, `custom`
 	// +kubebuilder:validation:Optional
 	PipelineType *string `json:"pipelineType" tf:"pipeline_type,omitempty"`
+}
+
+type V2DavisEventsRoutingInitParameters struct {
+
+	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
+	// Routing for pipelines
+	RoutingEntries []V2DavisEventsRoutingRoutingEntriesInitParameters `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
+}
+
+type V2DavisEventsRoutingObservation struct {
+
+	// (String) The ID of this resource.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
+	// Routing for pipelines
+	RoutingEntries []V2DavisEventsRoutingRoutingEntriesObservation `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
+}
+
+type V2DavisEventsRoutingParameters struct {
+
+	// (Block List, Max: 1) Routing for pipelines (see below for nested schema)
+	// Routing for pipelines
+	// +kubebuilder:validation:Optional
+	RoutingEntries []V2DavisEventsRoutingRoutingEntriesParameters `json:"routingEntries,omitempty" tf:"routing_entries,omitempty"`
+}
+
+type V2DavisEventsRoutingRoutingEntriesInitParameters struct {
+
+	// (Block List, Min: 1) (see below for nested schema)
+	RoutingEntry []RoutingEntriesRoutingEntryInitParameters `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
+}
+
+type V2DavisEventsRoutingRoutingEntriesObservation struct {
+
+	// (Block List, Min: 1) (see below for nested schema)
+	RoutingEntry []RoutingEntriesRoutingEntryObservation `json:"routingEntry,omitempty" tf:"routing_entry,omitempty"`
+}
+
+type V2DavisEventsRoutingRoutingEntriesParameters struct {
+
+	// (Block List, Min: 1) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	RoutingEntry []RoutingEntriesRoutingEntryParameters `json:"routingEntry" tf:"routing_entry,omitempty"`
 }
 
 // V2DavisEventsRoutingSpec defines the desired state of V2DavisEventsRouting

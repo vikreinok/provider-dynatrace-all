@@ -101,8 +101,8 @@ type LocationInitParameters struct {
 	// To fetch the list of available region codes, use the [GET regions of the country](https://dt-url.net/az230x0) request
 	RegionCode *string `json:"regionCode,omitempty" tf:"region_code,omitempty"`
 
-	// (Boolean) Boolean value describes which kubernetes version will be used
-	// Boolean value describes which kubernetes version will be used
+	// (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+	// Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
 	UseNewKubernetesVersion *bool `json:"useNewKubernetesVersion,omitempty" tf:"use_new_kubernetes_version,omitempty"`
 }
 
@@ -197,8 +197,8 @@ type LocationObservation struct {
 	// To fetch the list of available region codes, use the [GET regions of the country](https://dt-url.net/az230x0) request
 	RegionCode *string `json:"regionCode,omitempty" tf:"region_code,omitempty"`
 
-	// (Boolean) Boolean value describes which kubernetes version will be used
-	// Boolean value describes which kubernetes version will be used
+	// (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+	// Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
 	UseNewKubernetesVersion *bool `json:"useNewKubernetesVersion,omitempty" tf:"use_new_kubernetes_version,omitempty"`
 }
 
@@ -308,8 +308,8 @@ type LocationParameters struct {
 	// +kubebuilder:validation:Optional
 	RegionCode *string `json:"regionCode,omitempty" tf:"region_code,omitempty"`
 
-	// (Boolean) Boolean value describes which kubernetes version will be used
-	// Boolean value describes which kubernetes version will be used
+	// (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+	// Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
 	// +kubebuilder:validation:Optional
 	UseNewKubernetesVersion *bool `json:"useNewKubernetesVersion,omitempty" tf:"use_new_kubernetes_version,omitempty"`
 }

@@ -100,7 +100,6 @@ import (
 	anomaliesv2 "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/database/anomaliesv2"
 	anomalydetectors "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/davis/anomalydetectors"
 	copilot "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/davis/copilot"
-	appfeatureflags "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/db/appfeatureflags"
 	pool "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ddu/pool"
 	grouping "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/declarative/grouping"
 	launchpad "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/default/launchpad"
@@ -109,7 +108,6 @@ import (
 	gitonprem "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/devobs/gitonprem"
 	shares "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/direct/shares"
 	defaultrules "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/discovery/defaultrules"
-	featureflags "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/discovery/featureflags"
 	analyticsdisk "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/disk/analytics"
 	anomaliesdisk "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/disk/anomalies"
 	anomaliesv2disk "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/disk/anomaliesv2"
@@ -139,8 +137,6 @@ import (
 	geolocation "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/geolocation/geolocation"
 	connectiongithub "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/github/connection"
 	connectiongitlab "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/gitlab/connection"
-	metricsallowall "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/grail/metricsallowall"
-	metricsallowlist "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/grail/metricsallowlist"
 	securitycontext "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/grail/securitycontext"
 	metrics "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/histogram/metrics"
 	anomalieshost "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/host/anomalies"
@@ -165,7 +161,6 @@ import (
 	policybindings "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/iam/policybindings"
 	mqfilters "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ibm/mqfilters"
 	bridges "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ims/bridges"
-	appfeatureflagsinfraops "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/infraops/appfeatureflags"
 	appsettings "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/infraops/appsettings"
 	addressmasking "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/ip/addressmasking"
 	tracking "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/issue/tracking"
@@ -253,18 +248,6 @@ import (
 	features "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/oneagent/features"
 	sidemasking "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/oneagent/sidemasking"
 	updatesoneagent "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/oneagent/updates"
-	businessevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/businessevents"
-	davisevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/davisevents"
-	davisproblems "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/davisproblems"
-	eventsopenpipeline "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/events"
-	logs "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/logs"
-	metricsopenpipeline "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/metrics"
-	sdlcevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/sdlcevents"
-	securityevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/securityevents"
-	spans "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/spans"
-	systemevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/systemevents"
-	userevents "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/userevents"
-	usersessions "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/usersessions"
 	v2bizeventsdataforwarding "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/v2bizeventsdataforwarding"
 	v2bizeventsingestsources "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/v2bizeventsingestsources"
 	v2bizeventspipelinegroups "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/openpipeline/v2bizeventspipelinegroups"
@@ -344,7 +327,6 @@ import (
 	bindings "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/policy/bindings"
 	policy "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/policy/policy"
 	fields "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/problem/fields"
-	recordpropagationrules "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/problem/recordpropagationrules"
 	availability "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/process/availability"
 	groupdetection "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/process/groupdetection"
 	groupdetectionflags "github.com/vikreinok/provider-dynatrace-all/internal/controller/cluster/process/groupdetectionflags"
@@ -549,7 +531,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		anomaliesv2.Setup,
 		anomalydetectors.Setup,
 		copilot.Setup,
-		appfeatureflags.Setup,
 		pool.Setup,
 		grouping.Setup,
 		launchpad.Setup,
@@ -558,7 +539,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		gitonprem.Setup,
 		shares.Setup,
 		defaultrules.Setup,
-		featureflags.Setup,
 		analyticsdisk.Setup,
 		anomaliesdisk.Setup,
 		anomaliesv2disk.Setup,
@@ -588,8 +568,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		geolocation.Setup,
 		connectiongithub.Setup,
 		connectiongitlab.Setup,
-		metricsallowall.Setup,
-		metricsallowlist.Setup,
 		securitycontext.Setup,
 		metrics.Setup,
 		anomalieshost.Setup,
@@ -614,7 +592,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		policybindings.Setup,
 		mqfilters.Setup,
 		bridges.Setup,
-		appfeatureflagsinfraops.Setup,
 		appsettings.Setup,
 		addressmasking.Setup,
 		tracking.Setup,
@@ -702,18 +679,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		features.Setup,
 		sidemasking.Setup,
 		updatesoneagent.Setup,
-		businessevents.Setup,
-		davisevents.Setup,
-		davisproblems.Setup,
-		eventsopenpipeline.Setup,
-		logs.Setup,
-		metricsopenpipeline.Setup,
-		sdlcevents.Setup,
-		securityevents.Setup,
-		spans.Setup,
-		systemevents.Setup,
-		userevents.Setup,
-		usersessions.Setup,
 		v2bizeventsdataforwarding.Setup,
 		v2bizeventsingestsources.Setup,
 		v2bizeventspipelinegroups.Setup,
@@ -793,7 +758,6 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		bindings.Setup,
 		policy.Setup,
 		fields.Setup,
-		recordpropagationrules.Setup,
 		availability.Setup,
 		groupdetection.Setup,
 		groupdetectionflags.Setup,
@@ -1004,7 +968,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		anomaliesv2.SetupGated,
 		anomalydetectors.SetupGated,
 		copilot.SetupGated,
-		appfeatureflags.SetupGated,
 		pool.SetupGated,
 		grouping.SetupGated,
 		launchpad.SetupGated,
@@ -1013,7 +976,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		gitonprem.SetupGated,
 		shares.SetupGated,
 		defaultrules.SetupGated,
-		featureflags.SetupGated,
 		analyticsdisk.SetupGated,
 		anomaliesdisk.SetupGated,
 		anomaliesv2disk.SetupGated,
@@ -1043,8 +1005,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		geolocation.SetupGated,
 		connectiongithub.SetupGated,
 		connectiongitlab.SetupGated,
-		metricsallowall.SetupGated,
-		metricsallowlist.SetupGated,
 		securitycontext.SetupGated,
 		metrics.SetupGated,
 		anomalieshost.SetupGated,
@@ -1069,7 +1029,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		policybindings.SetupGated,
 		mqfilters.SetupGated,
 		bridges.SetupGated,
-		appfeatureflagsinfraops.SetupGated,
 		appsettings.SetupGated,
 		addressmasking.SetupGated,
 		tracking.SetupGated,
@@ -1157,18 +1116,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		features.SetupGated,
 		sidemasking.SetupGated,
 		updatesoneagent.SetupGated,
-		businessevents.SetupGated,
-		davisevents.SetupGated,
-		davisproblems.SetupGated,
-		eventsopenpipeline.SetupGated,
-		logs.SetupGated,
-		metricsopenpipeline.SetupGated,
-		sdlcevents.SetupGated,
-		securityevents.SetupGated,
-		spans.SetupGated,
-		systemevents.SetupGated,
-		userevents.SetupGated,
-		usersessions.SetupGated,
 		v2bizeventsdataforwarding.SetupGated,
 		v2bizeventsingestsources.SetupGated,
 		v2bizeventspipelinegroups.SetupGated,
@@ -1248,7 +1195,6 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		bindings.SetupGated,
 		policy.SetupGated,
 		fields.SetupGated,
-		recordpropagationrules.SetupGated,
 		availability.SetupGated,
 		groupdetection.SetupGated,
 		groupdetectionflags.SetupGated,
@@ -1458,7 +1404,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		anomaliesv2.SetupWebhookWithManager,
 		anomalydetectors.SetupWebhookWithManager,
 		copilot.SetupWebhookWithManager,
-		appfeatureflags.SetupWebhookWithManager,
 		pool.SetupWebhookWithManager,
 		grouping.SetupWebhookWithManager,
 		launchpad.SetupWebhookWithManager,
@@ -1467,7 +1412,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		gitonprem.SetupWebhookWithManager,
 		shares.SetupWebhookWithManager,
 		defaultrules.SetupWebhookWithManager,
-		featureflags.SetupWebhookWithManager,
 		analyticsdisk.SetupWebhookWithManager,
 		anomaliesdisk.SetupWebhookWithManager,
 		anomaliesv2disk.SetupWebhookWithManager,
@@ -1497,8 +1441,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		geolocation.SetupWebhookWithManager,
 		connectiongithub.SetupWebhookWithManager,
 		connectiongitlab.SetupWebhookWithManager,
-		metricsallowall.SetupWebhookWithManager,
-		metricsallowlist.SetupWebhookWithManager,
 		securitycontext.SetupWebhookWithManager,
 		metrics.SetupWebhookWithManager,
 		anomalieshost.SetupWebhookWithManager,
@@ -1523,7 +1465,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		policybindings.SetupWebhookWithManager,
 		mqfilters.SetupWebhookWithManager,
 		bridges.SetupWebhookWithManager,
-		appfeatureflagsinfraops.SetupWebhookWithManager,
 		appsettings.SetupWebhookWithManager,
 		addressmasking.SetupWebhookWithManager,
 		tracking.SetupWebhookWithManager,
@@ -1611,18 +1552,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		features.SetupWebhookWithManager,
 		sidemasking.SetupWebhookWithManager,
 		updatesoneagent.SetupWebhookWithManager,
-		businessevents.SetupWebhookWithManager,
-		davisevents.SetupWebhookWithManager,
-		davisproblems.SetupWebhookWithManager,
-		eventsopenpipeline.SetupWebhookWithManager,
-		logs.SetupWebhookWithManager,
-		metricsopenpipeline.SetupWebhookWithManager,
-		sdlcevents.SetupWebhookWithManager,
-		securityevents.SetupWebhookWithManager,
-		spans.SetupWebhookWithManager,
-		systemevents.SetupWebhookWithManager,
-		userevents.SetupWebhookWithManager,
-		usersessions.SetupWebhookWithManager,
 		v2bizeventsdataforwarding.SetupWebhookWithManager,
 		v2bizeventsingestsources.SetupWebhookWithManager,
 		v2bizeventspipelinegroups.SetupWebhookWithManager,
@@ -1702,7 +1631,6 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		bindings.SetupWebhookWithManager,
 		policy.SetupWebhookWithManager,
 		fields.SetupWebhookWithManager,
-		recordpropagationrules.SetupWebhookWithManager,
 		availability.SetupWebhookWithManager,
 		groupdetection.SetupWebhookWithManager,
 		groupdetectionflags.SetupWebhookWithManager,

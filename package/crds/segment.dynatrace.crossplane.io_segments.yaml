@@ -80,11 +80,14 @@ spec:
                     items:
                       properties:
                         items:
+                          description: Data to include in the segment. To include
+                            entities, prefer `_all_entities` with `dt.smartscape.*`
+                            fields over legacy `dt.entity.*` attributes
                           items:
                             properties:
                               applyTo:
                                 description: '[Experimental] The tables that the entity-filter
-                                  will be applied to`'
+                                  will be applied to'
                                 items:
                                   type: string
                                 type: array
@@ -92,7 +95,8 @@ spec:
                               dataObject:
                                 description: The data object that the filter will
                                   be applied to. Use '_all_data_object' to apply it
-                                  to all dataObjects
+                                  to all dataObjects, or '_all_entities' to apply
+                                  it to all entities
                                 type: string
                               filter:
                                 description: Data will be filtered by this value
@@ -156,11 +160,14 @@ spec:
                     items:
                       properties:
                         items:
+                          description: Data to include in the segment. To include
+                            entities, prefer `_all_entities` with `dt.smartscape.*`
+                            fields over legacy `dt.entity.*` attributes
                           items:
                             properties:
                               applyTo:
                                 description: '[Experimental] The tables that the entity-filter
-                                  will be applied to`'
+                                  will be applied to'
                                 items:
                                   type: string
                                 type: array
@@ -168,7 +175,8 @@ spec:
                               dataObject:
                                 description: The data object that the filter will
                                   be applied to. Use '_all_data_object' to apply it
-                                  to all dataObjects
+                                  to all dataObjects, or '_all_entities' to apply
+                                  it to all entities
                                 type: string
                               filter:
                                 description: Data will be filtered by this value
@@ -321,11 +329,14 @@ spec:
                     items:
                       properties:
                         items:
+                          description: Data to include in the segment. To include
+                            entities, prefer `_all_entities` with `dt.smartscape.*`
+                            fields over legacy `dt.entity.*` attributes
                           items:
                             properties:
                               applyTo:
                                 description: '[Experimental] The tables that the entity-filter
-                                  will be applied to`'
+                                  will be applied to'
                                 items:
                                   type: string
                                 type: array
@@ -333,7 +344,8 @@ spec:
                               dataObject:
                                 description: The data object that the filter will
                                   be applied to. Use '_all_data_object' to apply it
-                                  to all dataObjects
+                                  to all dataObjects, or '_all_entities' to apply
+                                  it to all entities
                                 type: string
                               filter:
                                 description: Data will be filtered by this value

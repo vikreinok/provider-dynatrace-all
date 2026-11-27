@@ -7,10 +7,4 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
-func (tr *MetricsAllowall) Hub() {}
-
-// Hub marks this type as a conversion hub.
-func (tr *MetricsAllowlist) Hub() {}
-
-// Hub marks this type as a conversion hub.
 func (tr *SecurityContext) Hub() {}

@@ -120,8 +120,8 @@ type RecurringParameters struct {
 
 type SyntheticMonitorsInitParameters struct {
 
-	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
-	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
+	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
 	DisableSyntheticMonitorFilter *string `json:"disableSyntheticMonitorFilter,omitempty" tf:"disable_synthetic_monitor_filter,omitempty"`
 
 	// (Boolean) When enabled, synthetic monitors matching the filter are paused during the maintenance window.
@@ -131,8 +131,8 @@ type SyntheticMonitorsInitParameters struct {
 
 type SyntheticMonitorsObservation struct {
 
-	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
-	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
+	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
 	DisableSyntheticMonitorFilter *string `json:"disableSyntheticMonitorFilter,omitempty" tf:"disable_synthetic_monitor_filter,omitempty"`
 
 	// (Boolean) When enabled, synthetic monitors matching the filter are paused during the maintenance window.
@@ -142,8 +142,8 @@ type SyntheticMonitorsObservation struct {
 
 type SyntheticMonitorsParameters struct {
 
-	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
-	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled.
+	// (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
+	// DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
 	// +kubebuilder:validation:Optional
 	DisableSyntheticMonitorFilter *string `json:"disableSyntheticMonitorFilter,omitempty" tf:"disable_synthetic_monitor_filter,omitempty"`
 

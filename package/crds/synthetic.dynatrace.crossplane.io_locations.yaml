@@ -180,8 +180,8 @@ spec:
                     type: string
                   useNewKubernetesVersion:
                     description: |-
-                      (Boolean) Boolean value describes which kubernetes version will be used
-                      Boolean value describes which kubernetes version will be used
+                      (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+                      Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
                     type: boolean
                 type: object
               initProvider:
@@ -305,8 +305,8 @@ spec:
                     type: string
                   useNewKubernetesVersion:
                     description: |-
-                      (Boolean) Boolean value describes which kubernetes version will be used
-                      Boolean value describes which kubernetes version will be used
+                      (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+                      Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
                     type: boolean
                 type: object
               managementPolicies:
@@ -524,8 +524,8 @@ spec:
                     type: string
                   useNewKubernetesVersion:
                     description: |-
-                      (Boolean) Boolean value describes which kubernetes version will be used
-                      Boolean value describes which kubernetes version will be used
+                      (Boolean) Boolean value describes which Kubernetes version will be used. Set to false for version 1.23+ and older than version 1.26. Set to true for version 1.26+
+                      Boolean value describes which Kubernetes version will be used. Set to `false` for version 1.23+ and older than version 1.26. Set to `true` for version 1.26+
                     type: boolean
                 type: object
               conditions:

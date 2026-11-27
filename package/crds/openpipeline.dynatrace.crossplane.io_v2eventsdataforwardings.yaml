@@ -140,6 +140,11 @@ spec:
                       (String) Cloud Vendor Type. Possible values: aws, azure, gcp, otlp
                       Cloud Vendor Type. Possible values: `aws`, `azure`, `gcp`, `otlp`
                     type: string
+                  compressionType:
+                    description: |-
+                      (String) Compression type. Possible values: gzip, zstd
+                      Compression type. Possible values: `gzip`, `zstd`
+                    type: string
                   dataForwardingType:
                     description: |-
                       (String) Pipeline Type. Possible values: processed, raw
@@ -297,7 +302,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -353,7 +358,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -396,7 +401,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -468,7 +473,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -532,7 +537,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -600,6 +605,51 @@ spec:
                                               (String) Metric key
                                               Metric key
                                             type: string
+                                        type: object
+                                      type: array
+                                    dataMasking:
+                                      description: |-
+                                        (Block List, Max: 1) Data masking processor attributes (see below for nested schema)
+                                        Data masking processor attributes
+                                      items:
+                                        properties:
+                                          dataMaskingFields:
+                                            description: |-
+                                              (List of String) Data masking fields
+                                              Data masking fields
+                                            items:
+                                              type: string
+                                            type: array
+                                          maskingRules:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) Masking rules (see below for nested schema)
+                                              Masking rules
+                                            items:
+                                              properties:
+                                                maskingRule:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      dataType:
+                                                        description: |-
+                                                          (String) Data type
+                                                          Data type
+                                                        type: string
+                                                      maskedOutput:
+                                                        description: |-
+                                                          (String) Masked output
+                                                          Masked output
+                                                        type: string
+                                                      maskingStrategy:
+                                                        description: |-
+                                                          (String) Masking strategy
+                                                          Masking strategy
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     davis:
@@ -690,6 +740,11 @@ spec:
                                                         description: |-
                                                           (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
                                                           Field's value
+                                                        type: string
+                                                      valueType:
+                                                        description: |-
+                                                          (String) Field value type. Possible values: boolean, double, long, string
+                                                          Field value type. Possible values: `boolean`, `double`, `long`, `string`
                                                         type: string
                                                     type: object
                                                   type: array
@@ -928,7 +983,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1233,7 +1288,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1276,7 +1331,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1319,7 +1374,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1362,7 +1417,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1434,7 +1489,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -1485,7 +1540,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1565,8 +1620,89 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    securityProblemExtraction:
+                                      description: |-
+                                        (Block List, Max: 1) Security problem extraction processor attributes (see below for nested schema)
+                                        Security problem extraction processor attributes
+                                      items:
+                                        properties:
+                                          category:
+                                            description: |-
+                                              (String) No documentation available
+                                              No documentation available
+                                            type: string
+                                          idComponents:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) ID components (see below for nested schema)
+                                              ID components
+                                            items:
+                                              properties:
+                                                idComponent:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      idComponent:
+                                                        description: |-
+                                                          (Block List, Min: 1) (see below for nested schema)
+                                                          ID component
+                                                        type: string
+                                                      referencedFieldName:
+                                                        description: |-
+                                                          (String) Referenced field name
+                                                          Referenced field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          nodeName:
+                                            description: |-
+                                              (Block List, Max: 1) Node name (see below for nested schema)
+                                              Node name
+                                            items:
+                                              properties:
+                                                constant:
+                                                  description: |-
+                                                    (String) Constant value
+                                                    Constant value
+                                                  type: string
+                                                field:
+                                                  description: |-
+                                                    (Block List, Max: 1) Value from field (see below for nested schema)
+                                                    Value from field
+                                                  items:
+                                                    properties:
+                                                      defaultValue:
+                                                        description: |-
+                                                          (String) Default value
+                                                          Default value
+                                                        type: string
+                                                      sourceFieldName:
+                                                        description: |-
+                                                          (String) Source field name
+                                                          Source field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                multiValueConstant:
+                                                  description: |-
+                                                    (List of String) Constant multi value
+                                                    Constant multi value
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                type:
+                                                  description: |-
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
                                             type: array
@@ -1714,7 +1850,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -1776,8 +1912,8 @@ spec:
                                       type: array
                                     type:
                                       description: |-
-                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
                                       type: string
                                     valueMetric:
                                       description: |-
@@ -1939,6 +2075,11 @@ spec:
                       (String) Cloud Vendor Type. Possible values: aws, azure, gcp, otlp
                       Cloud Vendor Type. Possible values: `aws`, `azure`, `gcp`, `otlp`
                     type: string
+                  compressionType:
+                    description: |-
+                      (String) Compression type. Possible values: gzip, zstd
+                      Compression type. Possible values: `gzip`, `zstd`
+                    type: string
                   dataForwardingType:
                     description: |-
                       (String) Pipeline Type. Possible values: processed, raw
@@ -2096,7 +2237,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -2152,7 +2293,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -2195,7 +2336,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -2267,7 +2408,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -2331,7 +2472,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -2399,6 +2540,51 @@ spec:
                                               (String) Metric key
                                               Metric key
                                             type: string
+                                        type: object
+                                      type: array
+                                    dataMasking:
+                                      description: |-
+                                        (Block List, Max: 1) Data masking processor attributes (see below for nested schema)
+                                        Data masking processor attributes
+                                      items:
+                                        properties:
+                                          dataMaskingFields:
+                                            description: |-
+                                              (List of String) Data masking fields
+                                              Data masking fields
+                                            items:
+                                              type: string
+                                            type: array
+                                          maskingRules:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) Masking rules (see below for nested schema)
+                                              Masking rules
+                                            items:
+                                              properties:
+                                                maskingRule:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      dataType:
+                                                        description: |-
+                                                          (String) Data type
+                                                          Data type
+                                                        type: string
+                                                      maskedOutput:
+                                                        description: |-
+                                                          (String) Masked output
+                                                          Masked output
+                                                        type: string
+                                                      maskingStrategy:
+                                                        description: |-
+                                                          (String) Masking strategy
+                                                          Masking strategy
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     davis:
@@ -2489,6 +2675,11 @@ spec:
                                                         description: |-
                                                           (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
                                                           Field's value
+                                                        type: string
+                                                      valueType:
+                                                        description: |-
+                                                          (String) Field value type. Possible values: boolean, double, long, string
+                                                          Field value type. Possible values: `boolean`, `double`, `long`, `string`
                                                         type: string
                                                     type: object
                                                   type: array
@@ -2727,7 +2918,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3032,7 +3223,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3075,7 +3266,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3118,7 +3309,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3161,7 +3352,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3233,7 +3424,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -3284,7 +3475,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3364,8 +3555,89 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    securityProblemExtraction:
+                                      description: |-
+                                        (Block List, Max: 1) Security problem extraction processor attributes (see below for nested schema)
+                                        Security problem extraction processor attributes
+                                      items:
+                                        properties:
+                                          category:
+                                            description: |-
+                                              (String) No documentation available
+                                              No documentation available
+                                            type: string
+                                          idComponents:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) ID components (see below for nested schema)
+                                              ID components
+                                            items:
+                                              properties:
+                                                idComponent:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      idComponent:
+                                                        description: |-
+                                                          (Block List, Min: 1) (see below for nested schema)
+                                                          ID component
+                                                        type: string
+                                                      referencedFieldName:
+                                                        description: |-
+                                                          (String) Referenced field name
+                                                          Referenced field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          nodeName:
+                                            description: |-
+                                              (Block List, Max: 1) Node name (see below for nested schema)
+                                              Node name
+                                            items:
+                                              properties:
+                                                constant:
+                                                  description: |-
+                                                    (String) Constant value
+                                                    Constant value
+                                                  type: string
+                                                field:
+                                                  description: |-
+                                                    (Block List, Max: 1) Value from field (see below for nested schema)
+                                                    Value from field
+                                                  items:
+                                                    properties:
+                                                      defaultValue:
+                                                        description: |-
+                                                          (String) Default value
+                                                          Default value
+                                                        type: string
+                                                      sourceFieldName:
+                                                        description: |-
+                                                          (String) Source field name
+                                                          Source field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                multiValueConstant:
+                                                  description: |-
+                                                    (List of String) Constant multi value
+                                                    Constant multi value
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                type:
+                                                  description: |-
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
                                             type: array
@@ -3513,7 +3785,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -3575,8 +3847,8 @@ spec:
                                       type: array
                                     type:
                                       description: |-
-                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
                                       type: string
                                     valueMetric:
                                       description: |-
@@ -3838,6 +4110,11 @@ spec:
                       (String) Cloud Vendor Type. Possible values: aws, azure, gcp, otlp
                       Cloud Vendor Type. Possible values: `aws`, `azure`, `gcp`, `otlp`
                     type: string
+                  compressionType:
+                    description: |-
+                      (String) Compression type. Possible values: gzip, zstd
+                      Compression type. Possible values: `gzip`, `zstd`
+                    type: string
                   dataForwardingType:
                     description: |-
                       (String) Pipeline Type. Possible values: processed, raw
@@ -3998,7 +4275,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -4054,7 +4331,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -4097,7 +4374,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -4169,7 +4446,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -4233,7 +4510,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -4301,6 +4578,51 @@ spec:
                                               (String) Metric key
                                               Metric key
                                             type: string
+                                        type: object
+                                      type: array
+                                    dataMasking:
+                                      description: |-
+                                        (Block List, Max: 1) Data masking processor attributes (see below for nested schema)
+                                        Data masking processor attributes
+                                      items:
+                                        properties:
+                                          dataMaskingFields:
+                                            description: |-
+                                              (List of String) Data masking fields
+                                              Data masking fields
+                                            items:
+                                              type: string
+                                            type: array
+                                          maskingRules:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) Masking rules (see below for nested schema)
+                                              Masking rules
+                                            items:
+                                              properties:
+                                                maskingRule:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      dataType:
+                                                        description: |-
+                                                          (String) Data type
+                                                          Data type
+                                                        type: string
+                                                      maskedOutput:
+                                                        description: |-
+                                                          (String) Masked output
+                                                          Masked output
+                                                        type: string
+                                                      maskingStrategy:
+                                                        description: |-
+                                                          (String) Masking strategy
+                                                          Masking strategy
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     davis:
@@ -4391,6 +4713,11 @@ spec:
                                                         description: |-
                                                           (Block List, Min: 1, Max: 1) The strategy to set the cost allocation field (see below for nested schema)
                                                           Field's value
+                                                        type: string
+                                                      valueType:
+                                                        description: |-
+                                                          (String) Field value type. Possible values: boolean, double, long, string
+                                                          Field value type. Possible values: `boolean`, `double`, `long`, `string`
                                                         type: string
                                                     type: object
                                                   type: array
@@ -4629,7 +4956,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -4934,7 +5261,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -4977,7 +5304,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -5020,7 +5347,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -5063,7 +5390,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -5135,7 +5462,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
                                                   type: string
                                               type: object
@@ -5186,7 +5513,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -5266,8 +5593,89 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Fields Extraction type. Possible values: `exclude`, `include`, `includeAll`
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    securityProblemExtraction:
+                                      description: |-
+                                        (Block List, Max: 1) Security problem extraction processor attributes (see below for nested schema)
+                                        Security problem extraction processor attributes
+                                      items:
+                                        properties:
+                                          category:
+                                            description: |-
+                                              (String) No documentation available
+                                              No documentation available
+                                            type: string
+                                          idComponents:
+                                            description: |-
+                                              (Block List, Min: 1, Max: 1) ID components (see below for nested schema)
+                                              ID components
+                                            items:
+                                              properties:
+                                                idComponent:
+                                                  description: '(Block List, Min:
+                                                    1) (see below for nested schema)'
+                                                  items:
+                                                    properties:
+                                                      idComponent:
+                                                        description: |-
+                                                          (Block List, Min: 1) (see below for nested schema)
+                                                          ID component
+                                                        type: string
+                                                      referencedFieldName:
+                                                        description: |-
+                                                          (String) Referenced field name
+                                                          Referenced field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          nodeName:
+                                            description: |-
+                                              (Block List, Max: 1) Node name (see below for nested schema)
+                                              Node name
+                                            items:
+                                              properties:
+                                                constant:
+                                                  description: |-
+                                                    (String) Constant value
+                                                    Constant value
+                                                  type: string
+                                                field:
+                                                  description: |-
+                                                    (Block List, Max: 1) Value from field (see below for nested schema)
+                                                    Value from field
+                                                  items:
+                                                    properties:
+                                                      defaultValue:
+                                                        description: |-
+                                                          (String) Default value
+                                                          Default value
+                                                        type: string
+                                                      sourceFieldName:
+                                                        description: |-
+                                                          (String) Source field name
+                                                          Source field name
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                multiValueConstant:
+                                                  description: |-
+                                                    (List of String) Constant multi value
+                                                    Constant multi value
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                type:
+                                                  description: |-
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
                                             type: array
@@ -5415,7 +5823,7 @@ spec:
                                                   type: array
                                                 type:
                                                   description: |-
-                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                                    (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
                                                     Type of value assignment. Possible values: `constant`, `field`, `multiValueConstant`
                                                   type: string
                                               type: object
@@ -5477,8 +5885,8 @@ spec:
                                       type: array
                                     type:
                                       description: |-
-                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, smartscapeEdge, smartscapeNode, technology, valueMetric
-                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+                                        (String) Processor type. Possible values: azureLogForwarding, bizevent, bucketAssignment, costAllocation, counterMetric, dataMasking, davis, dql, drop, fieldsAdd, fieldsRemove, fieldsRename, geoLookup, histogramMetric, inlineLookup, noStorage, productAllocation, samplingAwareCounterMetric, samplingAwareHistogramMetric, samplingAwareValueMetric, sdlcEvent, securityContext, securityEvent, securityProblemExtraction, smartscapeEdge, smartscapeNode, technology, valueMetric
+                                        Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
                                       type: string
                                     valueMetric:
                                       description: |-
